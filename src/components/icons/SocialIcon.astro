@@ -1,0 +1,37 @@
+---
+/**
+ * Icon for a social link in site.ts. Brand logos come from simple-icons; email from Lucide.
+ * LinkedIn is not in either library (LinkedIn asked for it to be removed), so a simple
+ * generic "in" glyph is drawn here instead.
+ */
+import { Mail } from 'lucide-react';
+import type { SocialLink } from '../../data/site';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  icon: SocialLink['icon'];
+  size?: number;
+}
+
+const { icon, size = 20 } = Astro.props;
+const brandSlug: Partial<Record<SocialLink['icon'], string>> = {
+  github: 'github',
+  codewars: 'codewars',
+  leetcode: 'leetcode',
+  hackerrank: 'hackerrank',
+};
+const slug = brandSlug[icon];
+---
+
+{slug && <BrandIcon slug={slug} size={size} />}
+{icon === 'email' && <Mail size={size} aria-hidden="true" />}
+{icon === 'linkedin' && (
+  <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+    <rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor" />
+    <g fill="var(--color-bg)">
+      <rect x="6" y="10" width="2.6" height="8" rx="0.4" />
+      <circle cx="7.3" cy="6.9" r="1.5" />
+      <path d="M10.6 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2 0 3.1 1.3 3.1 3.6V18h-2.6v-4.2c0-1.1-.4-1.8-1.4-1.8s-1.8.7-1.8 1.9V18h-2.6z" />
+    </g>
+  </svg>
+)}

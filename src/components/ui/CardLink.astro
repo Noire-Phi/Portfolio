@@ -1,0 +1,24 @@
+---
+/**
+ * The main link of an interactive <Card>. Its ::after pseudo-element covers the whole card
+ * (the "stretched link" pattern), so clicking anywhere on the card follows this link.
+ */
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  data-card-link
+  class:list={[
+    'after:absolute after:inset-0 after:rounded-card after:content-[""]',
+    'focus-visible:outline-none', // the Card draws the focus ring instead
+    className,
+  ]}
+>
+  <slot />
+</a>

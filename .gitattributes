@@ -1,0 +1,8 @@
+# Store text files with LF line endings so Windows and the Linux CI runner agree
+# (otherwise Prettier's format check fails on GitHub Actions).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.pdf binary

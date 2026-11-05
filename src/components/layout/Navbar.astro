@@ -1,0 +1,193 @@
+---
+/**
+ * Sticky top navigation with a mobile menu.
+ *
+ * Accessibility decisions:
+ * - <header> + <nav aria-label="Main"> are landmarks, so screen-reader users can jump here.
+ * - The current page gets aria-current="page" (read out as "current page") plus a visible
+ *   underline, so the active state isn't shown by color alone.
+ * - The mobile menu button reports aria-expanded, closes on Escape (focus returns to the
+ *   button), on outside click, on link click, and when the screen widens to desktop.
+ * - Every tap target is at least 44px tall.
+ *
+ * The menu uses ~1 KB of plain script instead of a React component, since it only toggles
+ * an attribute. Nav items come from `nav` in src/data/site.ts.
+ */
+import { Menu, X } from 'lucide-react';
+import { nav, site } from '../../data/site';
+import Container from '../ui/Container.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+/** Page links ("/blog/") are active on that page and its children; "/#section" links never are. */
+const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
+---
+
+<header
+  data-navbar
+  class="sticky top-0 z-50 border-b border-transparent bg-bg/80 backdrop-blur-md transition-[border-color,box-shadow] data-scrolled:border-border data-scrolled:shadow-[0_1px_12px_-6px_rgb(0_0_0/0.15)]"
+>
+  <Container class="flex h-nav items-center justify-between gap-4">
+    <a
+      href="/"
+      class="group -mx-2 flex min-h-11 items-center gap-2 rounded-lg px-2 font-display text-base font-bold"
+    >
+      <span
+        aria-hidden="true"
+        class="grid size-8 place-items-center rounded-lg bg-text font-mono text-xs text-bg transition-transform group-hover:-rotate-6"
+      >
+        LE
+      </span>
+      <span class="hidden xs:inline">{site.name}</span>
+      <span class="xs:hidden">{site.shortName}</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="relative inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-text-muted transition-colors after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-[scale] after:duration-300 hover:text-text hover:after:scale-x-40 [&[aria-current]]:text-text [&[aria-current]]:after:scale-x-100"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <ThemeToggle />
+      <button
+        type="button"
+        data-menu-button
+        class="group inline-flex size-11 items-center justify-center rounded-full text-text transition-colors hover:bg-accent-soft md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <!-- The label stays "Menu"; aria-expanded tells screen readers whether it's open. -->
+        <span class="sr-only">Menu</span>
+        <Menu size={22} className="group-aria-expanded:hidden" />
+        <X size={22} className="hidden group-aria-expanded:block" />
+      </button>
+    </div>
+  </Container>
+
+  <div
+    id="mobile-menu"
+    data-menu
+    hidden
+    class="border-t border-border bg-bg md:hidden motion-safe:animate-[menu-in_180ms_var(--ease-out-soft)]"
+  >
+    <nav aria-label="Main">
+      <Container as="ul" class="flex flex-col py-3">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="-mx-3 flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-text-muted transition-colors hover:bg-surface hover:text-text [&[aria-current]]:bg-accent-soft [&[aria-current]]:text-accent-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </Container>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Only used by the mobile menu's entrance; reduced-motion users skip it (motion-safe:). */
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-navbar]');
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (header && button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+    button.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Tapping a link (including "/#section" links on the same page) closes the menu.
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        button.focus(); // don't leave keyboard focus stranded inside a hidden menu
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !header.contains(e.target as Node)) setOpen(false);
+    });
+
+    // Rotating a tablet or resizing past the md breakpoint shouldn't leave the menu open.
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+
+    // Scroll-spy: while you read a homepage section, its nav link is marked current.
+    // aria-current="location" is the correct ARIA value for "where you are within this
+    // page" ("page" is for the page itself). The underline animates between links.
+    const sectionLinks = new Map<Element, HTMLAnchorElement[]>();
+    header.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((link) => {
+      const url = new URL(link.href);
+      const section =
+        url.pathname === location.pathname && document.getElementById(url.hash.slice(1));
+      if (!section) return;
+      sectionLinks.set(section, [...(sectionLinks.get(section) ?? []), link]);
+    });
+
+    if (sectionLinks.size > 0) {
+      const allLinks = [...sectionLinks.values()].flat();
+      const clear = () => allLinks.forEach((link) => link.removeAttribute('aria-current'));
+      // Sections in page order, so we know which one comes first.
+      const firstSection = [...sectionLinks.keys()].sort((a, b) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+      )[0];
+
+      // A thin band across the middle of the screen: a section is "current" while it
+      // crosses that line, which matches where people's eyes actually are.
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              // Scrolled back up above the first section (into the hero): nothing is current.
+              if (entry.target === firstSection && entry.boundingClientRect.top > 0) clear();
+              continue;
+            }
+            clear();
+            sectionLinks
+              .get(entry.target)
+              ?.forEach((link) => link.setAttribute('aria-current', 'location'));
+          }
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      sectionLinks.forEach((_, section) => spy.observe(section));
+    }
+
+    // Show a border under the bar once the page scrolls, so it separates from the content.
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

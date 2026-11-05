@@ -1,0 +1,35 @@
+---
+/**
+ * Tech/brand logo from simple-icons, rendered as inline SVG at build time
+ * (no JavaScript, no extra request).
+ *
+ * Decorative by default: hidden from screen readers, because a text label sits next to it.
+ * Pass `title` when the icon is the ONLY thing conveying meaning.
+ */
+import { getBrandIcon } from '../../lib/icons';
+
+interface Props {
+  slug: string;
+  size?: number;
+  title?: string;
+  class?: string;
+}
+
+const { slug, size = 16, title, class: className } = Astro.props;
+const icon = getBrandIcon(slug);
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="currentColor"
+  class:list={['shrink-0', className]}
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+  focusable="false"
+>
+  {title && <title>{title}</title>}
+  <path d={icon.path}></path>
+</svg>

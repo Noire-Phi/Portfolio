@@ -1,0 +1,60 @@
+---
+/**
+ * Small label: tech tags, categories, and honest skill levels.
+ *
+ *   <Badge>React</Badge>                                 neutral tag
+ *   <Badge icon="react">React</Badge>                    with a simple-icons logo
+ *   <Badge variant="accent">Featured</Badge>             highlighted
+ *   <Badge level="comfortable" />                        "●●○ Comfortable"
+ *
+ * Skill levels use filled dots AND a word, never color alone, so they still make sense to
+ * color-blind visitors and in grayscale print (WCAG 1.4.1).
+ */
+import type { SkillLevel } from '../../data/site';
+import BrandIcon from '../icons/BrandIcon.astro';
+
+interface Props {
+  variant?: 'neutral' | 'accent';
+  /** simple-icons slug, e.g. "react", "openjdk", "python". */
+  icon?: string;
+  level?: SkillLevel;
+  class?: string;
+}
+
+const { variant = 'neutral', icon, level, class: className } = Astro.props;
+
+const levels: Record<SkillLevel, { dots: number; label: string }> = {
+  learning: { dots: 1, label: 'Learning' },
+  comfortable: { dots: 2, label: 'Comfortable' },
+  proficient: { dots: 3, label: 'Proficient' },
+};
+const lvl = level ? levels[level] : undefined;
+---
+
+<span
+  class:list={[
+    // text-xs is 12px: the smallest size that stays readable on phones.
+    'inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-xs leading-none font-medium',
+    variant === 'accent'
+      ? 'bg-accent-soft text-accent-ink'
+      : 'border border-border bg-surface text-text-muted',
+    className,
+  ]}
+>
+  {icon && <BrandIcon slug={icon} size={12} />}
+  {lvl && (
+    <span class="flex gap-0.5" aria-hidden="true">
+      {[1, 2, 3].map((n) => (
+        <span
+          class:list={[
+            'size-1.5 rounded-full',
+            n <= lvl.dots ? 'bg-current' : 'border border-current opacity-50',
+          ]}
+        />
+      ))}
+    </span>
+  )}
+  <span class="truncate">
+    <slot>{lvl?.label}</slot>
+  </span>
+</span>

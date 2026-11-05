@@ -1,0 +1,57 @@
+---
+/**
+ * Consistent heading block at the top of each section: small eyebrow label, title, intro.
+ *
+ *   <section aria-labelledby="projects-title">
+ *     <SectionHeading id="projects-title" eyebrow="Work" title="Projects" description="…" />
+ *
+ * Giving the heading an `id` and pointing the section's aria-labelledby at it turns the
+ * section into a named landmark, so screen-reader users can jump straight to "Projects".
+ * `level` lets you keep headings in order (h1 → h2 → h3) without changing the look.
+ */
+interface Props {
+  title: string;
+  id?: string;
+  eyebrow?: string;
+  description?: string;
+  level?: 1 | 2 | 3;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  title,
+  id,
+  eyebrow,
+  description,
+  level = 2,
+  align = 'left',
+  class: className,
+} = Astro.props;
+const Heading = `h${level}` as 'h1' | 'h2' | 'h3';
+---
+
+<div
+  class:list={[
+    'flex max-w-2xl flex-col gap-3',
+    align === 'center' && 'mx-auto items-center text-center',
+    className,
+  ]}
+>
+  {eyebrow && (
+    <p class="font-mono text-xs font-medium tracking-[0.18em] text-accent-ink uppercase">
+      {eyebrow}
+    </p>
+  )}
+  <Heading
+    id={id}
+    class:list={[
+      'font-bold text-text',
+      level === 1 ? 'text-4xl sm:text-5xl' : level === 2 ? 'text-3xl sm:text-4xl' : 'text-2xl',
+    ]}
+  >
+    {title}
+  </Heading>
+  {description && <p class="text-base text-text-muted sm:text-lg">{description}</p>}
+  <slot />
+</div>

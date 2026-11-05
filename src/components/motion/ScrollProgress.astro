@@ -1,0 +1,28 @@
+---
+/**
+ * Thin accent bar under the navbar that fills as you scroll. Made for long pages
+ * (blog posts, case studies) so readers can see how much is left.
+ *
+ * Linear easing on purpose: it tracks scroll position 1:1, so any easing would make it
+ * lag behind your finger. Motion's scroll() uses the browser's native ScrollTimeline when
+ * available (runs off the main thread) and falls back to JavaScript elsewhere.
+ * Decorative, so it's hidden from screen readers (they have their own position cues).
+ */
+---
+
+<div
+  data-scroll-progress
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-x-0 top-nav z-40 h-0.5 origin-left bg-accent"
+  style="transform: scaleX(0)"
+></div>
+
+<script>
+  import { scroll } from 'motion';
+  import { animate } from 'motion/mini';
+
+  const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  if (bar) {
+    scroll(animate(bar, { transform: ['scaleX(0)', 'scaleX(1)'] }, { ease: 'linear' }));
+  }
+</script>

@@ -1,0 +1,182 @@
+/**
+ * The one file to edit for personal details.
+ *
+ * Every page (hero, about, footer, SEO tags, résumé) reads from here, so changing your bio or
+ * adding a link happens in one place. Anything marked TODO is waiting for real info from you;
+ * nothing here should be made up.
+ */
+
+/** Honest proficiency levels instead of fake percentage bars. */
+export type SkillLevel = 'learning' | 'comfortable' | 'proficient';
+
+export interface Skill {
+  name: string;
+  level: SkillLevel;
+  /** Optional simple-icons slug for the logo, e.g. "java", "python", "react". */
+  icon?: string;
+}
+
+export interface SkillGroup {
+  title: string;
+  description: string;
+  skills: Skill[];
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  /** Which icon to show (see src/components/SocialIcon.astro). */
+  icon: 'github' | 'linkedin' | 'email' | 'codewars' | 'leetcode' | 'hackerrank';
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+/**
+ * Design choices from Phase 2. Change one word to re-skin the whole site:
+ *   palette: 'cobalt'  = Ink & Cobalt (zinc + blue)     | 'emerald' = Slate & Emerald
+ *   fonts:   'grotesk' = Space Grotesk + DM Sans        | 'plex'    = JetBrains Mono + IBM Plex Sans
+ * Compare them side by side at /styleguide/ (run `npm run dev`).
+ */
+export interface DesignChoice {
+  palette: 'cobalt' | 'emerald';
+  fonts: 'grotesk' | 'plex';
+}
+
+export const design: DesignChoice = {
+  palette: 'cobalt',
+  fonts: 'grotesk',
+};
+
+/**
+ * Navbar links. Homepage sections use "/#id" so they also work from other pages.
+ * Keep it to 5–6 items: more than that wraps badly on tablets and is harder to scan.
+ */
+export const nav: NavItem[] = [
+  { label: 'About', href: '/#about' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Achievements', href: '/#achievements' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/#contact' },
+];
+
+export const site = {
+  name: 'Lance Kyle F. Ebue',
+  shortName: 'Lance', // used in compact spots like the navbar on phones
+  title: 'Aspiring Software Engineer | BSIT-SE @ Aklan State University',
+  // TODO: one-line value statement for the hero (what you do + what you care about).
+  tagline: 'TODO: one-line value statement',
+  // TODO: 1–2 sentences, used for the meta description and link previews.
+  description:
+    'Portfolio of Lance Kyle F. Ebue, a BS Information Technology (Software Engineering) student at Aklan State University.',
+  url: 'https://noire-phi.github.io',
+  locale: 'en',
+
+  education: {
+    school: 'Aklan State University',
+    degree: 'BS Information Technology, major in Software Engineering',
+    yearLevel: '2nd year',
+    expectedGraduation: 2029,
+  },
+  location: 'Aklan, Philippines', // TODO: confirm (town/city if you want it shown)
+
+  // TODO: e.g. "Software engineering internship in 2027"
+  careerGoal: 'TODO: career goal',
+
+  links: {
+    github: 'https://github.com/Noire-Phi',
+    linkedin: '', // TODO: your LinkedIn URL (left empty = hidden)
+    email: '', // TODO: the email you want public (left empty = hidden)
+    resumePdf: '/resume.pdf', // TODO: drop your PDF in public/resume.pdf (Phase 7)
+  },
+
+  // Formspree form ID from https://formspree.io (Phase 7). Safe to commit: it's public.
+  formspreeId: '', // TODO
+
+  /** Edit this list as you go; it powers the "Currently Learning" strip. */
+  currentlyLearning: [
+    // TODO: what you're studying right now, e.g. 'Spring Boot', 'Data Structures in Java'
+  ] as string[],
+
+  /** Levels are placeholders: set each one honestly in Phase 4. */
+  skills: [
+    {
+      title: 'Object-Oriented Programming',
+      description: 'Designing programs as classes and objects that are easy to extend.',
+      skills: [
+        { name: 'Java', level: 'learning', icon: 'openjdk' },
+        { name: 'Python', level: 'learning', icon: 'python' },
+        { name: 'OOP principles', level: 'learning' },
+        { name: 'Design patterns', level: 'learning' },
+        { name: 'UML class diagrams', level: 'learning' },
+      ],
+    },
+    {
+      title: 'Front-End & UI Design',
+      description: 'Responsive, accessible interfaces.',
+      skills: [
+        { name: 'HTML5', level: 'learning', icon: 'html5' },
+        { name: 'CSS3', level: 'learning', icon: 'css' },
+        { name: 'JavaScript', level: 'learning', icon: 'javascript' },
+        { name: 'TypeScript', level: 'learning', icon: 'typescript' },
+        { name: 'React', level: 'learning', icon: 'react' },
+        { name: 'Tailwind CSS', level: 'learning', icon: 'tailwindcss' },
+        { name: 'Figma', level: 'learning', icon: 'figma' },
+        { name: 'Responsive design', level: 'learning' },
+        { name: 'Accessibility', level: 'learning' },
+      ],
+    },
+    {
+      title: 'Problem-Solving & CS Fundamentals',
+      description: 'Breaking problems into steps and debugging methodically.',
+      skills: [
+        { name: 'Data structures', level: 'learning' },
+        { name: 'Algorithms', level: 'learning' },
+        { name: 'Debugging', level: 'learning' },
+      ],
+    },
+    {
+      title: 'Tools',
+      description: 'What I use day to day.',
+      skills: [
+        { name: 'Git & GitHub', level: 'learning', icon: 'github' },
+        { name: 'VS Code', level: 'learning' },
+        { name: 'IntelliJ IDEA / PyCharm', level: 'learning', icon: 'intellijidea' },
+        { name: 'npm', level: 'learning', icon: 'npm' },
+        { name: 'Vite', level: 'learning', icon: 'vite' },
+      ],
+    },
+    {
+      title: 'Databases',
+      description: 'TODO: keep only the ones you have actually used.',
+      skills: [
+        // TODO: e.g. { name: 'MySQL', level: 'learning', icon: 'mysql' },
+      ],
+    },
+    {
+      title: 'Soft Skills',
+      description: 'How I work with people.',
+      skills: [
+        { name: 'Teamwork', level: 'learning' },
+        { name: 'Communication', level: 'learning' },
+        { name: 'Time management', level: 'learning' },
+      ],
+    },
+  ] satisfies SkillGroup[],
+} as const;
+
+/** Social links built from `site.links`, skipping any that are still empty. */
+export const socialLinks: SocialLink[] = (
+  [
+    { label: 'GitHub', href: site.links.github, icon: 'github' },
+    { label: 'LinkedIn', href: site.links.linkedin, icon: 'linkedin' },
+    {
+      label: 'Email',
+      href: site.links.email ? `mailto:${site.links.email}` : '',
+      icon: 'email',
+    },
+  ] satisfies SocialLink[]
+).filter((link) => link.href !== '');

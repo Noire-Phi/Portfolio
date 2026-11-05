@@ -1,16 +1,23 @@
 ---
+/**
+ * TEMPORARY homepage. Phase 3 replaces this with the real hero and About section.
+ */
+import { ArrowRight } from 'lucide-react';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Container class="py-24">
+    <SectionHeading level={1} eyebrow="Coming soon" title={site.name} description={site.title}>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <Button href="/styleguide/">
+          See the design system <ArrowRight size={18} data-nudge />
+        </Button>
+      </div>
+    </SectionHeading>
+  </Container>
+</BaseLayout>

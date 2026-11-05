@@ -1,5 +1,73 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
+
+import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  // The repo is named Noire-Phi.github.io, so GitHub Pages serves it at the domain root.
+  // That means no `base` path is needed, and every link can start with "/".
+  site: 'https://noire-phi.github.io',
+
+  // Static output = plain HTML files, which is exactly what GitHub Pages can host.
+  output: 'static',
+
+  // "/projects/focus-guardian/" style URLs, matching how GitHub Pages serves folders.
+  trailingSlash: 'always',
+
+  integrations: [
+    react(),
+    mdx(),
+    // The styleguide is a tool for you, not a page for recruiters, so keep it out of search.
+    sitemap({ filter: (page) => !page.includes('/styleguide/') }),
+  ],
+
+  // Astro's Fonts API downloads Google Fonts at BUILD time and serves them from your own
+  // domain. Visitors never contact Google (faster + more private), and Astro generates
+  // size-matched fallback fonts so text doesn't jump when the real font loads (less CLS).
+  // Variable fonts: "400 700" means one file covers every weight in that range.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Space Grotesk',
+      cssVariable: '--font-space-grotesk',
+      weights: ['500 700'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'DM Sans',
+      cssVariable: '--font-dm-sans',
+      weights: ['400 700'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'IBM Plex Sans',
+      cssVariable: '--font-ibm-plex-sans',
+      weights: ['400 700'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
+      weights: ['400 700'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
+    },
+  ],
+
+  // Tailwind v4 runs as a Vite plugin; its config lives in src/styles/global.css.
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

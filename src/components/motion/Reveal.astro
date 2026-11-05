@@ -1,0 +1,33 @@
+---
+/**
+ * Fades and lifts its content into place the first time it scrolls into view.
+ *
+ *   <Reveal>…</Reveal>                         the whole block animates
+ *   <Reveal stagger as="ul">…<li/>…</Reveal>   each direct child animates, 50ms apart
+ *   <Reveal delay={0.1}>                       wait 0.1s first (seconds)
+ *
+ * Use it on 1–2 key things per screen (a section heading, a card grid), not on every
+ * paragraph. Too much motion feels slow and distracts from your work.
+ *
+ * Don't wrap the hero's main heading: it's what Lighthouse measures as the "largest
+ * contentful paint", and hiding it until JS runs would hurt the score.
+ *
+ * Safe by default: with JavaScript off or "reduce motion" on, content is simply visible.
+ * The animation itself lives in src/scripts/motion.ts.
+ */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  as?: HTMLTag;
+  stagger?: boolean;
+  delay?: number;
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const { as: Tag = 'div', stagger = false, delay, class: className, ...rest } = Astro.props;
+---
+
+<Tag data-reveal={stagger ? 'stagger' : 'up'} data-reveal-delay={delay} class={className} {...rest}>
+  <slot />
+</Tag>

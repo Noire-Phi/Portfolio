@@ -1,0 +1,31 @@
+---
+/**
+ * Centers content and gives it consistent side padding at every screen size.
+ * Using one component (instead of repeating `mx-auto max-w-… px-…` everywhere) guarantees
+ * every section lines up on the same invisible edges, which is what makes a page look "tidy".
+ *
+ *   <Container>…</Container>                    72rem wide (default)
+ *   <Container size="prose" as="article">…       ~68 characters wide, for reading
+ */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  as?: HTMLTag;
+  size?: 'content' | 'prose';
+  class?: string;
+  [attr: string]: unknown; // pass-through: id, aria-labelledby…
+}
+
+const { as: Tag = 'div', size = 'content', class: className, ...rest } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'mx-auto w-full px-gutter sm:px-6 lg:px-8',
+    size === 'prose' ? 'max-w-prose' : 'max-w-content',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

@@ -1,0 +1,45 @@
+---
+/**
+ * A surface that groups related content (a project, an achievement, a post).
+ *
+ * `interactive` makes the card lift slightly on hover and shows the focus ring around the
+ * WHOLE card when its main link is focused. Pair it with <CardLink> for the title, which
+ * stretches the link over the card so the entire card is clickable while only ONE link is
+ * announced to screen readers (wrapping everything in <a> would read the whole card aloud).
+ *
+ * Other links inside an interactive card (GitHub, Live Demo) need `relative z-10` so they
+ * sit above the stretched link and stay clickable.
+ *
+ * Interactive cards also get `data-spotlight`: a soft glow that follows the mouse
+ * (styles in global.css, pointer tracking in src/scripts/motion.ts).
+ */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  as?: HTMLTag;
+  interactive?: boolean;
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const { as: Tag = 'article', interactive = false, class: className, ...rest } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'relative flex flex-col rounded-card border border-border bg-surface-raised p-6 shadow-card',
+    interactive && [
+      // Lift on hover; the transition timing is defined with the spotlight in global.css.
+      'motion-safe:hover:-translate-y-1 hover:border-border-strong',
+      // Pressing the card dips it back down: touch feedback that the tap registered.
+      'motion-safe:active:translate-y-0',
+      // Focus ring on the card when the stretched link inside it has keyboard focus.
+      'has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-focus',
+    ],
+    className,
+  ]}
+  data-spotlight={interactive ? '' : undefined}
+  {...rest}
+>
+  <slot />
+</Tag>

@@ -1,0 +1,319 @@
+/*
+ * Design tokens live here.
+ *
+ * Tailwind v4 replaced tailwind.config.js with CSS: anything declared in @theme becomes a
+ * utility class. `--color-surface` gives you `bg-surface`, `text-surface`, `border-surface`…
+ *
+ * Colors are two layers:
+ *   1. Raw values per palette and theme (the :root blocks below).
+ *   2. Semantic names in @theme (surface, text, accent…) that point at those values.
+ * Components only ever use the semantic names. Switching light/dark, or switching palette,
+ * just changes which raw values are active. No component code changes.
+ *
+ * Which palette and font pairing the site uses is set in src/data/site.ts (`design`).
+ * Every text/background pair below was checked against WCAG AA (4.5:1 for text,
+ * 3:1 for borders of controls). Ratios are noted next to the values that matter most.
+ */
+
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* `dark:` utilities follow our data-theme attribute instead of only the OS setting,
+   so the toggle button can override the system preference. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ==========================================================================
+   1. RAW COLOR VALUES
+   ========================================================================== */
+
+/* --- Palette A: "Ink & Cobalt" (default). Monochrome zinc + one confident blue. --- */
+:root {
+  color-scheme: light;
+  --c-bg: #fafafa;
+  --c-surface: #f4f4f5;
+  --c-surface-raised: #ffffff;
+  --c-border: #e4e4e7; /* decorative dividers and card edges */
+  --c-border-strong: #71717a; /* outlines of controls: 4.6:1 on bg */
+  --c-text: #09090b; /* 19:1 on bg */
+  --c-text-muted: #52525b; /* 7.4:1 on bg */
+  --c-accent: #2563eb; /* 4.95:1 on bg, 5.2:1 under white text */
+  --c-accent-hover: #1d4ed8;
+  --c-accent-contrast: #ffffff; /* text on top of an accent-filled button */
+  --c-accent-ink: #1d4ed8; /* accent-colored TEXT on tinted backgrounds (badges) */
+  --c-focus: #2563eb;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark; /* also darkens scrollbars and native form controls */
+  --c-bg: #09090b;
+  --c-surface: #18181b;
+  --c-surface-raised: #27272a;
+  --c-border: #27272a;
+  --c-border-strong: #71717a; /* 4.1:1 on bg */
+  --c-text: #fafafa; /* 19:1 */
+  --c-text-muted: #a1a1aa; /* 7.8:1 */
+  --c-accent: #60a5fa; /* 7.8:1. Lighter blue, because dark mode needs lighter tones */
+  --c-accent-hover: #93c5fd;
+  --c-accent-contrast: #09090b; /* white on light blue would fail, so dark text */
+  --c-accent-ink: #93c5fd;
+  --c-focus: #60a5fa;
+}
+
+/* --- Palette B: "Slate & Emerald". Cool slate + a code-editor "run" green. --- */
+/* Two attributes in the selector make it more specific than the blocks above,
+   so it wins regardless of where it sits in the file. */
+:root[data-palette='emerald'] {
+  --c-bg: #f8fafc;
+  --c-surface: #f1f5f9;
+  --c-surface-raised: #ffffff;
+  --c-border: #e2e8f0;
+  --c-border-strong: #64748b; /* 4.6:1 */
+  --c-text: #0f172a; /* 17:1 */
+  --c-text-muted: #475569; /* 7.2:1 */
+  --c-accent: #047857; /* 5.2:1 */
+  --c-accent-hover: #065f46;
+  --c-accent-contrast: #ffffff;
+  --c-accent-ink: #065f46;
+  --c-focus: #047857;
+}
+
+:root[data-palette='emerald'][data-theme='dark'] {
+  --c-bg: #0b1120;
+  --c-surface: #111827;
+  --c-surface-raised: #1e293b;
+  --c-border: #1e293b;
+  --c-border-strong: #64748b; /* 4.0:1 */
+  --c-text: #f1f5f9; /* 17:1 */
+  --c-text-muted: #94a3b8; /* 7.3:1 */
+  --c-accent: #34d399; /* 9.8:1 */
+  --c-accent-hover: #6ee7b7;
+  --c-accent-contrast: #052e16;
+  --c-accent-ink: #6ee7b7;
+  --c-focus: #34d399;
+}
+
+/* ==========================================================================
+   2. FONT PAIRINGS
+   The --font-space-grotesk etc. variables come from Astro's Fonts API
+   (astro.config.mjs) and already include size-matched fallbacks.
+   ========================================================================== */
+
+/* Pairing 1 (default): Space Grotesk headings + DM Sans body. */
+:root {
+  --f-heading: var(--font-space-grotesk);
+  --f-body: var(--font-dm-sans);
+  --f-mono: var(--font-jetbrains-mono);
+}
+
+/* Pairing 2: JetBrains Mono headings + IBM Plex Sans body. */
+:root[data-fonts='plex'] {
+  --f-heading: var(--font-jetbrains-mono);
+  --f-body: var(--font-ibm-plex-sans);
+}
+
+/* ==========================================================================
+   3. SEMANTIC TOKENS EXPOSED TO TAILWIND
+   `inline` makes utilities point at the variable itself, so they update live when
+   data-theme changes, instead of being frozen at build time.
+   ========================================================================== */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-raised: var(--c-surface-raised);
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-border-strong);
+  --color-text: var(--c-text);
+  --color-text-muted: var(--c-text-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-contrast: var(--c-accent-contrast);
+  --color-accent-ink: var(--c-accent-ink);
+  /* A 12% tint of the accent, for badge and hover backgrounds. color-mix() means we don't
+     have to hand-pick a tint for every palette × theme combination. */
+  --color-accent-soft: color-mix(in oklab, var(--c-accent) 12%, transparent);
+  --color-focus: var(--c-focus);
+
+  /* System fonts after the variables, in case a font is not loaded on a page. */
+  --font-sans: var(--f-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--f-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+@theme {
+  /* Spacing: Tailwind's 4px scale (p-4 = 16px) stays as is. These add named layout values. */
+  --spacing-gutter: 1rem; /* page side padding on phones (16px) */
+  --spacing-section: 6rem; /* vertical space between homepage sections */
+  --spacing-nav: 4rem; /* navbar height, reused for scroll offsets */
+  --container-content: 72rem; /* max page width: `max-w-content` */
+  --container-prose: 68ch; /* comfortable line length for reading */
+
+  /* Breakpoint for very small phones, since the site must work from 360px up. */
+  --breakpoint-xs: 22.5rem;
+
+  --radius-card: 1rem;
+
+  /* Motion: one easing curve and two speeds keep every interaction feeling related. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: var(--ease-out-soft);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+}
+
+/* ==========================================================================
+   4. BASE STYLES
+   ========================================================================== */
+@layer base {
+  html {
+    @apply bg-bg font-sans text-text antialiased;
+    /* Anchored sections (/#projects) stop below the sticky navbar instead of under it.
+       This also keeps keyboard focus from hiding behind the bar (WCAG 2.4.11). */
+    scroll-padding-top: calc(var(--spacing-nav) + 1rem);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+
+  p {
+    @apply text-pretty; /* avoids a single orphan word on the last line */
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-contrast;
+  }
+
+  /* One visible focus ring everywhere, for keyboard users. :focus-visible skips it on
+     mouse clicks, so it never looks like a bug to mouse users. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Set by ThemeToggle for two frames so the light/dark swap is instant and uniform. */
+  /* (The toggle's own sun/moon icons are exempt: their swap is the feedback.) */
+  [data-theme-switching] *:not([data-theme-icon]),
+  [data-theme-switching] *::before,
+  [data-theme-switching] *::after {
+    transition: none !important;
+  }
+
+  /* Visitors who ask the OS for less motion get (almost) none, everywhere at once. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   5. MOTION & INTERACTION
+   The JavaScript half lives in src/scripts/motion.ts.
+   ========================================================================== */
+
+/* Scroll reveal: hidden only while JS motion is on AND the element hasn't revealed yet.
+   No JS or reduced motion → data-motion is never set → content is just visible. */
+[data-motion] [data-reveal='up']:not([data-revealed]),
+[data-motion] [data-reveal='stagger']:not([data-revealed]) > * {
+  opacity: 0;
+}
+
+/* Card spotlight: a soft accent glow under the mouse. It's a background-image, so it
+   paints BEHIND the text (a pseudo-element on top would tint the words).
+   @property lets the browser animate --spot-strength smoothly; normal custom properties
+   can't be transitioned because the browser doesn't know they're numbers. */
+@property --spot-strength {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+[data-spotlight] {
+  background-image: radial-gradient(
+    22rem circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--c-accent) var(--spot-strength), transparent),
+    transparent 70%
+  );
+  transition:
+    --spot-strength 300ms var(--ease-out-soft),
+    /* Tailwind v4's translate-* utilities use the separate `translate` property. */ translate 300ms
+      var(--ease-out-soft),
+    border-color 180ms var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight]:hover {
+    --spot-strength: 14%;
+  }
+}
+
+/* Page-to-page transitions with the View Transitions API: no JavaScript, and browsers
+   that don't support it simply navigate normally. The navbar gets its own name so it
+   stays perfectly still while the page content crossfades beneath it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+[data-navbar] {
+  view-transition-name: site-header;
+}
+
+/* Leaving is quicker than arriving, which feels responsive (exit ≈ 65% of enter). */
+::view-transition-old(root) {
+  animation-duration: 150ms;
+}
+::view-transition-new(root) {
+  animation-duration: 230ms;
+}
+
+/* Theme switch: ThemeToggle reveals the new theme as a circle growing from the button.
+   Turn off the default crossfade, and fold the navbar into the same snapshot so it
+   switches together with the rest of the page. */
+html[data-theme-vt]::view-transition-old(root),
+html[data-theme-vt]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-vt] [data-navbar] {
+  view-transition-name: none;
+}
+
+/* Blog posts and case studies use Tailwind Typography (`prose`). Pointing its colors at our
+   tokens means it follows light/dark and the palette automatically: no `prose-invert`. */
+.prose {
+  --tw-prose-body: var(--c-text);
+  --tw-prose-headings: var(--c-text);
+  --tw-prose-lead: var(--c-text-muted);
+  --tw-prose-links: var(--c-accent-ink);
+  --tw-prose-bold: var(--c-text);
+  --tw-prose-counters: var(--c-text-muted);
+  --tw-prose-bullets: var(--c-border-strong);
+  --tw-prose-hr: var(--c-border);
+  --tw-prose-quotes: var(--c-text);
+  --tw-prose-quote-borders: var(--c-accent);
+  --tw-prose-captions: var(--c-text-muted);
+  --tw-prose-code: var(--c-text);
+  --tw-prose-pre-code: #e4e4e7;
+  --tw-prose-pre-bg: #18181b;
+  --tw-prose-th-borders: var(--c-border-strong);
+  --tw-prose-td-borders: var(--c-border);
+}

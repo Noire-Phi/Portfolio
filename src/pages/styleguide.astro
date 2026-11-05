@@ -1,0 +1,379 @@
+---
+/**
+ * /styleguide/: a living catalogue of the design system.
+ *
+ * Why have one: when every component appears on one page, you notice inconsistencies
+ * (a button that's 2px taller, a gray that doesn't match) and can test light/dark, both
+ * palettes, keyboard focus and phone widths in one place. It's hidden from search engines
+ * and the sitemap, since it's a tool for you rather than a page for recruiters.
+ *
+ * The palette/font switchers here are preview-only. To change the real site, edit
+ * `design` in src/data/site.ts.
+ */
+import { ArrowRight, Download, ExternalLink, Mail, MousePointer2, RotateCcw } from 'lucide-react';
+import BrandIcon from '../components/icons/BrandIcon.astro';
+import Reveal from '../components/motion/Reveal.astro';
+import ScrollProgress from '../components/motion/ScrollProgress.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardLink from '../components/ui/CardLink.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import { design } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const palettes = [
+  {
+    id: 'cobalt',
+    name: 'A: Ink & Cobalt',
+    why: 'Near-black zinc with a single confident blue. Blue reads as "trustworthy and technical" to recruiters, and a monochrome base keeps the focus on your projects.',
+  },
+  {
+    id: 'emerald',
+    name: 'B: Slate & Emerald',
+    why: 'Cool slate with an editor-style "run" green. Feels more like a developer tool, a nod to terminals and passing tests, while staying calm and professional.',
+  },
+];
+
+const fontPairs = [
+  {
+    id: 'grotesk',
+    name: '1: Space Grotesk + DM Sans',
+    why: 'Space Grotesk has quirky, technical letterforms that give headings personality; DM Sans is clean and very readable for paragraphs.',
+  },
+  {
+    id: 'plex',
+    name: '2: JetBrains Mono + IBM Plex Sans',
+    why: 'Monospaced headings say "programmer" immediately; IBM Plex Sans is a sturdy, engineered body face from the same technical family.',
+  },
+];
+
+const tokens = [
+  { name: 'bg', cls: 'bg-bg', use: 'Page background' },
+  { name: 'surface', cls: 'bg-surface', use: 'Sections, footer, tags' },
+  { name: 'surface-raised', cls: 'bg-surface-raised', use: 'Cards' },
+  { name: 'border', cls: 'bg-border', use: 'Dividers, card edges' },
+  { name: 'border-strong', cls: 'bg-border-strong', use: 'Control outlines (3:1+)' },
+  { name: 'text-muted', cls: 'bg-text-muted', use: 'Secondary text (7:1+)' },
+  { name: 'text', cls: 'bg-text', use: 'Body text (17:1+)' },
+  { name: 'accent', cls: 'bg-accent', use: 'Primary actions, links' },
+  { name: 'accent-soft', cls: 'bg-accent-soft', use: 'Tinted backgrounds' },
+];
+---
+
+<BaseLayout title="Styleguide" description="Design system reference." noindex allFonts>
+  <ScrollProgress />
+  <Container class="flex flex-col gap-20 py-16">
+    <SectionHeading
+      level={1}
+      eyebrow="Phase 2 · Design system"
+      title="Styleguide"
+      description="Every component in one place. Use the switches to compare the options, then set your choice in src/data/site.ts."
+    />
+
+    <!-- Preview controls. Real radio buttons inside a fieldset = keyboard and
+         screen-reader support for free (arrow keys move between options). -->
+    <section aria-labelledby="options-title" class="grid gap-6 lg:grid-cols-2">
+      <h2 id="options-title" class="sr-only">
+        Design options
+      </h2>
+      <fieldset class="rounded-card border border-border bg-surface p-6">
+        <legend class="px-2 font-display text-lg font-bold">Color palette</legend>
+        <div class="mt-2 flex flex-col gap-3">
+          {palettes.map((p) => (
+            <label class="flex cursor-pointer gap-3 rounded-xl border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong has-checked:border-accent has-checked:bg-accent-soft">
+              <input
+                type="radio"
+                name="palette"
+                value={p.id}
+                checked={p.id === design.palette}
+                class="mt-1 size-4 accent-(--c-accent)"
+              />
+              <span>
+                <span class="block font-semibold">{p.name}</span>
+                <span class="mt-1 block text-sm text-text-muted">{p.why}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="rounded-card border border-border bg-surface p-6">
+        <legend class="px-2 font-display text-lg font-bold">Font pairing</legend>
+        <div class="mt-2 flex flex-col gap-3">
+          {fontPairs.map((f) => (
+            <label class="flex cursor-pointer gap-3 rounded-xl border border-border bg-surface-raised p-4 transition-colors hover:border-border-strong has-checked:border-accent has-checked:bg-accent-soft">
+              <input
+                type="radio"
+                name="fonts"
+                value={f.id}
+                checked={f.id === design.fonts}
+                class="mt-1 size-4 accent-(--c-accent)"
+              />
+              <span>
+                <span class="block font-semibold">{f.name}</span>
+                <span class="mt-1 block text-sm text-text-muted">{f.why}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="motion-title" class="flex flex-col gap-8">
+      <SectionHeading
+        id="motion-title"
+        eyebrow="Interaction"
+        title="Motion"
+        description="Every animation has a cause, uses only transform and opacity, and turns off when your device asks for reduced motion."
+      />
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold">Scroll reveal</h3>
+              <p class="mt-1 text-sm text-text-muted">
+                &lt;Reveal stagger&gt;: children rise in 50ms apart on a weightless spring.
+              </p>
+            </div>
+            <Button variant="secondary" data-replay="reveal-demo" aria-controls="reveal-demo">
+              <RotateCcw size={16} /> Replay
+            </Button>
+          </div>
+          <Reveal stagger as="ul" id="reveal-demo" class="mt-6 grid grid-cols-3 gap-3">
+            {Array.from({ length: 6 }, (_, i) => (
+              <li class="grid h-16 place-items-center rounded-xl bg-accent-soft font-mono text-xs text-accent-ink">
+                {String(i + 1).padStart(2, '0')}
+              </li>
+            ))}
+          </Reveal>
+        </Card>
+
+        <Card>
+          <h3 class="text-xl font-bold">Micro-interactions</h3>
+          <ul class="mt-4 flex flex-col gap-3 text-sm text-text-muted">
+            <li>
+              <strong class="text-text">Press:</strong> buttons dip to 97% while held.
+            </li>
+            <li>
+              <strong class="text-text">Nudge:</strong> arrows slide toward where they lead.
+            </li>
+            <li>
+              <strong class="text-text">Nav:</strong> the underline grows on hover and tracks the
+              section you're reading.
+            </li>
+            <li>
+              <strong class="text-text">Theme:</strong> the new theme spreads out from the toggle as
+              a circle.
+            </li>
+            <li>
+              <strong class="text-text">Pages:</strong> content crossfades between pages; the navbar
+              stays put.
+            </li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <Button>Press and hold</Button>
+            <Button variant="secondary">
+              Hover me <ArrowRight size={18} data-nudge />
+            </Button>
+          </div>
+        </Card>
+      </div>
+
+      <div>
+        <p class="mb-4 flex items-center gap-2 text-sm text-text-muted">
+          <MousePointer2 size={16} /> Move your mouse across these cards: the spotlight follows it.
+        </p>
+        <div data-reveal="stagger" class="grid gap-6 sm:grid-cols-3">
+          {['Problem', 'Approach', 'Result'].map((label, i) => (
+            <Card interactive>
+              <p class="font-mono text-xs text-accent-ink">0{i + 1}</p>
+              <h3 class="mt-2 text-lg font-bold">
+                <CardLink href="#motion-title">{label}</CardLink>
+              </h3>
+              <p class="mt-2 text-sm text-text-muted">
+                Case-study step card with spotlight and lift.
+              </p>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section data-reveal="up" aria-labelledby="colors-title" class="flex flex-col gap-8">
+      <SectionHeading
+        id="colors-title"
+        eyebrow="Tokens"
+        title="Color"
+        description="Semantic names, not raw hex values. Toggle the theme in the navbar: these swap automatically."
+      />
+      <ul data-reveal="stagger" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {tokens.map((t) => (
+          <li class="overflow-hidden rounded-xl border border-border bg-surface-raised">
+            <div class:list={['h-16 border-b border-border', t.cls]} />
+            <div class="p-3">
+              <code class="font-mono text-xs font-medium">{t.name}</code>
+              <p class="mt-1 text-xs text-text-muted">{t.use}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section data-reveal="up" aria-labelledby="type-title" class="flex flex-col gap-8">
+      <SectionHeading id="type-title" eyebrow="Tokens" title="Typography" />
+      <div class="flex flex-col gap-5 rounded-card border border-border bg-surface-raised p-6 sm:p-8">
+        <p class="font-display text-5xl font-bold tracking-tight">Display 48</p>
+        <p class="font-display text-4xl font-bold tracking-tight">Heading 2 · 36</p>
+        <p class="font-display text-2xl font-bold tracking-tight">Heading 3 · 24</p>
+        <p class="max-w-prose text-lg text-text-muted">
+          Lead paragraph · 18. I'm a software engineering student who likes turning messy problems
+          into small, well-named classes.
+        </p>
+        <p class="max-w-prose">
+          Body · 16 with 1.625 line height. Long lines are capped at about 68 characters, the range
+          where reading speed is highest, so paragraphs never stretch across a wide screen.
+        </p>
+        <p class="font-mono text-sm">
+          <span class="text-accent-ink">public interface</span> Shape {'{'} double area(); {'}'}
+        </p>
+      </div>
+    </section>
+
+    <section data-reveal="up" aria-labelledby="buttons-title" class="flex flex-col gap-8">
+      <SectionHeading
+        id="buttons-title"
+        eyebrow="Components"
+        title="Button"
+        description="Links render as <a>, actions as <button>. All are at least 44px tall. Press Tab to see focus rings."
+      />
+      <div class="flex flex-wrap items-center gap-3">
+        <Button href="#buttons-title">
+          View Projects <ArrowRight size={18} data-nudge />
+        </Button>
+        <Button href="#buttons-title" variant="secondary">
+          <Download size={18} /> Download Résumé
+        </Button>
+        <Button variant="ghost">
+          <Mail size={18} /> Contact
+        </Button>
+        <Button href="https://github.com/Noire-Phi" variant="secondary">
+          GitHub <ExternalLink size={16} />
+        </Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <Button size="lg">Large primary</Button>
+        <Button size="lg" variant="secondary">
+          Large secondary
+        </Button>
+        <Button disabled>Disabled</Button>
+      </div>
+    </section>
+
+    <section data-reveal="up" aria-labelledby="badges-title" class="flex flex-col gap-8">
+      <SectionHeading
+        id="badges-title"
+        eyebrow="Components"
+        title="Badge"
+        description="Skill levels use dots and a word, so they never depend on color alone."
+      />
+      <div class="flex flex-wrap gap-2">
+        <Badge level="learning" />
+        <Badge level="comfortable" />
+        <Badge level="proficient" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <Badge icon="openjdk">Java</Badge>
+        <Badge icon="python">Python</Badge>
+        <Badge icon="react">React</Badge>
+        <Badge icon="typescript">TypeScript</Badge>
+        <Badge icon="tailwindcss">Tailwind CSS</Badge>
+        <Badge>OOP</Badge>
+        <Badge variant="accent">Featured</Badge>
+      </div>
+    </section>
+
+    <section data-reveal="up" aria-labelledby="cards-title" class="flex flex-col gap-8">
+      <SectionHeading
+        id="cards-title"
+        eyebrow="Components"
+        title="Card"
+        description="The whole card is clickable through one stretched link; inner links sit above it."
+      />
+      <div data-reveal="stagger" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Card interactive>
+          <div class="mb-5 grid aspect-video place-items-center rounded-xl border border-border bg-surface text-text-muted">
+            <BrandIcon slug="react" size={40} />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl font-bold">
+              <CardLink href="#cards-title">Example project</CardLink>
+            </h3>
+            <Badge variant="accent">Featured</Badge>
+          </div>
+          <p class="mt-2 text-sm text-text-muted">
+            One-line summary of what the project does and who it helps.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <Badge icon="react">React</Badge>
+            <Badge icon="vite">Vite</Badge>
+          </div>
+          <div class="relative z-10 mt-6 flex gap-2">
+            <Button href="https://github.com/Noire-Phi" variant="secondary">
+              <BrandIcon slug="github" /> Code
+            </Button>
+          </div>
+        </Card>
+        <Card>
+          <p class="font-mono text-xs text-text-muted">STATIC CARD</p>
+          <h3 class="mt-2 text-xl font-bold">No hover effect</h3>
+          <p class="mt-2 text-sm text-text-muted">
+            For grouping content that isn't a link, like a quick fact or a testimonial.
+          </p>
+        </Card>
+        <Card as="div" class="justify-center border-dashed bg-surface shadow-none">
+          <p class="text-center text-sm text-text-muted">
+            Cards stretch to equal height in a grid.
+          </p>
+        </Card>
+      </div>
+    </section>
+
+    <section data-reveal="up" aria-labelledby="headings-title" class="flex flex-col gap-8">
+      <SectionHeading
+        id="headings-title"
+        eyebrow="Components"
+        title="Section heading"
+        description="Eyebrow, title and intro. Centered variant below."
+      />
+      <div class="rounded-card border border-dashed border-border p-8">
+        <SectionHeading
+          level={3}
+          align="center"
+          eyebrow="02 / Skills"
+          title="What I work with"
+          description="Grouped by fundamentals first, tools second."
+        />
+      </div>
+    </section>
+  </Container>
+</BaseLayout>
+
+<script>
+  // Preview-only: swap the palette/font attributes on <html> live.
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLInputElement>('input[name="palette"]').forEach((input) =>
+    input.addEventListener('change', () => {
+      if (input.value === 'cobalt') delete root.dataset.palette;
+      else root.dataset.palette = input.value;
+    }),
+  );
+  document.querySelectorAll<HTMLInputElement>('input[name="fonts"]').forEach((input) =>
+    input.addEventListener('change', () => {
+      if (input.value === 'grotesk') delete root.dataset.fonts;
+      else root.dataset.fonts = input.value;
+    }),
+  );
+</script>

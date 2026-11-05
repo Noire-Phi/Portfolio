@@ -1,0 +1,83 @@
+---
+/**
+ * Site footer: who you are, where to find you, and a way back up.
+ * Social links come from `socialLinks` in site.ts (empty links are hidden automatically).
+ * Icon-only links get an aria-label, because an icon alone has no text to read out.
+ */
+import { ArrowUp } from 'lucide-react';
+import { nav, site, socialLinks } from '../../data/site';
+import SocialIcon from '../icons/SocialIcon.astro';
+import Container from '../ui/Container.astro';
+
+const year = new Date().getFullYear();
+const sourceUrl = 'https://github.com/Noire-Phi/Noire-Phi.github.io';
+---
+
+<footer class="mt-section border-t border-border bg-surface">
+  <Container class="grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_auto]">
+    <div class="flex max-w-sm flex-col gap-3">
+      <p class="font-display text-lg font-bold">{site.name}</p>
+      <p class="text-sm text-text-muted">{site.title}</p>
+      <ul class="mt-2 flex gap-1" aria-label="Social links">
+        {socialLinks.map((link) => {
+          const external = link.href.startsWith('http');
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-label={external ? `${link.label} (opens in a new tab)` : link.label}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'me noopener noreferrer' : undefined}
+                class="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-accent-soft hover:text-text"
+              >
+                <SocialIcon icon={link.icon} />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="grid grid-cols-2 gap-x-6 text-sm">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-flex min-h-11 items-center text-text-muted transition-colors hover:text-text"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="md:self-end">
+      <a
+        href="#top"
+        class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-text-muted transition-colors hover:bg-accent-soft hover:text-text md:-mr-4"
+      >
+        <ArrowUp size={16} />
+        Back to top
+      </a>
+    </div>
+  </Container>
+
+  <Container class="flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:justify-between">
+    <p>
+      © {year} {site.name}. All rights reserved.
+    </p>
+    <p>
+      Built with Astro and Tailwind CSS.
+      <a
+        href={sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-text underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+      >
+        View source<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </Container>
+</footer>

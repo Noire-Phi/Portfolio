@@ -1,0 +1,35 @@
+---
+/**
+ * Runs in <head> BEFORE the page paints, so a dark-mode visitor never sees a white flash.
+ * It must be inline (is:inline) because a bundled script would load too late.
+ *
+ * Rule: a saved choice ("light"/"dark" in localStorage) wins; otherwise follow the OS.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const saved = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null; // storage can be blocked in private windows
+      }
+    };
+
+    const apply = () => {
+      const choice = saved();
+      const theme =
+        choice === 'light' || choice === 'dark' ? choice : media.matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    };
+
+    apply();
+    // If the visitor never picked a theme, keep following the OS when it changes.
+    media.addEventListener('change', () => {
+      if (!saved()) apply();
+    });
+  })();
+</script>
