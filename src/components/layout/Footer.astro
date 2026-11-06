@@ -1,13 +1,12 @@
 ---
 /**
  * Site footer: who you are, where to find you, and a way back up.
- * Social links come from `socialLinks` in site.ts (empty links are hidden automatically).
- * Icon-only links get an aria-label, because an icon alone has no text to read out.
+ * Social links come from <SocialLinks>, the same component the hero uses.
  */
 import { ArrowUp } from 'lucide-react';
-import { nav, site, socialLinks } from '../../data/site';
-import SocialIcon from '../icons/SocialIcon.astro';
+import { nav, site } from '../../data/site';
 import Container from '../ui/Container.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 
 const year = new Date().getFullYear();
 const sourceUrl = 'https://github.com/Noire-Phi/Noire-Phi.github.io';
@@ -18,24 +17,7 @@ const sourceUrl = 'https://github.com/Noire-Phi/Noire-Phi.github.io';
     <div class="flex max-w-sm flex-col gap-3">
       <p class="font-display text-lg font-bold">{site.name}</p>
       <p class="text-sm text-text-muted">{site.title}</p>
-      <ul class="mt-2 flex gap-1" aria-label="Social links">
-        {socialLinks.map((link) => {
-          const external = link.href.startsWith('http');
-          return (
-            <li>
-              <a
-                href={link.href}
-                aria-label={external ? `${link.label} (opens in a new tab)` : link.label}
-                target={external ? '_blank' : undefined}
-                rel={external ? 'me noopener noreferrer' : undefined}
-                class="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-accent-soft hover:text-text"
-              >
-                <SocialIcon icon={link.icon} />
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <SocialLinks class="mt-2" flush />
     </div>
 
     <nav aria-label="Footer">

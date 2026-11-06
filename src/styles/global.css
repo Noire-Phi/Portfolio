@@ -297,6 +297,22 @@ html[data-theme-vt] [data-navbar] {
   view-transition-name: none;
 }
 
+/* Syntax highlighting (Shiki, via <Code themes={{ light, dark }} defaultColor={false}>).
+   Shiki writes both colors on every token as --shiki-light / --shiki-dark; we pick one
+   based on our own data-theme, so code follows the toggle, not just the OS setting.
+   The background comes from our tokens so code blocks match the card they sit in. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+}
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark);
+}
+.astro-code {
+  background-color: transparent !important;
+}
+
 /* Blog posts and case studies use Tailwind Typography (`prose`). Pointing its colors at our
    tokens means it follows light/dark and the palette automatically: no `prose-invert`. */
 .prose {

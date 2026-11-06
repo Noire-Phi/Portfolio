@@ -1,0 +1,172 @@
+---
+/**
+ * About section: your story, a photo, quick facts, what you're learning, and your focus areas.
+ *
+ * Where to edit:
+ * - The story:     src/data/about.md (plain Markdown, no code)
+ * - The photo:     drop a file named profile.jpg (or .png/.webp) into src/assets/
+ * - Everything else: src/data/site.ts
+ *
+ * Decisions:
+ * - Quick facts use <dl> (description list): the right HTML for label → value pairs, and
+ *   screen readers announce them as pairs.
+ * - The photo goes through astro:assets <Image>, which resizes it, converts it to WebP and
+ *   lazy-loads it, so a 4 MB phone photo becomes a ~40 KB image.
+ * - Missing content (no photo yet, empty "learning" list) shows a helpful hint while you
+ *   run `npm run dev`, but is simply hidden on the live site.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import {
+  BookOpen,
+  Boxes,
+  CalendarCheck,
+  GraduationCap,
+  MapPin,
+  PanelsTopLeft,
+  Puzzle,
+  Target,
+} from 'lucide-react';
+import { Content as Story } from '../../data/about.md';
+import { site } from '../../data/site';
+import Reveal from '../motion/Reveal.astro';
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+// Finds src/assets/profile.* if it exists. No import error when it doesn't.
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/profile.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const photo = Object.values(photos)[0]?.default;
+const isDev = import.meta.env.DEV;
+
+const focusIcons = { Boxes, PanelsTopLeft, Puzzle };
+
+const facts = [
+  { icon: MapPin, label: 'Based in', value: site.location },
+  { icon: GraduationCap, label: 'Studying', value: site.education.degree },
+  { icon: BookOpen, label: 'Year level', value: site.education.yearLevel },
+  {
+    icon: CalendarCheck,
+    label: 'Expected graduation',
+    value: String(site.education.expectedGraduation),
+  },
+  ...(site.careerGoal ? [{ icon: Target, label: 'Goal', value: site.careerGoal }] : []),
+];
+
+// First + last name initials ("Lance Kyle F. Ebue" → "LE"), skipping middle initials like "F.".
+const names = site.name.split(' ').filter((part) => /^[A-Z][a-z]/.test(part));
+const initials = `${names[0]?.[0] ?? ''}${names.at(-1)?.[0] ?? ''}`;
+---
+
+<section id="about" aria-labelledby="about-title" class="py-section">
+  <Container class="flex flex-col gap-14">
+    <Reveal>
+      <SectionHeading
+        id="about-title"
+        eyebrow="01 / About"
+        title="About me"
+        description="A bit about who I am, what I'm studying, and where I'm headed."
+      />
+    </Reveal>
+
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+      <!-- Left column: photo + quick facts -->
+      <Reveal class="flex flex-col gap-6">
+        {photo ? (
+          <Image
+            src={photo}
+            alt={`Portrait of ${site.name}`}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1024px) 20rem, (min-width: 640px) 24rem, 100vw"
+            class="aspect-4/5 w-full max-w-sm rounded-card border border-border object-cover shadow-card"
+          />
+        ) : (
+          <div
+            class="grid aspect-4/5 w-full max-w-sm place-items-center rounded-card border border-dashed border-border-strong bg-surface"
+            role={isDev ? undefined : 'presentation'}
+          >
+            <div class="flex flex-col items-center gap-3 p-6 text-center">
+              <span class="font-display text-6xl font-bold text-border-strong" aria-hidden="true">
+                {initials}
+              </span>
+              {isDev && (
+                <p class="text-xs text-text-muted">
+                  Dev hint: add <code class="font-mono">src/assets/profile.jpg</code> to show your
+                  photo here.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        <Card as="div" class="max-w-sm p-5">
+          <h3 class="text-sm font-semibold tracking-wide text-text-muted uppercase">Quick facts</h3>
+          <dl class="mt-4 flex flex-col gap-4">
+            {/* HTML only allows <dt>/<dd> directly inside each <div> of a <dl>, so the icon
+                lives inside the <dt> and a grid lines everything up. */}
+            {facts.map(({ icon: Icon, label, value }) => (
+              <div class="grid grid-cols-[1.125rem_1fr] gap-x-3">
+                <dt class="col-span-2 flex items-center gap-3 text-xs text-text-muted">
+                  <Icon size={18} className="shrink-0 text-accent-ink" />
+                  {label}
+                </dt>
+                <dd class="col-start-2 text-sm font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      </Reveal>
+
+      <!-- Right column: story, learning, focus areas -->
+      <div class="flex min-w-0 flex-col gap-10">
+        <Reveal class="prose max-w-prose prose-lg">
+          <Story />
+        </Reveal>
+
+        {(site.currentlyLearning.length > 0 || isDev) && (
+          <Reveal>
+            <h3 class="font-display text-lg font-bold">What I'm learning now</h3>
+            {site.currentlyLearning.length > 0 ? (
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {site.currentlyLearning.map((topic) => (
+                  <li>
+                    <Badge variant="accent">{topic}</Badge>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-2 text-sm text-text-muted">
+                Dev hint: add topics to <code class="font-mono">currentlyLearning</code> in site.ts.
+                This block is hidden on the live site until you do.
+              </p>
+            )}
+          </Reveal>
+        )}
+
+        <div>
+          <h3 class="font-display text-lg font-bold">What I focus on</h3>
+          <Reveal stagger as="ul" class="mt-4 grid gap-4 sm:grid-cols-3">
+            {site.focusAreas.map((area) => {
+              const Icon = focusIcons[area.icon];
+              return (
+                <li>
+                  <Card as="div" class="h-full p-5">
+                    <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent-ink">
+                      <Icon size={20} />
+                    </span>
+                    <h4 class="mt-4 font-display font-bold">{area.title}</h4>
+                    <p class="mt-2 text-sm text-text-muted">{area.description}</p>
+                  </Card>
+                </li>
+              );
+            })}
+          </Reveal>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

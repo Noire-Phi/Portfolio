@@ -1,0 +1,39 @@
+---
+/**
+ * Row of icon links built from `socialLinks` in site.ts (empty links are skipped there).
+ * Used in the hero and the footer, so both always show the same links.
+ *
+ * Icon-only links need an aria-label, because an icon alone has no text to read out.
+ * rel="me" tells sites like GitHub and Mastodon that these profiles belong to the same
+ * person, which can help verify your identity across them.
+ */
+import { socialLinks } from '../../data/site';
+import SocialIcon from '../icons/SocialIcon.astro';
+
+interface Props {
+  class?: string;
+  /** Pulls the first icon left so its glyph lines up with text above it. */
+  flush?: boolean;
+}
+
+const { class: className, flush = false } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-1', flush && '-ml-2.5', className]} aria-label="Social links">
+  {socialLinks.map((link) => {
+    const external = link.href.startsWith('http');
+    return (
+      <li>
+        <a
+          href={link.href}
+          aria-label={external ? `${link.label} (opens in a new tab)` : link.label}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'me noopener noreferrer' : undefined}
+          class="inline-flex size-11 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-accent-soft hover:text-text"
+        >
+          <SocialIcon icon={link.icon} />
+        </a>
+      </li>
+    );
+  })}
+</ul>

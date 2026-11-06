@@ -1,0 +1,84 @@
+---
+/**
+ * Homepage hero: who you are, what you do, and the three things a visitor might want next
+ * (see projects, get your résumé, contact you).
+ *
+ * Decisions:
+ * - The <h1> is your name and is never animated or hidden: it's the "largest contentful
+ *   paint" Lighthouse measures, so it must show the instant the HTML arrives.
+ * - One primary button (View Projects). Projects are the most persuasive part of a student
+ *   portfolio, so that's the action we point people toward.
+ * - The résumé button only links to the PDF once public/resume.pdf exists. Until then it's
+ *   shown disabled, so the live site never links to a 404.
+ * - The code card on the right shows OOP in action rather than claiming it.
+ */
+import { ArrowRight, Download, Mail } from 'lucide-react';
+import { site } from '../../data/site';
+import { publicFileExists } from '../../lib/files';
+import Reveal from '../motion/Reveal.astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import CodeCard from './CodeCard.astro';
+
+const hasResume = publicFileExists(site.links.resumePdf);
+const statusLine =
+  site.careerGoal ||
+  `${site.education.yearLevel} BSIT-SE student · Class of ${site.education.expectedGraduation}`;
+---
+
+<section aria-labelledby="hero-title" class="relative isolate overflow-hidden">
+  <!-- Decorative backdrop: a faint dot grid that fades out, plus a soft accent glow. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(var(--c-border)_1px,transparent_1px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"></div>
+    <div class="absolute -top-40 left-1/2 h-96 w-[48rem] max-w-[150vw] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"></div>
+  </div>
+
+  <Container class="grid items-center gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pt-28 lg:pb-28">
+    <div class="flex flex-col items-start">
+      <p class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-raised/70 px-3 py-1.5 text-xs font-medium text-text-muted backdrop-blur">
+        <!-- Status dot: the ping ring is decorative and skipped with reduced motion. -->
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="absolute inline-flex size-full rounded-full bg-accent opacity-60 motion-safe:animate-ping"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
+        {statusLine}
+      </p>
+
+      <h1
+        id="hero-title"
+        class="mt-6 text-5xl leading-[1.05] font-bold tracking-tight text-text sm:text-6xl xl:text-7xl"
+      >
+        {site.name}
+      </h1>
+
+      <p class="mt-4 font-mono text-sm text-accent-ink sm:text-base">{site.title}</p>
+
+      <p class="mt-6 max-w-xl text-lg text-text-muted sm:text-xl">{site.tagline}</p>
+
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="/projects/" size="lg">
+          View Projects <ArrowRight size={18} data-nudge />
+        </Button>
+        {hasResume ? (
+          <Button href={site.links.resumePdf} variant="secondary" size="lg" download>
+            <Download size={18} /> Download Résumé
+          </Button>
+        ) : (
+          <Button variant="secondary" size="lg" disabled title="Résumé PDF coming soon">
+            <Download size={18} /> Résumé (soon)
+          </Button>
+        )}
+        <Button href="/#contact" variant="ghost" size="lg">
+          <Mail size={18} /> Contact
+        </Button>
+      </div>
+
+      <SocialLinks class="mt-8" flush />
+    </div>
+
+    <Reveal delay={0.15} class="min-w-0">
+      <CodeCard />
+    </Reveal>
+  </Container>
+</section>

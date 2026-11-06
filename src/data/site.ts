@@ -67,8 +67,10 @@ export const site = {
   name: 'Lance Kyle F. Ebue',
   shortName: 'Lance', // used in compact spots like the navbar on phones
   title: 'Aspiring Software Engineer | BSIT-SE @ Aklan State University',
-  // TODO: one-line value statement for the hero (what you do + what you care about).
-  tagline: 'TODO: one-line value statement',
+  // Hero value statement. DRAFT built from the strengths you listed; TODO: rewrite it in your
+  // own voice. A good formula: what you build + how you build it + what you care about.
+  tagline:
+    'I build well-structured, object-oriented software and clean, accessible interfaces, one carefully broken-down problem at a time.',
   // TODO: 1–2 sentences, used for the meta description and link previews.
   description:
     'Portfolio of Lance Kyle F. Ebue, a BS Information Technology (Software Engineering) student at Aklan State University.',
@@ -83,8 +85,33 @@ export const site = {
   },
   location: 'Aklan, Philippines', // TODO: confirm (town/city if you want it shown)
 
-  // TODO: e.g. "Software engineering internship in 2027"
-  careerGoal: 'TODO: career goal',
+  // TODO: e.g. "Software engineering internship in 2027". Shown as a badge in the hero;
+  // left empty = hidden.
+  careerGoal: '',
+
+  /**
+   * Your three core strengths, shown in About and the hero's code card.
+   * `icon` is a Lucide icon name (https://lucide.dev/icons).
+   */
+  focusAreas: [
+    {
+      title: 'Object-oriented programming',
+      description:
+        'Java and Python: classes, inheritance, polymorphism, encapsulation, interfaces and design patterns, including in game development.',
+      icon: 'Boxes',
+    },
+    {
+      title: 'Front-end UI design',
+      description: 'HTML, CSS, JavaScript and React, with responsive and accessible layouts.',
+      icon: 'PanelsTopLeft',
+    },
+    {
+      title: 'Problem-solving',
+      description:
+        'Breaking problems into steps, choosing the right algorithm, and debugging methodically.',
+      icon: 'Puzzle',
+    },
+  ],
 
   links: {
     github: 'https://github.com/Noire-Phi',

@@ -1,23 +1,14 @@
 ---
 /**
- * TEMPORARY homepage. Phase 3 replaces this with the real hero and About section.
+ * Homepage. Each section is its own component in src/components/sections/, so this file
+ * reads like a table of contents. Later phases add Skills, Projects, Achievements and Contact.
  */
-import { ArrowRight } from 'lucide-react';
-import Button from '../components/ui/Button.astro';
-import Container from '../components/ui/Container.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import { site } from '../data/site';
+import About from '../components/sections/About.astro';
+import Hero from '../components/sections/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  <Container class="py-24">
-    <SectionHeading level={1} eyebrow="Coming soon" title={site.name} description={site.title}>
-      <div class="mt-4 flex flex-wrap gap-3">
-        <Button href="/styleguide/">
-          See the design system <ArrowRight size={18} data-nudge />
-        </Button>
-      </div>
-    </SectionHeading>
-  </Container>
+  <Hero />
+  <About />
 </BaseLayout>
