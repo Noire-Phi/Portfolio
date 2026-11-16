@@ -30,7 +30,8 @@ const { as: Tag = 'article', interactive = false, class: className, ...rest } = 
     'relative flex flex-col rounded-card border border-border bg-surface-raised p-6 shadow-card',
     interactive && [
       // Lift on hover; the transition timing is defined with the spotlight in global.css.
-      'motion-safe:hover:-translate-y-1 hover:border-border-strong',
+      // group/card lets children react to hovering the card (e.g. a thumbnail zoom).
+      'group/card motion-safe:hover:-translate-y-1 hover:border-border-strong',
       // Pressing the card dips it back down: touch feedback that the tap registered.
       'motion-safe:active:translate-y-0',
       // Focus ring on the card when the stretched link inside it has keyboard focus.

@@ -1,0 +1,45 @@
+---
+/**
+ * Homepage projects section: your pinned projects (featured: true), right after the hero,
+ * because projects are the most convincing thing on a student portfolio.
+ * Shows up to 3 (featured first, then newest), with a link to the full filterable list.
+ */
+import { ArrowRight } from 'lucide-react';
+import { getProjects } from '../../lib/projects';
+import Reveal from '../motion/Reveal.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const all = await getProjects();
+const shown = all.slice(0, 3);
+---
+
+{shown.length > 0 && (
+  <section id="projects" aria-labelledby="projects-title" class="py-section">
+    <Container class="flex flex-col gap-10">
+      <Reveal class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeading
+          id="projects-title"
+          eyebrow="01 / Projects"
+          title="Featured projects"
+          description="Things I've built, each with a case study of how and why."
+        />
+        {all.length > shown.length && (
+          <Button href="/projects/" variant="secondary" class="shrink-0">
+            All {all.length} projects <ArrowRight size={18} data-nudge />
+          </Button>
+        )}
+      </Reveal>
+
+      <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {shown.map((project) => (
+          <li>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </Reveal>
+    </Container>
+  </section>
+)}

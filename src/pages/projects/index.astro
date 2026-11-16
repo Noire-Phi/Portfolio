@@ -1,0 +1,112 @@
+---
+/**
+ * /projects/: every project, filterable by Java / Python / Web/UI.
+ *
+ * How the filter works: all cards are plain HTML, and a small script hides the ones that
+ * don't match. Without JavaScript you simply see every project. The choice is saved in the
+ * URL (?filter=java), so you can share or bookmark a filtered view.
+ * Accessibility: the buttons use aria-pressed (announced as "toggle button, pressed"), and a
+ * polite live region says how many projects are showing after each change.
+ */
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { categoryLabels, getProjects, type Category } from '../../lib/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = await getProjects();
+const count = (category: Category) =>
+  projects.filter((p) => p.data.categories.includes(category)).length;
+// Only offer filters that have projects; with one category the filter is pointless.
+const filters = (Object.keys(categoryLabels) as Category[]).filter((c) => count(c) > 0);
+const showFilter = filters.length > 1;
+const pill =
+  'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors border-border text-text-muted hover:border-border-strong hover:text-text aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-ink';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Projects by Lance Kyle F. Ebue: Java and Python object-oriented programs and web interfaces, each with a case study."
+>
+  <Container class="flex flex-col gap-10 py-16 sm:py-20">
+    <SectionHeading
+      level={1}
+      eyebrow="Work"
+      title="Projects"
+      description="Each one has a case study: the problem, my role, the design decisions, and what I learned."
+    />
+
+    {showFilter && (
+      <div class="flex flex-col gap-3">
+        <div role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" aria-pressed="true" class={pill}>
+            All <span class="text-xs opacity-70">{projects.length}</span>
+          </button>
+          {filters.map((category) => (
+            <button type="button" data-filter={category} aria-pressed="false" class={pill}>
+              {categoryLabels[category]}
+              <span class="text-xs opacity-70">{count(category)}</span>
+            </button>
+          ))}
+        </div>
+        <p data-filter-status aria-live="polite" class="sr-only" />
+      </div>
+    )}
+
+    {projects.length > 0 ? (
+      <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-3" data-reveal="stagger">
+        {projects.map((project) => (
+          <li data-categories={project.data.categories.join(' ')}>
+            <ProjectCard project={project} headingLevel={2} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-text-muted">Projects are on their way.</p>
+    )}
+  </Container>
+</BaseLayout>
+
+<script>
+  import { animate } from 'motion/mini';
+
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-categories]')];
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  function apply(filter: string) {
+    let shown = 0;
+    for (const item of items) {
+      const match = filter === 'all' || item.dataset.categories!.split(' ').includes(filter);
+      const wasHidden = item.hidden;
+      item.hidden = !match;
+      if (!match) continue;
+      shown++;
+      // Cards that just appeared fade in; skipped when the visitor prefers reduced motion.
+      if (wasHidden && document.documentElement.hasAttribute('data-motion')) {
+        animate(item, { opacity: [0, 1], transform: ['scale(0.97)', 'none'] }, { duration: 0.25 });
+      }
+    }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    const label = buttons.find((b) => b.dataset.filter === filter)?.firstChild?.textContent?.trim();
+    if (status) {
+      status.textContent = `Showing ${shown} ${filter === 'all' ? '' : `${label} `}project${shown === 1 ? '' : 's'}`;
+    }
+  }
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      apply(filter);
+      // Keep the choice in the URL without adding a history entry for every click.
+      const url = new URL(location.href);
+      if (filter === 'all') url.searchParams.delete('filter');
+      else url.searchParams.set('filter', filter);
+      history.replaceState(null, '', url);
+    }),
+  );
+
+  // Open the page already filtered when the URL says so (shared or bookmarked link).
+  const fromUrl = new URL(location.href).searchParams.get('filter');
+  if (fromUrl && buttons.some((b) => b.dataset.filter === fromUrl)) apply(fromUrl);
+</script>

@@ -1,0 +1,100 @@
+---
+/**
+ * One project in a grid: thumbnail, title, one-line summary, tech tags and links.
+ * Used on the homepage (featured) and on /projects/.
+ *
+ * The whole card opens the case study (stretched title link). "Live demo" and "Code" sit
+ * above that link (relative z-10) so they stay separately clickable, and each says which
+ * project it belongs to for screen readers ("Live demo of Focus Guardian"), because a page
+ * full of identical "Live demo" links is confusing when read as a list.
+ */
+import { Image } from 'astro:assets';
+import { ExternalLink } from 'lucide-react';
+import { techIconSlug } from '../../lib/icons';
+import type { Project } from '../../lib/projects';
+import BrandIcon from '../icons/BrandIcon.astro';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import CardLink from '../ui/CardLink.astro';
+
+interface Props {
+  project: Project;
+  /** Keep the heading outline in order: h3 under a section's h2, h2 on its own page. */
+  headingLevel?: 2 | 3;
+}
+
+const { project, headingLevel = 3 } = Astro.props;
+const { title, summary, tech, featured, draft, thumbnail, thumbnailAlt, liveUrl, repoUrl } =
+  project.data;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const href = `/projects/${project.id}/`;
+const placeholderIcon = tech.map(techIconSlug).find(Boolean);
+const maxTags = 5;
+---
+
+<Card interactive class="h-full">
+  <!-- Thumbnail bleeds to the card edges (cancels the card's 1.5rem padding). -->
+  <div class="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-card border-b border-border">
+    {thumbnail ? (
+      <Image
+        src={thumbnail}
+        alt={thumbnailAlt ?? ''}
+        widths={[400, 640, 800]}
+        sizes="(min-width: 1280px) 24rem, (min-width: 768px) 50vw, 100vw"
+        class="aspect-video w-full object-cover transition-transform duration-500 ease-(--ease-out-soft) motion-safe:group-hover/card:scale-[1.03]"
+      />
+    ) : (
+      <div
+        aria-hidden="true"
+        class="grid aspect-video place-items-center bg-accent-soft text-accent-ink"
+      >
+        {placeholderIcon ? (
+          <BrandIcon slug={placeholderIcon} size={48} />
+        ) : (
+          <span class="font-display text-5xl font-bold">{title[0]}</span>
+        )}
+      </div>
+    )}
+  </div>
+
+  {(featured || draft) && (
+    <div class="mb-3 flex gap-2">
+      {featured && <Badge variant="accent">Featured</Badge>}
+      {draft && <Badge>Draft (hidden on live site)</Badge>}
+    </div>
+  )}
+
+  <Heading class="text-xl font-bold">
+    <CardLink href={href}>{title}</CardLink>
+  </Heading>
+  <p class="mt-2 text-sm text-text-muted">{summary}</p>
+
+  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech used">
+    {tech.slice(0, maxTags).map((name) => (
+      <li>
+        <Badge icon={techIconSlug(name)}>{name}</Badge>
+      </li>
+    ))}
+    {tech.length > maxTags && (
+      <li>
+        <Badge>+{tech.length - maxTags} more</Badge>
+      </li>
+    )}
+  </ul>
+
+  {(liveUrl || repoUrl) && (
+    <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-6">
+      {liveUrl && (
+        <Button href={liveUrl} variant="secondary">
+          <ExternalLink size={16} /> Live demo<span class="sr-only"> of {title}</span>
+        </Button>
+      )}
+      {repoUrl && (
+        <Button href={repoUrl} variant="ghost">
+          <BrandIcon slug="github" /> Code<span class="sr-only"> for {title}</span>
+        </Button>
+      )}
+    </div>
+  )}
+</Card>
