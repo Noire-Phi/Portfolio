@@ -1,0 +1,119 @@
+---
+/**
+ * Skills section, driven entirely by `skills` in site.ts.
+ *
+ * Why levels instead of percentage bars: "Java 80%" means nothing (80% of what?) and
+ * invites the question "so what's the missing 20%?" in an interview. Three plainly defined
+ * levels are honest, and they're shown with dots + a word, never color alone.
+ * Fundamentals come first because they're what a 2nd-year student is really being judged on.
+ */
+import { Boxes, Database, PanelsTopLeft, Puzzle, Users, Wrench } from 'lucide-react';
+import { site, type SkillGroup } from '../../data/site';
+import BrandIcon from '../icons/BrandIcon.astro';
+import SocialIcon from '../icons/SocialIcon.astro';
+import Reveal from '../motion/Reveal.astro';
+import Badge from '../ui/Badge.astro';
+import Card from '../ui/Card.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import CurrentlyLearning from './CurrentlyLearning.astro';
+
+const groupIcons = { Boxes, Database, PanelsTopLeft, Puzzle, Users, Wrench };
+const isDev = import.meta.env.DEV;
+// Empty groups (e.g. Databases before you fill it in) only appear in dev, as a reminder.
+const groups: readonly SkillGroup[] = site.skills.filter(
+  (group) => group.skills.length > 0 || isDev,
+);
+
+const levels = [
+  { level: 'learning', meaning: 'Studying it now; I can build small exercises with a guide.' },
+  { level: 'comfortable', meaning: "I've built projects with it and can work on my own." },
+  { level: 'proficient', meaning: 'I use it often and can explain it to others.' },
+] as const;
+---
+
+<section id="skills" aria-labelledby="skills-title" class="bg-surface/50 py-section">
+  <Container class="flex flex-col gap-10">
+    <Reveal class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading
+        id="skills-title"
+        eyebrow="02 / Skills"
+        title="What I work with"
+        description="Fundamentals first. Levels are honest descriptions, not made-up percentages."
+      />
+      <!-- Legend: what each level means. -->
+      <dl class="grid shrink-0 gap-2 text-sm lg:max-w-sm">
+        {levels.map(({ level, meaning }) => (
+          <div class="flex items-start gap-3">
+            <dt class="w-32 shrink-0">
+              <Badge level={level} />
+            </dt>
+            <dd class="text-text-muted">{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </Reveal>
+
+    <CurrentlyLearning />
+
+    <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {groups.map((group) => {
+        const Icon = groupIcons[group.icon];
+        const links = group.links ?? [];
+        return (
+          <li>
+            <Card as="div" class="h-full">
+              <div class="flex items-center gap-3">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink">
+                  <Icon size={20} />
+                </span>
+                <h3 class="text-lg font-bold">{group.title}</h3>
+              </div>
+              <p class="mt-3 text-sm text-text-muted">{group.description}</p>
+
+              {group.skills.length > 0 ? (
+                <ul class="mt-5 flex flex-col divide-y divide-border border-t border-border">
+                  {group.skills.map((skill) => (
+                    <li class="flex items-center justify-between gap-3 py-2.5">
+                      <span class="flex min-w-0 items-center gap-2 text-sm font-medium">
+                        {skill.icon && <BrandIcon slug={skill.icon} class="text-text-muted" />}
+                        {skill.name}
+                        {/* Read as "Java: Learning" instead of "Java Learning". */}
+                        <span class="sr-only">:</span>
+                      </span>
+                      <Badge level={skill.level} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="mt-5 rounded-lg border border-dashed border-border-strong p-3 text-xs text-text-muted">
+                  Dev hint: this group is empty, so it's hidden on the live site. Add skills to it
+                  in site.ts.
+                </p>
+              )}
+
+              {links.length > 0 && (
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  {links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-4 text-sm font-medium transition-colors hover:bg-surface"
+                      >
+                        <SocialIcon icon={link.icon} size={16} />
+                        {link.label}
+                        <span class="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          </li>
+        );
+      })}
+    </Reveal>
+  </Container>
+</section>

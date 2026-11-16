@@ -1,6 +1,7 @@
 ---
 /**
- * About section: your story, a photo, quick facts, what you're learning, and your focus areas.
+ * About section: your story, a photo, quick facts and your focus areas.
+ * ("Currently learning" lives in the Skills section.)
  *
  * Where to edit:
  * - The story:     src/data/about.md (plain Markdown, no code)
@@ -12,7 +13,7 @@
  *   screen readers announce them as pairs.
  * - The photo goes through astro:assets <Image>, which resizes it, converts it to WebP and
  *   lazy-loads it, so a 4 MB phone photo becomes a ~40 KB image.
- * - Missing content (no photo yet, empty "learning" list) shows a helpful hint while you
+ * - Missing content (no photo yet) shows a helpful hint while you
  *   run `npm run dev`, but is simply hidden on the live site.
  */
 import { Image } from 'astro:assets';
@@ -30,7 +31,6 @@ import {
 import { Content as Story } from '../../data/about.md';
 import { site } from '../../data/site';
 import Reveal from '../motion/Reveal.astro';
-import Badge from '../ui/Badge.astro';
 import Card from '../ui/Card.astro';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -121,31 +121,11 @@ const initials = `${names[0]?.[0] ?? ''}${names.at(-1)?.[0] ?? ''}`;
         </Card>
       </Reveal>
 
-      <!-- Right column: story, learning, focus areas -->
+      <!-- Right column: story and focus areas -->
       <div class="flex min-w-0 flex-col gap-10">
         <Reveal class="prose max-w-prose prose-lg">
           <Story />
         </Reveal>
-
-        {(site.currentlyLearning.length > 0 || isDev) && (
-          <Reveal>
-            <h3 class="font-display text-lg font-bold">What I'm learning now</h3>
-            {site.currentlyLearning.length > 0 ? (
-              <ul class="mt-3 flex flex-wrap gap-2">
-                {site.currentlyLearning.map((topic) => (
-                  <li>
-                    <Badge variant="accent">{topic}</Badge>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p class="mt-2 text-sm text-text-muted">
-                Dev hint: add topics to <code class="font-mono">currentlyLearning</code> in site.ts.
-                This block is hidden on the live site until you do.
-              </p>
-            )}
-          </Reveal>
-        )}
 
         <div>
           <h3 class="font-display text-lg font-bold">What I focus on</h3>

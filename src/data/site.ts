@@ -19,7 +19,11 @@ export interface Skill {
 export interface SkillGroup {
   title: string;
   description: string;
-  skills: Skill[];
+  /** Lucide icon for the card header (the Skills section maps these names to icons). */
+  icon: 'Boxes' | 'PanelsTopLeft' | 'Puzzle' | 'Wrench' | 'Database' | 'Users';
+  skills: readonly Skill[];
+  /** Optional profile links shown under the group, e.g. your LeetCode page. */
+  links?: readonly SocialLink[];
 }
 
 export interface SocialLink {
@@ -123,15 +127,23 @@ export const site = {
   // Formspree form ID from https://formspree.io (Phase 7). Safe to commit: it's public.
   formspreeId: '', // TODO
 
-  /** Edit this list as you go; it powers the "Currently Learning" strip. */
+  /** Edit this list as you go; it powers the "Currently learning" strip in Skills (and the code card). */
   currentlyLearning: [
     // TODO: what you're studying right now, e.g. 'Spring Boot', 'Data Structures in Java'
   ] as string[],
 
-  /** Levels are placeholders: set each one honestly in Phase 4. */
+  /**
+   * Skill groups for the Skills section. Every level starts at 'learning': TODO set each one
+   * honestly. The definitions shown on the site:
+   *   learning    = studying it now; I can build small exercises with a guide
+   *   comfortable = I've built projects with it and can work on my own using the docs
+   *   proficient  = I use it often and can explain it to others
+   * An empty group (like Databases until you fill it) is hidden on the live site.
+   */
   skills: [
     {
       title: 'Object-Oriented Programming',
+      icon: 'Boxes',
       description: 'Designing programs as classes and objects that are easy to extend.',
       skills: [
         { name: 'Java', level: 'learning', icon: 'openjdk' },
@@ -143,6 +155,7 @@ export const site = {
     },
     {
       title: 'Front-End & UI Design',
+      icon: 'PanelsTopLeft',
       description: 'Responsive, accessible interfaces.',
       skills: [
         { name: 'HTML5', level: 'learning', icon: 'html5' },
@@ -158,15 +171,22 @@ export const site = {
     },
     {
       title: 'Problem-Solving & CS Fundamentals',
+      icon: 'Puzzle',
       description: 'Breaking problems into steps and debugging methodically.',
       skills: [
         { name: 'Data structures', level: 'learning' },
         { name: 'Algorithms', level: 'learning' },
         { name: 'Debugging', level: 'learning' },
       ],
+      // TODO: add your practice profiles (empty list = nothing shown), e.g.
+      // { label: 'LeetCode', href: 'https://leetcode.com/u/your-name/', icon: 'leetcode' },
+      // { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/your-name', icon: 'hackerrank' },
+      // { label: 'Codewars', href: 'https://www.codewars.com/users/your-name', icon: 'codewars' },
+      links: [] as SocialLink[],
     },
     {
       title: 'Tools',
+      icon: 'Wrench',
       description: 'What I use day to day.',
       skills: [
         { name: 'Git & GitHub', level: 'learning', icon: 'github' },
@@ -178,6 +198,7 @@ export const site = {
     },
     {
       title: 'Databases',
+      icon: 'Database',
       description: 'TODO: keep only the ones you have actually used.',
       skills: [
         // TODO: e.g. { name: 'MySQL', level: 'learning', icon: 'mysql' },
@@ -185,6 +206,7 @@ export const site = {
     },
     {
       title: 'Soft Skills',
+      icon: 'Users',
       description: 'How I work with people.',
       skills: [
         { name: 'Teamwork', level: 'learning' },

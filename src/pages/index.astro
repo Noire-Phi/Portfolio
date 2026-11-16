@@ -1,14 +1,16 @@
 ---
 /**
  * Homepage. Each section is its own component in src/components/sections/, so this file
- * reads like a table of contents. Later phases add Skills, Projects, Achievements and Contact.
+ * reads like a table of contents. Later phases add Projects, Achievements and Contact.
  */
 import About from '../components/sections/About.astro';
 import Hero from '../components/sections/Hero.astro';
+import Skills from '../components/sections/Skills.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
   <Hero />
   <About />
+  <Skills />
 </BaseLayout>
