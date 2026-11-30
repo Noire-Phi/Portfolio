@@ -1,7 +1,19 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./dist",
+      "startServerCommand": "npm run preview -- --port 9009",
+      "startServerReadyPattern": "Local",
+      "startServerReadyTimeout": 60000,
+      "url": [
+        "http://localhost:9009/Portfolio/",
+        "http://localhost:9009/Portfolio/projects/",
+        "http://localhost:9009/Portfolio/projects/focus-guardian/",
+        "http://localhost:9009/Portfolio/projects/aetherforge/",
+        "http://localhost:9009/Portfolio/resume/",
+        "http://localhost:9009/Portfolio/blog/",
+        "http://localhost:9009/Portfolio/styleguide/",
+        "http://localhost:9009/Portfolio/404.html"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--no-sandbox"

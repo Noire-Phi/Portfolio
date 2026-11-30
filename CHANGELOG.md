@@ -5,6 +5,19 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.0.1] - 2026-12-01
+
+### Changed
+
+- The repository is now named `Portfolio`, so the site moved from https://noire-phi.github.io to
+  https://noire-phi.github.io/Portfolio/. Every internal link, the sitemap, `robots.txt`, canonical
+  and Open Graph URLs now go through one `base` setting and a `withBase()` helper.
+- Lighthouse CI serves the built site from the same sub-path it is deployed to.
+
+### Added
+
+- AetherForge: The Cold Hearth as a featured project with a full case study.
+
 ## [1.0.0] - 2026-11-30
 
 The first release.

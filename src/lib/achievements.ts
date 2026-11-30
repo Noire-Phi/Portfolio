@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import { hasContact } from '../data/site';
 import { getPosts } from './blog';
+import { withBase } from './url';
 
 /** Org roles and volunteering (experience entries of those kinds), current ones first. */
 export async function getInvolvement() {
@@ -35,10 +36,15 @@ export async function getVisibleNav<T extends { href: string }>(items: readonly 
     hasAchievementsSection(),
     getPosts().then((posts) => posts.length > 0),
   ]);
-  return items.filter(
-    (item) =>
-      (item.href !== '/#achievements' || showAchievements) &&
-      (item.href !== '/blog/' || showBlog) &&
-      (item.href !== '/#contact' || hasContact || import.meta.env.DEV),
+  return (
+    items
+      .filter(
+        (item) =>
+          (item.href !== '/#achievements' || showAchievements) &&
+          (item.href !== '/blog/' || showBlog) &&
+          (item.href !== '/#contact' || hasContact || import.meta.env.DEV),
+      )
+      // Add the site's base path (/Portfolio) once, here, so no other file has to think about it.
+      .map((item) => ({ ...item, href: withBase(item.href) }))
   );
 }

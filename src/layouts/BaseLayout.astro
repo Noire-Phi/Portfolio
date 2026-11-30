@@ -11,6 +11,7 @@ import Navbar from '../components/layout/Navbar.astro';
 import ThemeScript from '../components/layout/ThemeScript.astro';
 import { design, site, socialLinks } from '../data/site';
 import '../styles/global.css';
+import { withBase } from '../lib/url';
 
 interface Props {
   /** Page-specific title. Leave out on the homepage to use just your name. */
@@ -34,12 +35,12 @@ const personJsonLd = {
   url: site.url,
   jobTitle: 'Aspiring Software Engineer',
   description: site.description,
-  image: new URL('/og-image.png', Astro.site).href,
+  image: new URL(withBase('/og-image.png'), Astro.site).href,
   alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.school },
   knowsAbout: site.skills.flatMap((g) => g.skills.map((s) => s.name)),
   sameAs: socialLinks.filter((l) => l.href.startsWith('http')).map((l) => l.href),
 };
-const isHome = Astro.url.pathname === '/';
+const isHome = Astro.url.pathname === withBase('/');
 
 // Only the chosen pairing is loaded, so visitors don't download fonts the page never uses.
 const loadGrotesk = allFonts || design.fonts === 'grotesk';
@@ -59,16 +60,16 @@ const loadPlex = allFonts || design.fonts === 'plex';
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+    <meta property="og:image" content={new URL(withBase('/og-image.png'), Astro.site)} />
     <meta property="og:image:alt" content={`${site.name}, ${site.title}`} />
     <meta property="og:locale" content="en_PH" />
     <meta name="twitter:card" content="summary_large_image" />

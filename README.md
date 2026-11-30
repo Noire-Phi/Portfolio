@@ -4,7 +4,7 @@ My personal developer portfolio: projects with case studies, skills, achievement
 printable résumé. I'm a 2nd-year BS Information Technology (Software Engineering) student at
 Aklan State University.
 
-**Live site:** https://noire-phi.github.io
+**Live site:** https://noire-phi.github.io/Portfolio/
 
 Built with [Astro](https://astro.build), TypeScript, Tailwind CSS v4, React (only where needed)
 and [Motion](https://motion.dev). Content lives in Markdown files, so adding a project,
@@ -15,13 +15,14 @@ achievement or blog post means adding **one file** and no code changes.
 You need [Node.js](https://nodejs.org/) 24 (the version is in `.nvmrc`).
 
 ```bash
-git clone https://github.com/Noire-Phi/Noire-Phi.github.io.git
-cd Noire-Phi.github.io
+git clone https://github.com/Noire-Phi/Portfolio.git
+cd Portfolio
 npm ci
 npm run dev
 ```
 
-Then open http://localhost:4321.
+Then open the address it prints, followed by `/Portfolio/` (for example http://localhost:4321/Portfolio/).
+The site is served from that sub-path locally too, so it behaves exactly like the deployed one.
 
 | Command           | What it does                                                       |
 | ----------------- | ------------------------------------------------------------------ |
@@ -135,7 +136,10 @@ The site is also rebuilt every Monday so the GitHub activity section stays fresh
 ## Deploying
 
 In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. After that, every
-push to `main` that passes the checks is published. For the GitHub section's pinned repos and
+push to `main` that passes the checks is published to `https://noire-phi.github.io/Portfolio/`.
+That sub-path comes from the repository name: it is set once as `base` in `astro.config.mjs`, and every
+internal link uses `withBase()` from `src/lib/url.ts`. Renaming the repository means changing `base`,
+`site.url` in `src/data/site.ts`, and the README. For the GitHub section's pinned repos and
 contribution graph, the build uses the token GitHub Actions provides (`GITHUB_TOKEN`); on your own
 computer it falls back to your recent public repos.
 

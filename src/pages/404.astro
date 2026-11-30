@@ -5,6 +5,7 @@ import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
 ---
 
 <BaseLayout title="Page not found" description="This page doesn't exist." noindex>
@@ -18,10 +19,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       description="That page doesn't exist, or it moved. Here are a couple of places to go instead."
     />
     <div class="flex flex-wrap gap-3">
-      <Button href="/">
+      <Button href={withBase('/')}>
         <Home size={18} /> Back home
       </Button>
-      <Button href="/projects/" variant="secondary">
+      <Button href={withBase('/projects/')} variant="secondary">
         See projects <ArrowRight size={18} data-nudge />
       </Button>
     </div>

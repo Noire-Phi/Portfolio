@@ -104,7 +104,7 @@ const h2 =
                 </p>
                 <p>{data.summary}</p>
                 <p class="text-text-muted">
-                  {(data.liveUrl ?? `${site.url}/projects/${id}/`).replace('https://', '')}
+                  {(data.liveUrl ?? `${site.url}projects/${id}/`).replace('https://', '')}
                   {data.repoUrl && `  ·  ${data.repoUrl.replace('https://', '')}`}
                 </p>
               </li>

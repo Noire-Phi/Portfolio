@@ -8,6 +8,7 @@ import Badge from '../../components/ui/Badge.astro';
 import Container from '../../components/ui/Container.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPosts, type Post } from '../../lib/blog';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -22,7 +23,7 @@ const { Content } = await render(post);
   <ScrollProgress />
   <Container size="prose" as="article" class="py-12 sm:py-16">
     <a
-      href="/blog/"
+      href={withBase('/blog/')}
       class="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-medium text-text-muted transition-colors hover:text-text"
     >
       <ArrowLeft size={16} /> All posts

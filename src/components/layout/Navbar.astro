@@ -18,6 +18,7 @@ import { nav as allNav, site } from '../../data/site';
 import { getVisibleNav } from '../../lib/achievements';
 import Container from '../ui/Container.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { withBase } from '../../lib/url';
 
 const path = Astro.url.pathname;
 /** Page links ("/blog/") are active on that page and its children; "/#section" links never are. */
@@ -31,7 +32,7 @@ const nav = await getVisibleNav(allNav);
 >
   <Container class="flex h-nav items-center justify-between gap-4">
     <a
-      href="/"
+      href={withBase('/')}
       class="group -mx-2 flex min-h-11 items-center gap-2 rounded-lg px-2 font-display text-base font-bold"
     >
       <span

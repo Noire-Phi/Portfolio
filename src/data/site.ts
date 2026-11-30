@@ -85,7 +85,8 @@ export const site = {
   // TODO: 1–2 sentences, used for the meta description and link previews.
   description:
     'Portfolio of Lance Kyle F. Ebue, a BS Information Technology (Software Engineering) student at Aklan State University.',
-  url: 'https://noire-phi.github.io',
+  // Includes the base path (the repo is named Portfolio), with a trailing slash.
+  url: 'https://noire-phi.github.io/Portfolio/',
   locale: 'en',
 
   education: {

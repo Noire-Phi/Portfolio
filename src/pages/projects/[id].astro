@@ -19,6 +19,7 @@ import Container from '../../components/ui/Container.astro';
 import { techIconSlug } from '../../lib/icons';
 import { categoryLabels, getProjects, type Project } from '../../lib/projects';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -57,7 +58,7 @@ const when = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', 
   <ScrollProgress />
   <Container as="article" class="py-12 sm:py-16">
     <a
-      href="/projects/"
+      href={withBase('/projects/')}
       class="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-medium text-text-muted transition-colors hover:text-text"
     >
       <ArrowLeft size={16} /> All projects
@@ -168,7 +169,7 @@ const when = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', 
       >
         {prev ? (
           <a
-            href={`/projects/${prev.id}/`}
+            href={withBase(`/projects/${prev.id}/`)}
             class="group rounded-card border border-border p-5 transition-colors hover:border-border-strong"
           >
             <span class="flex items-center gap-1 text-xs text-text-muted">
@@ -181,7 +182,7 @@ const when = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', 
         )}
         {next && (
           <a
-            href={`/projects/${next.id}/`}
+            href={withBase(`/projects/${next.id}/`)}
             class="group rounded-card border border-border p-5 text-right transition-colors hover:border-border-strong"
           >
             <span class="flex items-center justify-end gap-1 text-xs text-text-muted">

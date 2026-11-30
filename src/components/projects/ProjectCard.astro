@@ -17,6 +17,7 @@ import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 import Card from '../ui/Card.astro';
 import CardLink from '../ui/CardLink.astro';
+import { withBase } from '../../lib/url';
 
 interface Props {
   project: Project;
@@ -28,7 +29,7 @@ const { project, headingLevel = 3 } = Astro.props;
 const { title, summary, tech, featured, draft, thumbnail, thumbnailAlt, liveUrl, repoUrl } =
   project.data;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
-const href = `/projects/${project.id}/`;
+const href = withBase(`/projects/${project.id}/`);
 const placeholderIcon = tech.map(techIconSlug).find(Boolean);
 const maxTags = 5;
 ---

@@ -11,6 +11,7 @@ import ProjectCard from '../projects/ProjectCard.astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import { withBase } from '../../lib/url';
 
 const all = await getProjects();
 const shown = all.slice(0, 3);
@@ -27,7 +28,7 @@ const shown = all.slice(0, 3);
           description="Things I've built, each with a case study of how and why."
         />
         {all.length > shown.length && (
-          <Button href="/projects/" variant="secondary" class="shrink-0">
+          <Button href={withBase('/projects/')} variant="secondary" class="shrink-0">
             All {all.length} projects <ArrowRight size={18} data-nudge />
           </Button>
         )}

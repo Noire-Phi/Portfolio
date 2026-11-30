@@ -20,6 +20,7 @@ import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
 import CodeCard from './CodeCard.astro';
+import { withBase } from '../../lib/url';
 
 const hasResume = publicFileExists(site.links.resumePdf);
 const statusLine =
@@ -58,11 +59,11 @@ const statusLine =
       <p class="mt-6 max-w-xl text-lg text-text-muted sm:text-xl">{site.tagline}</p>
 
       <div class="mt-9 flex flex-wrap gap-3">
-        <Button href="/projects/" size="lg">
+        <Button href={withBase('/projects/')} size="lg">
           View Projects <ArrowRight size={18} data-nudge />
         </Button>
         {hasResume ? (
-          <Button href={site.links.resumePdf} variant="secondary" size="lg" download>
+          <Button href={withBase(site.links.resumePdf)} variant="secondary" size="lg" download>
             <Download size={18} /> Download Résumé
           </Button>
         ) : (
@@ -71,7 +72,7 @@ const statusLine =
           </Button>
         )}
         {hasContact && (
-          <Button href="/#contact" variant="ghost" size="lg">
+          <Button href={withBase('/#contact')} variant="ghost" size="lg">
             <Mail size={18} /> Contact
           </Button>
         )}

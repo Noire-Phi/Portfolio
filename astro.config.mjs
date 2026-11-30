@@ -8,9 +8,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // The repo is named Noire-Phi.github.io, so GitHub Pages serves it at the domain root.
-  // That means no `base` path is needed, and every link can start with "/".
+  // The repo is named Portfolio, so GitHub Pages serves it at https://noire-phi.github.io/Portfolio/
+  // (only a repo named <user>.github.io gets the bare domain). `base` is that sub-path; internal
+  // links go through withBase() in src/lib/url.ts so they carry it too.
   site: 'https://noire-phi.github.io',
+  base: '/Portfolio/',
 
   // Static output = plain HTML files, which is exactly what GitHub Pages can host.
   output: 'static',
