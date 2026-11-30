@@ -1,6 +1,7 @@
 ---
 # Copy this file, rename it (e.g. library-system.md, the name becomes the URL),
 # and fill it in. Files starting with "_" are ignored by the site.
+# If a title or summary contains a colon (:), put the whole value in quotes.
 title: Project name
 summary: One line, under 160 characters, saying what it does and for whom.
 date: 2026-01-31
