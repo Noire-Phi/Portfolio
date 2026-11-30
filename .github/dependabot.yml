@@ -1,0 +1,20 @@
+# Dependabot opens a pull request each week when a dependency has a new version. The workflow
+# then runs lint, build and Lighthouse on that PR, so you only merge updates that pass.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # One PR for all minor and patch updates instead of a PR per package
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday

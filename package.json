@@ -1,7 +1,7 @@
 {
   "name": "noire-phi-github-io",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "engines": {
     "node": ">=22.23.4"
@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "astro",
-    "brand": "node scripts/make-brand-assets.mjs"
+    "brand": "node scripts/make-brand-assets.mjs",
+    "lhci": "npx --yes @lhci/cli@0.15.x autorun"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.6",

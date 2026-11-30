@@ -1,0 +1,99 @@
+# Every push and pull request: format check -> lint -> type-check -> build -> Lighthouse CI.
+# Pushes to main that pass are then published to GitHub Pages. The same checks run locally:
+#   npm run format:check && npm run lint && npm run check && npm run build
+name: Check and deploy
+
+on:
+  push:
+  pull_request:
+  # Run it by hand from the Actions tab, e.g. to redeploy main
+  workflow_dispatch:
+  # Rebuild weekly so the GitHub activity section (pinned repos, contribution graph) stays fresh
+  schedule:
+    - cron: '0 3 * * 1'
+
+# Read-only by default; only the deploy job gets more
+permissions:
+  contents: read
+
+# A newer push to a branch replaces a run still in progress, except on main, where a
+# deploy is never cut off halfway
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      # `npm run build` type-checks too, but failing here gives a faster, clearer message
+      - name: Type-check
+        run: npm run check
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The token lets the build ask GitHub for your pinned repos and contribution graph.
+      # It only ever lives in the build; nothing is sent to visitors' browsers.
+      - name: Build
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Fails the run if a score drops below the limits in lighthouserc.json, so performance
+      # and accessibility can't silently regress.
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.x autorun
+
+      - uses: actions/configure-pages@v6
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  # Main only, and only once everything above passes
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
