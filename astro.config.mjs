@@ -18,6 +18,16 @@ export default defineConfig({
   // "/projects/focus-guardian/" style URLs, matching how GitHub Pages serves folders.
   trailingSlash: 'always',
 
+  // Code fences in Markdown (blog posts, case studies) use the same light/dark theme pair as
+  // the hero's code card. defaultColor:false writes both colors on every token, and
+  // global.css picks one from our own data-theme, so code follows the theme toggle.
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light-default', dark: 'github-dark-default' },
+      defaultColor: false,
+    },
+  },
+
   integrations: [
     react(),
     mdx(),

@@ -313,6 +313,29 @@ html[data-theme-vt] [data-navbar] {
   background-color: transparent !important;
 }
 
+/* Code fences inside blog posts and case studies sit on a tinted panel. */
+.prose .astro-code {
+  background-color: var(--c-surface-raised) !important;
+  border: 1px solid var(--c-border);
+  border-radius: 0.75rem;
+}
+
+/* Printing (the résumé page): always black on white, whatever theme is on screen. */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  :root[data-palette][data-theme='dark'] {
+    --c-bg: #fff !important;
+    --c-surface: #fff !important;
+    --c-surface-raised: #fff !important;
+    --c-border: #d4d4d8 !important;
+    --c-border-strong: #71717a !important;
+    --c-text: #000 !important;
+    --c-text-muted: #3f3f46 !important;
+    --c-accent-ink: #1d4ed8 !important;
+  }
+}
+
 /* Blog posts and case studies use Tailwind Typography (`prose`). Pointing its colors at our
    tokens means it follows light/dark and the palette automatically: no `prose-invert`. */
 .prose {

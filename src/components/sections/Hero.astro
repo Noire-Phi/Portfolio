@@ -13,7 +13,7 @@
  * - The code card on the right shows OOP in action rather than claiming it.
  */
 import { ArrowRight, Download, Mail } from 'lucide-react';
-import { site } from '../../data/site';
+import { hasContact, site } from '../../data/site';
 import { publicFileExists } from '../../lib/files';
 import Reveal from '../motion/Reveal.astro';
 import Button from '../ui/Button.astro';
@@ -69,9 +69,11 @@ const statusLine =
             <Download size={18} /> Résumé (soon)
           </Button>
         )}
-        <Button href="/#contact" variant="ghost" size="lg">
-          <Mail size={18} /> Contact
-        </Button>
+        {hasContact && (
+          <Button href="/#contact" variant="ghost" size="lg">
+            <Mail size={18} /> Contact
+          </Button>
+        )}
       </div>
 
       <SocialLinks class="mt-8" flush />

@@ -1,0 +1,52 @@
+---
+/**
+ * Optional quotes from professors, teammates or org mates, from `testimonials` in site.ts.
+ * Only add REAL quotes you have permission to publish. The section is hidden while the list
+ * is empty (and shows a hint in dev).
+ */
+import { site } from '../../data/site';
+import Reveal from '../motion/Reveal.astro';
+import Card from '../ui/Card.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const items = site.testimonials;
+const isDev = import.meta.env.DEV;
+---
+
+{(items.length > 0 || isDev) && (
+  <section id="testimonials" aria-labelledby="testimonials-title" class="py-section">
+    <Container class="flex flex-col gap-10">
+      <Reveal>
+        <SectionHeading
+          id="testimonials-title"
+          eyebrow="Kind words"
+          title="What others say"
+          description="Quotes shared with permission."
+        />
+      </Reveal>
+      {items.length > 0 ? (
+        <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2">
+          {items.map((t) => (
+            <li>
+              <Card as="figure" class="h-full">
+                <blockquote class="text-base">
+                  <p>“{t.quote}”</p>
+                </blockquote>
+                <figcaption class="mt-auto pt-5 text-sm">
+                  <span class="font-semibold">{t.name}</span>
+                  <span class="text-text-muted">, {t.role}</span>
+                </figcaption>
+              </Card>
+            </li>
+          ))}
+        </Reveal>
+      ) : (
+        <p class="rounded-card border border-dashed border-border-strong p-5 text-sm text-text-muted">
+          Dev hint: add real quotes to <code class="font-mono">testimonials</code> in site.ts.
+          Hidden on the live site until you do.
+        </p>
+      )}
+    </Container>
+  </section>
+)}

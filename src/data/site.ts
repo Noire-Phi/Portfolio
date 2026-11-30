@@ -33,6 +33,13 @@ export interface SocialLink {
   icon: 'github' | 'linkedin' | 'email' | 'codewars' | 'leetcode' | 'hackerrank';
 }
 
+export interface Testimonial {
+  quote: string;
+  name: string;
+  /** e.g. "Professor, Aklan State University" or "Teammate on the Library System project" */
+  role: string;
+}
+
 export interface NavItem {
   label: string;
   href: string;
@@ -127,6 +134,12 @@ export const site = {
   // Formspree form ID from https://formspree.io (Phase 7). Safe to commit: it's public.
   formspreeId: '', // TODO
 
+  /**
+   * Optional quotes, only REAL ones you have permission to publish. Empty = section hidden.
+   * Example: { quote: "...", name: "Full Name", role: "Professor, Aklan State University" }
+   */
+  testimonials: [] as Testimonial[],
+
   /** Edit this list as you go; it powers the "Currently learning" strip in Skills (and the code card). */
   currentlyLearning: [
     // TODO: what you're studying right now, e.g. 'Spring Boot', 'Data Structures in Java'
@@ -216,6 +229,9 @@ export const site = {
     },
   ] satisfies SkillGroup[],
 } as const;
+
+/** True once there is a way to reach you (a Formspree form or a public email). */
+export const hasContact = Boolean(site.formspreeId || site.links.email);
 
 /** Social links built from `site.links`, skipping any that are still empty. */
 export const socialLinks: SocialLink[] = (

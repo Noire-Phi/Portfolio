@@ -1,8 +1,10 @@
 /**
- * Shared by the Achievements section and the navigation, so the "Achievements" link only
- * appears when the section it points to is actually on the page.
+ * Shared by the homepage sections and the navigation, so a nav link only appears when the
+ * section or page it points to actually has something to show.
  */
 import { getCollection } from 'astro:content';
+import { hasContact } from '../data/site';
+import { getPosts } from './blog';
 
 /** Org roles and volunteering (experience entries of those kinds), current ones first. */
 export async function getInvolvement() {
@@ -27,8 +29,16 @@ export async function hasAchievementsSection(): Promise<boolean> {
   return achievements.length + certifications.length + involvement.length > 0;
 }
 
-/** Navigation items, minus the Achievements link while that section is hidden. */
+/** Navigation items, minus links to sections or pages that have nothing to show yet. */
 export async function getVisibleNav<T extends { href: string }>(items: readonly T[]): Promise<T[]> {
-  const showAchievements = await hasAchievementsSection();
-  return items.filter((item) => item.href !== '/#achievements' || showAchievements);
+  const [showAchievements, showBlog] = await Promise.all([
+    hasAchievementsSection(),
+    getPosts().then((posts) => posts.length > 0),
+  ]);
+  return items.filter(
+    (item) =>
+      (item.href !== '/#achievements' || showAchievements) &&
+      (item.href !== '/blog/' || showBlog) &&
+      (item.href !== '/#contact' || hasContact || import.meta.env.DEV),
+  );
 }

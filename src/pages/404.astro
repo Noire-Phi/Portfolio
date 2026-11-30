@@ -1,0 +1,29 @@
+---
+/** Custom 404. GitHub Pages serves dist/404.html for any URL that doesn't exist. */
+import { ArrowRight, Home } from 'lucide-react';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page doesn't exist." noindex>
+  <Container class="flex min-h-[50vh] flex-col items-start justify-center gap-8 py-24">
+    <p class="font-mono text-7xl font-bold text-accent-ink" aria-hidden="true">
+      404
+    </p>
+    <SectionHeading
+      level={1}
+      title="Page not found"
+      description="That page doesn't exist, or it moved. Here are a couple of places to go instead."
+    />
+    <div class="flex flex-wrap gap-3">
+      <Button href="/">
+        <Home size={18} /> Back home
+      </Button>
+      <Button href="/projects/" variant="secondary">
+        See projects <ArrowRight size={18} data-nudge />
+      </Button>
+    </div>
+  </Container>
+</BaseLayout>

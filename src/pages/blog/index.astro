@@ -1,0 +1,57 @@
+---
+/** /blog/: dev notes, newest first. Writing about what you learn proves you understand it. */
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CardLink from '../../components/ui/CardLink.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+---
+
+<BaseLayout
+  title="Dev notes"
+  description="Short posts by Lance Kyle F. Ebue on what I'm learning: object-oriented programming, front-end and problem-solving."
+>
+  <Container class="flex flex-col gap-10 py-16 sm:py-20">
+    <SectionHeading
+      level={1}
+      eyebrow="Blog"
+      title="Dev notes"
+      description="Short posts on what I'm learning, explained in my own words."
+    />
+    {posts.length > 0 ? (
+      <ul class="grid gap-6 md:grid-cols-2" data-reveal="stagger">
+        {posts.map((post) => (
+          <li>
+            <Card interactive class="h-full">
+              <p class="font-mono text-xs text-text-muted">
+                <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                {post.data.draft && <Badge class="ml-2">Draft</Badge>}
+              </p>
+              <h2 class="mt-2 text-xl font-bold">
+                <CardLink href={`/blog/${post.id}/`}>{post.data.title}</CardLink>
+              </h2>
+              <p class="mt-2 text-sm text-text-muted">{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <ul class="mt-auto flex flex-wrap gap-2 pt-4" aria-label="Tags">
+                  {post.data.tags.map((tag) => (
+                    <li>
+                      <Badge>{tag}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-text-muted">First post coming soon.</p>
+    )}
+  </Container>
+</BaseLayout>

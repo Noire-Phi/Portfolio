@@ -15,7 +15,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "astro": "astro"
+    "astro": "astro",
+    "brand": "node scripts/make-brand-assets.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.6",

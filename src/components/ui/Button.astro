@@ -37,6 +37,7 @@ const {
   class: className,
   newTab,
   href,
+  type = 'button', // a <button> defaults to "button" so it never submits a form by accident
   ...rest
 } = Astro.props as CommonProps & { href?: string } & Record<string, unknown>;
 
@@ -82,7 +83,7 @@ const classes = [
     {opensNewTab && <span class="sr-only">(opens in a new tab)</span>}
   </a>
 ) : (
-  <button type="button" class:list={classes} {...rest}>
+  <button type={type as 'button' | 'submit' | 'reset'} class:list={classes} {...rest}>
     <slot />
   </button>
 )}
