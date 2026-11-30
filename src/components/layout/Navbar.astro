@@ -14,13 +14,15 @@
  * an attribute. Nav items come from `nav` in src/data/site.ts.
  */
 import { Menu, X } from 'lucide-react';
-import { nav, site } from '../../data/site';
+import { nav as allNav, site } from '../../data/site';
+import { getVisibleNav } from '../../lib/achievements';
 import Container from '../ui/Container.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname;
 /** Page links ("/blog/") are active on that page and its children; "/#section" links never are. */
 const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
+const nav = await getVisibleNav(allNav);
 ---
 
 <header

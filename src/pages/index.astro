@@ -1,9 +1,10 @@
 ---
 /**
  * Homepage. Each section is its own component in src/components/sections/, so this file
- * reads like a table of contents. Later phases add Achievements and Contact.
+ * reads like a table of contents. Phase 7 adds Contact.
  */
 import About from '../components/sections/About.astro';
+import Achievements from '../components/sections/Achievements.astro';
 import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
 import Hero from '../components/sections/Hero.astro';
 import Skills from '../components/sections/Skills.astro';
@@ -15,4 +16,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <FeaturedProjects />
   <About />
   <Skills />
+  <Achievements />
 </BaseLayout>

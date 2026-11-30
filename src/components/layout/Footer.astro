@@ -4,12 +4,14 @@
  * Social links come from <SocialLinks>, the same component the hero uses.
  */
 import { ArrowUp } from 'lucide-react';
-import { nav, site } from '../../data/site';
+import { nav as allNav, site } from '../../data/site';
+import { getVisibleNav } from '../../lib/achievements';
 import Container from '../ui/Container.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
 
 const year = new Date().getFullYear();
 const sourceUrl = 'https://github.com/Noire-Phi/Noire-Phi.github.io';
+const nav = await getVisibleNav(allNav);
 ---
 
 <footer class="mt-section border-t border-border bg-surface">
