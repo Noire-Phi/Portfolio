@@ -31,7 +31,8 @@ const statusLine =
   <!-- Decorative backdrop: a faint dot grid that fades out, plus a soft accent glow. -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
     <div class="absolute inset-0 bg-[radial-gradient(var(--c-border)_1px,transparent_1px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"></div>
-    <div class="absolute -top-40 left-1/2 h-96 w-[48rem] max-w-[150vw] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"></div>
+    <!-- A radial gradient, not a blurred shape: same soft glow, but a blur filter is slow to paint on weak devices. -->
+    <div class="absolute -top-48 left-1/2 h-[32rem] w-[64rem] max-w-[200vw] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--c-accent)_16%,transparent),transparent)]"></div>
   </div>
 
   <Container class="grid items-center gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pt-28 lg:pb-28">
