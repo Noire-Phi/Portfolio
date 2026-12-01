@@ -94,6 +94,9 @@ Tech Stack, Challenges & How I Solved Them, Results / What I Learned, Screenshot
 
 Put screenshots in `src/content/projects/images/` and use `![Alt text](./images/name.png)`.
 
+Add `order: 1` (2, 3…) to pin a project to an exact position. Any paragraph that starts with
+`TODO:` is a note to yourself: it stays in the file but never appears on the site.
+
 ### Add an achievement
 
 Copy `src/content/achievements/_template.md`:

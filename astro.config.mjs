@@ -5,6 +5,8 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
+import { hideTodos } from './src/lib/hide-todos.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,6 +26,9 @@ export default defineConfig({
   // the hero's code card. defaultColor:false writes both colors on every token, and
   // global.css picks one from our own data-theme, so code follows the theme toggle.
   markdown: {
+    // Astro 7's Markdown processor, with one plugin that strips notes to self ("TODO:"
+    // paragraphs, HTML comments, and headings left empty by them) from published pages.
+    processor: satteri({ hastPlugins: [hideTodos] }),
     shikiConfig: {
       themes: { light: 'github-light-default', dark: 'github-dark-default' },
       defaultColor: false,

@@ -16,7 +16,7 @@ export const categoryLabels: Record<Category, string> = {
 };
 
 /**
- * All projects, featured first, then newest first.
+ * All projects: ones with an `order` first (1, 2, 3…), then featured, then newest first.
  * Drafts appear while you run `npm run dev` (marked "Draft") and are left out of the
  * live site, so a half-written case study never goes public.
  */
@@ -27,6 +27,7 @@ export async function getProjects(): Promise<Project[]> {
   );
   return projects.sort(
     (a, b) =>
+      (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
       Number(b.data.featured) - Number(a.data.featured) ||
       b.data.date.valueOf() - a.data.date.valueOf(),
   );

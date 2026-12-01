@@ -5,6 +5,7 @@ date: 2026-10-30 # v1.0.0 release date, from the project's CHANGELOG
 categories: [web]
 tech: [React, TypeScript, Vite, MediaPipe, Chart.js, Vitest, GitHub Actions]
 featured: true
+order: 3
 thumbnail: ./images/focus-guardian.png
 thumbnailAlt: Focus Guardian logo, a shield with a target, next to the tagline "A study timer that notices when you look away, pick up your phone or slouch."
 liveUrl: https://noire-phi.github.io/focus-guardian/

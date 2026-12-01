@@ -5,6 +5,20 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.4.0] - 2026-12-02
+
+### Changed
+
+- Projects are shown in a chosen order: Poultri, AetherForge, Focus Guardian. A new optional
+  `order` field in a project's file sets its exact position.
+- Writing prompts no longer appear on the site: any paragraph starting with "TODO:", HTML comments,
+  and headings left empty by them are removed from published pages (a Sätteri plugin,
+  `src/lib/hide-todos.mjs`). The prompts stay in the Markdown files.
+
+### Removed
+
+- The three placeholder draft projects (Java, Python, UI design). `_template.md` remains.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

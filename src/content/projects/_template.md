@@ -8,6 +8,7 @@ date: 2026-01-31
 categories: [java] # any of: java, python, web
 tech: [Java, Swing, File I/O]
 featured: false # true = pinned to the top (keep it to your best 3)
+# order: 4 # optional exact position (1 = first)
 # thumbnail: ./images/project-name.png   # relative to this file
 # thumbnailAlt: Screenshot of the main screen showing ...
 # liveUrl: https://...

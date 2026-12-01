@@ -29,6 +29,7 @@ const projects = defineCollection({
       categories: z.array(z.enum(['java', 'python', 'web', 'mobile'])).min(1),
       tech: z.array(z.string()), // tags shown on the card, e.g. ["React", "TypeScript"]
       featured: z.boolean().default(false), // pin your best 3 to the top
+      order: z.number().optional(), // exact position: 1 shows first; projects without it come after
       thumbnail: image().optional(),
       thumbnailAlt: z.string().optional(),
       liveUrl: z.url().optional(),

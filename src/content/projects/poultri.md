@@ -5,6 +5,7 @@ date: 2026-10-02 # the day the team placed 2nd at the 2026 RSTW startup competit
 categories: [mobile]
 tech: [React Native, Expo, TypeScript, ESP32, Arduino, Node.js, Wokwi]
 featured: true
+order: 1
 thumbnail: ./images/poultri.png
 thumbnailAlt: 'Poultri design preview: three phone screens showing the House overview at 26.1°C, a 24-hour temperature history chart, and the Poultri Buddy helper.'
 repoUrl: https://github.com/kyledelfin2006/poultri-startup

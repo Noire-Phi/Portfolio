@@ -5,6 +5,7 @@ date: 2026-11-16 # v1.0.0 release date, from the game's CHANGELOG
 categories: [web]
 tech: [React, TypeScript, Vite, Tauri, Zustand, Vitest, Rust]
 featured: true
+order: 2
 thumbnail: ./images/aetherforge-title.png
 thumbnailAlt: 'The AetherForge title screen: pixel art of a stone forge with a glowing salamander in the fireplace, beside the title and Begin, Load and Settings buttons.'
 liveUrl: https://noire-phi.github.io/aetherforge-demo/
