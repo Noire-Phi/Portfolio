@@ -13,6 +13,7 @@ import { Printer } from 'lucide-react';
 import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatWhen, whenValue } from '../lib/dates';
 import { getProjects } from '../lib/projects';
 import { site } from '../data/site';
 
@@ -22,7 +23,7 @@ const byDateDesc = <T extends { date: Date }>(a: T, b: T) => b.date.valueOf() - 
 
 const projects = (await getProjects()).filter((p) => !p.data.draft);
 const experience = (await getCollection('experience')).sort(
-  (a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
+  (a, b) => whenValue(b.data.start) - whenValue(a.data.start),
 );
 const awards = [
   ...(await getCollection('achievements')).map((e) => e.data),
@@ -126,7 +127,7 @@ const h2 =
                     <span class="font-semibold">{data.role}</span>, {data.organization}
                   </span>
                   <span class="text-text-muted">
-                    {month(data.start)} – {data.end ? month(data.end) : 'Present'}
+                    {formatWhen(data.start)} – {data.end ? formatWhen(data.end) : 'Present'}
                   </span>
                 </p>
                 {data.highlights.length > 0 && (

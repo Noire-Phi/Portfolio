@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import { hasContact } from '../data/site';
 import { getPosts } from './blog';
+import { whenValue } from './dates';
 import { withBase } from './url';
 
 /** Org roles and volunteering (experience entries of those kinds), current ones first. */
@@ -15,7 +16,8 @@ export async function getInvolvement() {
   );
   return entries.sort(
     (a, b) =>
-      Number(!b.data.end) - Number(!a.data.end) || b.data.start.valueOf() - a.data.start.valueOf(),
+      Number(!b.data.end) - Number(!a.data.end) ||
+      whenValue(b.data.start) - whenValue(a.data.start),
   );
 }
 

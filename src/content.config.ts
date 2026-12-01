@@ -61,8 +61,10 @@ const experience = defineCollection({
     organization: z.string(),
     kind: z.enum(['work', 'internship', 'organization', 'volunteer', 'freelance']),
     location: z.string().optional(),
-    start: z.coerce.date(),
-    end: z.coerce.date().optional(), // leave out while it's ongoing → shown as "Present"
+    // A date (2026-08-01) or just a year (2026) when the month isn't known.
+    start: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]),
+    // Leave out while it's ongoing → shown as "Present".
+    end: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]).optional(),
     highlights: z.array(z.string()).default([]),
     url: z.url().optional(),
   }),

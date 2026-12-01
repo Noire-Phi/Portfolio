@@ -5,6 +5,15 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.7.0] - 2026-12-02
+
+### Added
+
+- Organizations & involvement: **Co-founder & Senior Member, ASU Dev Guild** and **Volunteer
+  Developer, Better Aklan**, both since 2026. Also on the résumé page.
+- Experience dates can be just a year (`start: 2026`) when the month isn't known; the site then
+  shows "2026" instead of a made-up month (`src/lib/dates.ts`).
+
 ## [1.6.1] - 2026-12-02
 
 ### Changed
