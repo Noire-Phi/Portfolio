@@ -104,7 +104,7 @@ Copy `src/content/achievements/_template.md`:
 ```md
 ---
 title: Dean's List
-type: academic # academic | competition | certification | leadership
+type: academic # academic | competition | award | certification | leadership
 issuer: Aklan State University
 date: 2026-06-30
 description: Short description, under 240 characters.

@@ -5,6 +5,17 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.6.0] - 2026-12-02
+
+### Changed
+
+- Credentials are grouped under their own headings: Certificates, Competitions and Awards (then
+  Academic and Leadership when there are any). A new achievement `type: award` holds awards; the
+  TechTalk Best Pitcher and Best Pitch Deck entries use it.
+- Poultri case study rewritten for grammar and less repetition: the awards are described once, in
+  date order, and the page now says Lance pitched at TechTalk 2026 (not that he was the team's
+  pitcher for every event).
+
 ## [1.5.0] - 2026-12-02
 
 ### Added

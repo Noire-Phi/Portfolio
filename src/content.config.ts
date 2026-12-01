@@ -44,7 +44,7 @@ const achievements = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      type: z.enum(['academic', 'competition', 'certification', 'leadership']),
+      type: z.enum(['academic', 'competition', 'award', 'certification', 'leadership']),
       issuer: z.string(), // who gave it: "Aklan State University", "freeCodeCamp"…
       date: z.coerce.date(),
       description: z.string().max(240),
