@@ -30,7 +30,7 @@ export interface SocialLink {
   label: string;
   href: string;
   /** Which icon to show (see src/components/SocialIcon.astro). */
-  icon: 'github' | 'linkedin' | 'email' | 'codewars' | 'leetcode' | 'hackerrank';
+  icon: 'github' | 'linkedin' | 'facebook' | 'email' | 'codewars' | 'leetcode' | 'hackerrank';
 }
 
 export interface Testimonial {
@@ -138,7 +138,8 @@ export const site = {
   links: {
     github: 'https://github.com/Noire-Phi',
     linkedin: '', // TODO: your LinkedIn URL (left empty = hidden)
-    email: '', // TODO: the email you want public (left empty = hidden)
+    facebook: 'https://www.facebook.com/lance.kyle.ebue.2024/',
+    email: 'lancekyle.ebue@gmail.com',
     resumePdf: '/resume.pdf', // TODO: drop your PDF in public/resume.pdf (Phase 7)
   },
 
@@ -249,6 +250,7 @@ export const socialLinks: SocialLink[] = (
   [
     { label: 'GitHub', href: site.links.github, icon: 'github' },
     { label: 'LinkedIn', href: site.links.linkedin, icon: 'linkedin' },
+    { label: 'Facebook', href: site.links.facebook, icon: 'facebook' },
     {
       label: 'Email',
       href: site.links.email ? `mailto:${site.links.email}` : '',

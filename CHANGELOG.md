@@ -5,6 +5,14 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.10.0] - 2026-12-02
+
+### Added
+
+- Public email and Facebook profile: icons in the hero and footer, the Contact section (now
+  shown, with "Copy my email" and "Email me"), the résumé's contact line and the structured
+  data (`sameAs`). Facebook is a new social link type.
+
 ## [1.9.0] - 2026-12-02
 
 ### Added
