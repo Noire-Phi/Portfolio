@@ -12,6 +12,7 @@ export const categoryLabels: Record<Category, string> = {
   java: 'Java',
   python: 'Python',
   web: 'Web/UI',
+  mobile: 'Mobile/IoT',
 };
 
 /**

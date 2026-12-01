@@ -5,6 +5,15 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- Achievement: 2nd Place, Paindis-Indis IT Inobasyon: Student Startup Competition, organized by
+  DOST Western Visayas at the 2026 Regional Science, Technology and Innovation Week (RSTW), with
+  Team AgriTech (ASU Kalibo Campus).
+- Poultri as a featured project, with a case study, and a new Mobile/IoT project filter.
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed: the Flux design

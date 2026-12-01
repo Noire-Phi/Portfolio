@@ -26,7 +26,7 @@ const projects = defineCollection({
       summary: z.string().max(160), // one line on the card; also the page's meta description
       date: z.coerce.date(), // when you built/finished it, used for sorting
       // Drives the filter buttons in Phase 5. Add a value here if you need a new filter.
-      categories: z.array(z.enum(['java', 'python', 'web'])).min(1),
+      categories: z.array(z.enum(['java', 'python', 'web', 'mobile'])).min(1),
       tech: z.array(z.string()), // tags shown on the card, e.g. ["React", "TypeScript"]
       featured: z.boolean().default(false), // pin your best 3 to the top
       thumbnail: image().optional(),
