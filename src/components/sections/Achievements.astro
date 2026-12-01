@@ -180,11 +180,13 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10);
         )}
         {involvement.length > 0 ? (
           <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2">
-            {involvement.map(({ data }) => (
+            {involvement.map(({ data }, i) => (
               <li>
                 {/* With a url the whole card links to the organization: it lifts, glows
                     and tilts its logo on hover or keyboard focus (transform only, and
-                    motion-safe, so reduced-motion visitors get a still card). */}
+                    motion-safe, so reduced-motion visitors get a still card). The logos
+                    also float (fx-float), each starting at a different point so they bob
+                    out of step; "Pause motion" and reduced motion stop it. */}
                 <Card as="article" interactive={Boolean(data.url)} class="h-full">
                   <div class="flex items-start gap-4">
                     {data.logo && (
@@ -192,8 +194,9 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10);
                         src={data.logo}
                         alt=""
                         widths={[56, 112]}
+                        style={`animation-delay: -${i * 2.2}s`}
                         sizes="3.5rem"
-                        class="size-14 shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-border transition-transform duration-300 motion-safe:group-focus-within/card:scale-110 motion-safe:group-focus-within/card:-rotate-6 motion-safe:group-hover/card:scale-110 motion-safe:group-hover/card:-rotate-6"
+                        class="fx-float size-14 shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-border transition-transform duration-300 motion-safe:group-focus-within/card:scale-110 motion-safe:group-focus-within/card:-rotate-6 motion-safe:group-hover/card:scale-110 motion-safe:group-hover/card:-rotate-6"
                       />
                     )}
                     <div class="min-w-0">

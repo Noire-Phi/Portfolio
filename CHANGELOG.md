@@ -5,6 +5,15 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.9.0] - 2026-12-02
+
+### Added
+
+- Highlights on the involvement cards: ASU Dev Guild (from the guild's GitHub description) and
+  Better Aklan (from the BetterAklan.org README).
+- The organization logos float: a slow bob with a slight sway, each logo out of step with the
+  other (`fx-float`). It stops for "Pause motion" and for reduced motion.
+
 ## [1.8.0] - 2026-12-02
 
 ### Added

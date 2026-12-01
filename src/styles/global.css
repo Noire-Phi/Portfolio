@@ -385,6 +385,17 @@ html[data-theme-vt] [data-navbar] {
     transform: translateY(-4.6em);
   }
 }
+/* A slow bob with a slight sway, for the organization logos. It uses `transform`, so it stacks
+   with the hover's separate `scale`/`rotate` properties instead of fighting them. */
+@keyframes fx-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
 @keyframes fx-pop {
   from {
     opacity: 0;
@@ -431,6 +442,9 @@ html[data-theme-vt] [data-navbar] {
 }
 .fx-pop {
   animation: fx-pop 0.5s var(--ease-out-soft) both;
+}
+.fx-float {
+  animation: fx-float 6s ease-in-out infinite;
 }
 [data-fx-off] *,
 [data-fx-off] *::before,
