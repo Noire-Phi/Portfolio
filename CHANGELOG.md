@@ -5,6 +5,15 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.5.0] - 2026-12-02
+
+### Added
+
+- Credentials: **Python Programming Essentials Training** (40 hours, DICT Region VI ILCDB,
+  June 2026) and **IP Fundamentals, Prior Art Search and Patent Drafting Training for ICT-Related
+  Inventions** (Aklan State University IPMO, November 2026), each with its certificate image and a
+  link to the certificate file.
+
 ## [1.4.0] - 2026-12-02
 
 ### Changed
