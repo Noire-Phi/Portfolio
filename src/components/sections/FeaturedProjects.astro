@@ -1,20 +1,29 @@
 ---
 /**
- * Homepage projects section: your pinned projects (featured: true), right after the hero,
- * because projects are the most convincing thing on a student portfolio.
- * Shows up to 3 (featured first, then newest), with a link to the full filterable list.
+ * Homepage "Work" section in the Flux master-detail layout: a numbered list of projects on the
+ * left, and a sticky preview panel on the right that shows the selected project's thumbnail,
+ * tech, summary and links.
+ *
+ * Projects come from the projects collection, featured first (see src/lib/projects.ts).
+ * Accessibility: each row is a toggle button (aria-pressed) that controls its panel
+ * (aria-controls). Hovering with a mouse previews a row; keyboard and touch users press it.
+ * Without JavaScript the first project's panel is shown and every row still works as a button
+ * that does nothing harmful; the full grid with filters lives on /projects/.
  */
-import { ArrowRight } from 'lucide-react';
-import { getProjects } from '../../lib/projects';
+import { Image } from 'astro:assets';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import { techIconSlug } from '../../lib/icons';
+import { categoryLabels, getProjects } from '../../lib/projects';
+import { withBase } from '../../lib/url';
+import BrandIcon from '../icons/BrandIcon.astro';
 import Reveal from '../motion/Reveal.astro';
-import ProjectCard from '../projects/ProjectCard.astro';
+import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { withBase } from '../../lib/url';
 
 const all = await getProjects();
-const shown = all.slice(0, 3);
+const shown = all.slice(0, 6);
 ---
 
 {shown.length > 0 && (
@@ -23,24 +32,160 @@ const shown = all.slice(0, 3);
       <Reveal class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           id="projects-title"
-          eyebrow="01 / Projects"
-          title="Featured projects"
-          description="Things I've built, each with a case study of how and why."
+          eyebrow="02 — Work"
+          title="Selected projects"
+          description="Things I've built. Pick one to preview it, then open the case study for the how and why."
         />
-        {all.length > shown.length && (
-          <Button href={withBase('/projects/')} variant="secondary" class="shrink-0">
-            All {all.length} projects <ArrowRight size={18} data-nudge />
-          </Button>
-        )}
+        <Button href={withBase('/projects/')} variant="secondary" class="shrink-0">
+          {all.length > shown.length ? `All ${all.length} projects` : 'Filter projects'}
+          <ArrowRight size={18} data-nudge />
+        </Button>
       </Reveal>
 
-      <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {shown.map((project) => (
-          <li>
-            <ProjectCard project={project} />
-          </li>
-        ))}
+      <Reveal class="grid items-start gap-x-14 gap-y-10 lg:grid-cols-2" data-project-browser>
+        <ul class="flex flex-col border-t border-border">
+          {shown.map((project, i) => (
+            <li>
+              <button
+                type="button"
+                data-project-row={i}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                aria-controls={`project-panel-${i}`}
+                class="flex min-h-11 w-full items-center gap-5 border-b border-border py-6 pl-0 text-left text-text transition-[padding,color] duration-300 aria-pressed:pl-5 aria-pressed:text-accent-ink"
+              >
+                <span class="min-w-7 font-mono text-xs text-text-muted">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="min-w-0 flex-1 font-display text-[clamp(1.25rem,2.4vw,1.875rem)] leading-tight font-semibold">
+                  {project.data.title}
+                </span>
+                <span class="hidden text-right font-mono text-xs text-text-muted sm:block">
+                  {categoryLabels[project.data.categories[0]].toUpperCase()}
+                </span>
+                <span aria-hidden="true" class="text-xl">
+                  →
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="relative min-h-[28rem] lg:sticky lg:top-28">
+          {shown.map((project, i) => {
+            const {
+              title,
+              summary,
+              tech,
+              thumbnail,
+              thumbnailAlt,
+              liveUrl,
+              repoUrl,
+              featured,
+              draft,
+            } = project.data;
+            const icon = tech.map(techIconSlug).find(Boolean);
+            return (
+              <div
+                id={`project-panel-${i}`}
+                data-project-panel={i}
+                hidden={i !== 0}
+                class="flex flex-col gap-5"
+              >
+                {thumbnail ? (
+                  <Image
+                    src={thumbnail}
+                    alt={thumbnailAlt ?? ''}
+                    widths={[480, 720, 960]}
+                    sizes="(min-width: 1024px) 38rem, 100vw"
+                    class="aspect-video w-full rounded-card border border-border object-cover"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    class="grid aspect-video w-full place-items-center rounded-card border border-border bg-surface-raised text-accent-ink"
+                  >
+                    {icon ? (
+                      <BrandIcon slug={icon} size={48} />
+                    ) : (
+                      <span class="font-display text-5xl font-semibold">{title[0]}</span>
+                    )}
+                  </div>
+                )}
+                <div class="flex flex-wrap items-center gap-2">
+                  {featured && <span class="font-mono text-xs text-accent-ink">FEATURED</span>}
+                  {draft && <Badge>Draft (hidden on live site)</Badge>}
+                  {tech.slice(0, 5).map((name) => (
+                    <Badge icon={techIconSlug(name)}>{name}</Badge>
+                  ))}
+                </div>
+                <p class="text-base leading-relaxed text-text-muted">{summary}</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold">
+                  <a
+                    href={withBase(`/projects/${project.id}/`)}
+                    class="inline-flex min-h-11 items-center gap-1.5 text-accent-ink underline decoration-accent-ink/40 underline-offset-4 hover:decoration-accent-ink"
+                  >
+                    Case study <ArrowRight size={16} />
+                    <span class="sr-only">for {title}</span>
+                  </a>
+                  {liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-1.5 hover:underline hover:underline-offset-4"
+                    >
+                      Live demo <ExternalLink size={14} />
+                      <span class="sr-only">of {title} (opens in a new tab)</span>
+                    </a>
+                  )}
+                  {repoUrl && (
+                    <a
+                      href={repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-1.5 hover:underline hover:underline-offset-4"
+                    >
+                      Source <ExternalLink size={14} />
+                      <span class="sr-only">for {title} (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </Reveal>
     </Container>
   </section>
 )}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-project-browser]');
+  if (root) {
+    const rows = [...root.querySelectorAll<HTMLButtonElement>('[data-project-row]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-project-panel]')];
+    const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    const select = (index: number) => {
+      rows.forEach((row, i) => row.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => {
+        const show = i === index;
+        if (show && panel.hidden) {
+          panel.hidden = false;
+          // Re-trigger the small fade-up entrance (skipped when motion is off).
+          panel.classList.remove('fx-pop');
+          void panel.offsetWidth;
+          panel.classList.add('fx-pop');
+        } else if (!show) {
+          panel.hidden = true;
+        }
+      });
+    };
+
+    rows.forEach((row, i) => {
+      row.addEventListener('click', () => select(i));
+      // A mouse can preview by hovering; touch and keyboard users press the row instead.
+      row.addEventListener('mouseenter', () => hoverCapable.matches && select(i));
+    });
+  }
+</script>

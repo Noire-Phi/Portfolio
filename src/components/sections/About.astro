@@ -67,7 +67,7 @@ const initials = `${names[0]?.[0] ?? ''}${names.at(-1)?.[0] ?? ''}`;
     <Reveal>
       <SectionHeading
         id="about-title"
-        eyebrow="02 / About"
+        eyebrow="01 — About"
         title="About me"
         description="A bit about who I am, what I'm studying, and where I'm headed."
       />
@@ -76,32 +76,40 @@ const initials = `${names[0]?.[0] ?? ''}${names.at(-1)?.[0] ?? ''}`;
     <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
       <!-- Left column: photo + quick facts -->
       <Reveal class="flex flex-col gap-6">
-        {photo ? (
-          <Image
-            src={photo}
-            alt={`Portrait of ${site.name}`}
-            widths={[320, 480, 640]}
-            sizes="(min-width: 1024px) 20rem, (min-width: 640px) 24rem, 100vw"
-            class="aspect-4/5 w-full max-w-sm rounded-card border border-border object-cover shadow-card"
-          />
-        ) : (
+        <div class="relative mx-auto aspect-square w-full max-w-72 overflow-hidden lg:mx-0">
           <div
-            class="grid aspect-4/5 w-full max-w-sm place-items-center rounded-card border border-dashed border-border-strong bg-surface"
-            role={isDev ? undefined : 'presentation'}
-          >
-            <div class="flex flex-col items-center gap-3 p-6 text-center">
-              <span class="font-display text-6xl font-bold text-border-strong" aria-hidden="true">
-                {initials}
-              </span>
-              {isDev && (
-                <p class="text-xs text-text-muted">
-                  Dev hint: add <code class="font-mono">src/assets/profile.jpg</code> to show your
-                  photo here.
-                </p>
-              )}
+            class="fx-spin absolute inset-0 rounded-full border-[1.5px] border-dashed border-accent-ink"
+            aria-hidden="true"
+          ></div>
+          {photo ? (
+            <Image
+              src={photo}
+              alt={`Portrait of ${site.name}`}
+              widths={[288, 432, 576]}
+              sizes="18rem"
+              class="absolute inset-[18px] size-[calc(100%-36px)] rounded-full border border-border object-cover"
+            />
+          ) : (
+            <div
+              class="absolute inset-[18px] grid place-items-center rounded-full border border-border bg-surface-raised text-center"
+              role={isDev ? undefined : 'presentation'}
+            >
+              <div class="flex flex-col items-center gap-2 p-6">
+                <span
+                  class="font-display text-5xl font-semibold text-border-strong"
+                  aria-hidden="true"
+                >
+                  {initials}
+                </span>
+                {isDev && (
+                  <p class="font-mono text-xs text-text-muted">
+                    Dev hint: add <code>src/assets/profile.jpg</code> (a square photo works best).
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         <Card as="div" class="max-w-sm p-5">
           <h3 class="text-sm font-semibold tracking-wide text-text-muted uppercase">Quick facts</h3>

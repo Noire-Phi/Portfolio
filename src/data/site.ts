@@ -47,18 +47,20 @@ export interface NavItem {
 
 /**
  * Design choices from Phase 2. Change one word to re-skin the whole site:
- *   palette: 'cobalt'  = Ink & Cobalt (zinc + blue)     | 'emerald' = Slate & Emerald
- *   fonts:   'grotesk' = Space Grotesk + DM Sans        | 'plex'    = JetBrains Mono + IBM Plex Sans
+ *   palette: 'flux'    = Flux (near-black + lime/cyan/orange) | 'cobalt'  = Ink & Cobalt (zinc + blue)
+ *            'emerald' = Slate & Emerald
+ *   fonts:   'flux'    = Unbounded + Inter                    | 'grotesk' = Space Grotesk + DM Sans
+ *            'plex'    = JetBrains Mono + IBM Plex Sans
  * Compare them side by side at /styleguide/ (run `npm run dev`).
  */
 export interface DesignChoice {
-  palette: 'cobalt' | 'emerald';
-  fonts: 'grotesk' | 'plex';
+  palette: 'cobalt' | 'emerald' | 'flux';
+  fonts: 'grotesk' | 'plex' | 'flux';
 }
 
 export const design: DesignChoice = {
-  palette: 'cobalt',
-  fonts: 'grotesk',
+  palette: 'flux',
+  fonts: 'flux',
 };
 
 /**
@@ -67,8 +69,9 @@ export const design: DesignChoice = {
  */
 export const nav: NavItem[] = [
   { label: 'About', href: '/#about' },
-  { label: 'Skills', href: '/#skills' },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Lab', href: '/#lab' },
   { label: 'Achievements', href: '/#achievements' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/#contact' },
@@ -78,6 +81,12 @@ export const site = {
   name: 'Lance Kyle F. Ebue',
   shortName: 'Lance', // used in compact spots like the navbar on phones
   title: 'Aspiring Software Engineer | BSIT-SE @ Aklan State University',
+  /**
+   * The four words that rotate in the hero ("Software that's clean. / readable. / ...").
+   * DRAFT taken from the Flux template; TODO: change them to what YOU want to be known for.
+   * Keep exactly four (the animation is timed for four).
+   */
+  heroWords: ['clean', 'readable', 'accessible', 'useful'] as const,
   // Hero value statement. DRAFT built from the strengths you listed; TODO: rewrite it in your
   // own voice. A good formula: what you build + how you build it + what you care about.
   tagline:

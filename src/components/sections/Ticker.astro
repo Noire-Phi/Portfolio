@@ -1,0 +1,25 @@
+---
+/**
+ * The Flux marquee: a slow band of your skills under the hero.
+ *
+ * It's purely decorative (the real, readable skills are in the Skills section), so it's hidden
+ * from screen readers (aria-hidden) and can't be tabbed to. It pauses on hover, stops for
+ * reduced-motion visitors, and stops when "Pause motion" is on. The list is repeated twice so
+ * sliding left by exactly half its width loops seamlessly.
+ */
+import { site } from '../../data/site';
+
+const names = [...new Set(site.skills.flatMap((group) => group.skills.map((skill) => skill.name)))];
+const items = [...names, ...names];
+---
+
+<div aria-hidden="true" class="overflow-hidden border-y border-border bg-surface">
+  <div class="fx-ticker font-mono text-sm text-text-muted">
+    {items.map((name) => (
+      <span class="inline-flex items-center gap-[30px] px-[30px] py-[18px] whitespace-nowrap">
+        {name}
+        <span class="text-accent-ink">✦</span>
+      </span>
+    ))}
+  </div>
+</div>

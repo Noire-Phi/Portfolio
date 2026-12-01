@@ -1,105 +1,127 @@
 ---
 /**
- * Sticky top navigation with a mobile menu.
+ * Flux navigation: a floating pill that stays at the top while you scroll, with a mobile menu.
  *
  * Accessibility decisions:
  * - <header> + <nav aria-label="Main"> are landmarks, so screen-reader users can jump here.
- * - The current page gets aria-current="page" (read out as "current page") plus a visible
- *   underline, so the active state isn't shown by color alone.
- * - The mobile menu button reports aria-expanded, closes on Escape (focus returns to the
- *   button), on outside click, on link click, and when the screen widens to desktop.
+ * - The current page gets aria-current="page" and the section you're reading gets
+ *   aria-current="location", each with a visible underline, so the state isn't shown by color alone.
+ * - The menu button reports aria-expanded, closes on Escape (focus returns to the button), on an
+ *   outside click, on a link click, and when the screen widens to desktop.
  * - Every tap target is at least 44px tall.
+ * - The Pause-motion and accent controls (SiteControls) sit in the pill on wide screens and in the
+ *   menu on narrower ones, so they're always reachable.
  *
- * The menu uses ~1 KB of plain script instead of a React component, since it only toggles
- * an attribute. Nav items come from `nav` in src/data/site.ts.
+ * The pill has a solid background rather than a blur: a blur filter is slow to paint on weak
+ * devices, and Flux's own design uses a solid fill. Nav items come from `nav` in src/data/site.ts.
  */
 import { Menu, X } from 'lucide-react';
 import { nav as allNav, site } from '../../data/site';
 import { getVisibleNav } from '../../lib/achievements';
-import Container from '../ui/Container.astro';
-import ThemeToggle from './ThemeToggle.astro';
 import { withBase } from '../../lib/url';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import SiteControls from './SiteControls.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname;
 /** Page links ("/blog/") are active on that page and its children; "/#section" links never are. */
 const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
 const nav = await getVisibleNav(allNav);
+const resumeHref = withBase('/resume/');
+
+// "Lance Kyle F. Ebue" → "lance.ebue": first and last name, as in the Flux design.
+const words = site.name.split(' ').filter((part) => /^[A-Z][a-z]/.test(part));
+const handle = `${words[0]}.${words.at(-1)}`.toLowerCase();
 ---
 
-<header
-  data-navbar
-  class="sticky top-0 z-50 print:hidden border-b border-transparent bg-bg/80 backdrop-blur-md transition-[border-color,box-shadow] data-scrolled:border-border data-scrolled:shadow-[0_1px_12px_-6px_rgb(0_0_0/0.15)]"
->
-  <Container class="flex h-nav items-center justify-between gap-4">
-    <a
-      href={withBase('/')}
-      class="group -mx-2 flex min-h-11 items-center gap-2 rounded-lg px-2 font-display text-base font-bold"
+<header data-navbar class="pointer-events-none sticky top-0 z-50 pt-3 print:hidden sm:pt-4">
+  <Container>
+    <div
+      class="pointer-events-auto flex items-center justify-between gap-x-4 rounded-full border border-border bg-surface-raised py-1.5 pr-1.5 pl-4 transition-shadow data-scrolled:shadow-[0_8px_30px_-12px_rgb(0_0_0/0.45)] sm:pl-5"
+      data-navbar-pill
     >
-      <span
-        aria-hidden="true"
-        class="grid size-8 place-items-center rounded-lg bg-text font-mono text-xs text-bg transition-transform group-hover:-rotate-6"
+      <a
+        href={withBase('/')}
+        class="flex min-h-11 items-center gap-2.5 rounded-full font-display text-sm font-semibold"
       >
-        LE
-      </span>
-      <span class="hidden xs:inline">{site.name}</span>
-      <span class="xs:hidden">{site.shortName}</span>
-    </a>
+        <span aria-hidden="true" class="size-2.5 rounded-full bg-accent"></span>
+        {handle}
+      </a>
 
-    <nav aria-label="Main" class="hidden md:block">
-      <ul class="flex items-center gap-1">
-        {nav.map((item) => (
-          <li>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-1">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="relative inline-flex min-h-11 items-center rounded-full px-3 text-sm text-text-muted transition-colors after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-ink after:transition-[scale] after:duration-300 hover:text-text hover:after:scale-x-40 [&[aria-current]]:text-text [&[aria-current]]:after:scale-x-100"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-1">
+        <div class="hidden xl:block">
+          <SiteControls />
+        </div>
+        <ThemeToggle />
+        <div class="hidden sm:block">
+          <Button href={resumeHref}>Résumé</Button>
+        </div>
+        <button
+          type="button"
+          data-menu-button
+          class="group inline-flex size-11 items-center justify-center rounded-full text-text transition-colors hover:bg-accent-soft lg:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <!-- The label stays "Menu"; aria-expanded tells screen readers whether it's open. -->
+          <span class="sr-only">Menu</span>
+          <Menu size={22} className="group-aria-expanded:hidden" />
+          <X size={22} className="hidden group-aria-expanded:block" />
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="mobile-menu"
+      data-menu
+      hidden
+      class="pointer-events-auto mt-2 rounded-3xl border border-border bg-surface-raised p-3 lg:hidden motion-safe:animate-[menu-in_180ms_var(--ease-out-soft)]"
+    >
+      <nav aria-label="Main">
+        <ul class="flex flex-col">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="flex min-h-12 items-center rounded-xl px-4 text-base text-text-muted transition-colors hover:bg-surface hover:text-text [&[aria-current]]:bg-accent-soft [&[aria-current]]:text-accent-ink"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li class="sm:hidden">
             <a
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              class="relative inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-text-muted transition-colors after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-[scale] after:duration-300 hover:text-text hover:after:scale-x-40 [&[aria-current]]:text-text [&[aria-current]]:after:scale-x-100"
+              href={resumeHref}
+              class="flex min-h-12 items-center rounded-xl px-4 text-base font-semibold text-text"
             >
-              {item.label}
+              Résumé
             </a>
           </li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="flex items-center gap-1">
-      <ThemeToggle />
-      <button
-        type="button"
-        data-menu-button
-        class="group inline-flex size-11 items-center justify-center rounded-full text-text transition-colors hover:bg-accent-soft md:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <!-- The label stays "Menu"; aria-expanded tells screen readers whether it's open. -->
-        <span class="sr-only">Menu</span>
-        <Menu size={22} className="group-aria-expanded:hidden" />
-        <X size={22} className="hidden group-aria-expanded:block" />
-      </button>
+        </ul>
+      </nav>
+      <div class="mt-2 border-t border-border px-1 pt-3 xl:hidden">
+        <SiteControls compact />
+      </div>
     </div>
   </Container>
-
-  <div
-    id="mobile-menu"
-    data-menu
-    hidden
-    class="border-t border-border bg-bg md:hidden motion-safe:animate-[menu-in_180ms_var(--ease-out-soft)]"
-  >
-    <nav aria-label="Main">
-      <Container as="ul" class="flex flex-col py-3">
-        {nav.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              class="-mx-3 flex min-h-12 items-center rounded-lg px-3 text-base font-medium text-text-muted transition-colors hover:bg-surface hover:text-text [&[aria-current]]:bg-accent-soft [&[aria-current]]:text-accent-ink"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </Container>
-    </nav>
-  </div>
 </header>
 
 <style>
@@ -114,10 +136,11 @@ const nav = await getVisibleNav(allNav);
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-navbar]');
+  const pill = document.querySelector<HTMLElement>('[data-navbar-pill]');
   const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
 
-  if (header && button && menu) {
+  if (header && pill && button && menu) {
     const setOpen = (open: boolean) => {
       button.setAttribute('aria-expanded', String(open));
       menu.hidden = !open;
@@ -142,8 +165,8 @@ const nav = await getVisibleNav(allNav);
       if (isOpen() && !header.contains(e.target as Node)) setOpen(false);
     });
 
-    // Rotating a tablet or resizing past the md breakpoint shouldn't leave the menu open.
-    window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => {
+    // Resizing past the lg breakpoint (where the menu button disappears) closes the menu.
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
       if (e.matches) setOpen(false);
     });
 
@@ -188,8 +211,8 @@ const nav = await getVisibleNav(allNav);
       sectionLinks.forEach((_, section) => spy.observe(section));
     }
 
-    // Show a border under the bar once the page scrolls, so it separates from the content.
-    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    // Lift the pill with a soft shadow once the page scrolls, so it separates from the content.
+    const onScroll = () => pill.toggleAttribute('data-scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }

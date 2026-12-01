@@ -1,88 +1,146 @@
 ---
 /**
- * Homepage hero: who you are, what you do, and the three things a visitor might want next
- * (see projects, get your résumé, contact you).
+ * Flux hero: drifting wave lines, a ring that follows the cursor, a status pill, your name, a
+ * rotating-word line, and the buttons a visitor might want next.
  *
  * Decisions:
- * - The <h1> is your name and is never animated or hidden: it's the "largest contentful
- *   paint" Lighthouse measures, so it must show the instant the HTML arrives.
- * - One primary button (View Projects). Projects are the most persuasive part of a student
- *   portfolio, so that's the action we point people toward.
- * - The résumé button only links to the PDF once public/resume.pdf exists. Until then it's
- *   shown disabled, so the live site never links to a 404.
- * - The code card on the right shows OOP in action rather than claiming it.
+ * - The <h1> is your name and is never animated or hidden: it's the "largest contentful paint"
+ *   Lighthouse measures, so it must show the instant the HTML arrives. The rotating line below it
+ *   is decorative; screen readers get one plain sentence instead (the animated copy is aria-hidden).
+ * - Everything that moves is decorative, transform-only, and stops for reduced-motion visitors and
+ *   when "Pause motion" is on (see SiteControls). The cursor ring only exists for real mice.
+ * - One primary button (View Projects): projects are the most persuasive part of a student portfolio.
+ * - The résumé button only links to the PDF once public/resume.pdf exists; until then it's disabled,
+ *   so the live site never links to a 404.
  */
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { hasContact, site } from '../../data/site';
 import { publicFileExists } from '../../lib/files';
-import Reveal from '../motion/Reveal.astro';
+import { withBase } from '../../lib/url';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
-import CodeCard from './CodeCard.astro';
-import { withBase } from '../../lib/url';
 
 const hasResume = publicFileExists(site.links.resumePdf);
 const statusLine =
   site.careerGoal ||
   `${site.education.yearLevel} BSIT-SE student · Class of ${site.education.expectedGraduation}`;
+
+// Wave lines: [distance from bottom px, seconds per loop, reversed, curve control, color, opacity].
+// Each is the same sine-like path drawn 2400px wide, slid left by half its width forever.
+const waves = [
+  [20, 34, false, 0, 'var(--c-text)', 0.1],
+  [50, 27, true, 120, 'var(--c-text)', 0.14],
+  [90, 41, false, 25, 'var(--c-accent-ink)', 0.55],
+  [130, 23, true, 5, 'var(--c-text)', 0.08],
+  [170, 48, false, 100, 'var(--c-text)', 0.06],
+] as const;
+const wavePath = (control: number) =>
+  `M0 60 Q150 ${control} 300 60${' T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60'}`;
+
+// The rotating words, plus a repeat of the first so the loop wraps without a jump.
+const words = [...site.heroWords, site.heroWords[0]];
+const sentence = `Software that's ${site.heroWords.slice(0, -1).join(', ')} and ${site.heroWords.at(-1)}.`;
 ---
 
-<section aria-labelledby="hero-title" class="relative isolate overflow-hidden">
-  <!-- Decorative backdrop: a faint dot grid that fades out, plus a soft accent glow. -->
+<section
+  aria-labelledby="hero-title"
+  data-hero
+  class="relative isolate flex min-h-[640px] flex-col justify-center overflow-hidden sm:min-h-[780px]"
+>
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-    <div class="absolute inset-0 bg-[radial-gradient(var(--c-border)_1px,transparent_1px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"></div>
-    <!-- A radial gradient, not a blurred shape: same soft glow, but a blur filter is slow to paint on weak devices. -->
-    <div class="absolute -top-48 left-1/2 h-[32rem] w-[64rem] max-w-[200vw] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--c-accent)_16%,transparent),transparent)]"></div>
-  </div>
-
-  <Container class="grid items-center gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pt-28 lg:pb-28">
-    <div class="flex flex-col items-start">
-      <p class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-raised/70 px-3 py-1.5 text-xs font-medium text-text-muted backdrop-blur">
-        <!-- Status dot: the ping ring is decorative and skipped with reduced motion. -->
-        <span class="relative flex size-2" aria-hidden="true">
-          <span class="absolute inline-flex size-full rounded-full bg-accent opacity-60 motion-safe:animate-ping"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
-        </span>
-        {statusLine}
-      </p>
-
-      <h1
-        id="hero-title"
-        class="mt-6 text-5xl leading-[1.05] font-bold tracking-tight text-text sm:text-6xl xl:text-7xl"
+    {waves.map(([bottom, seconds, reverse, control, stroke, opacity]) => (
+      <svg
+        class="fx-wave"
+        style={`bottom:${bottom}px;animation-duration:${seconds}s;${reverse ? 'animation-direction:reverse' : ''}`}
+        viewBox="0 0 2400 120"
+        preserveAspectRatio="none"
       >
-        {site.name}
-      </h1>
+        <path d={wavePath(control)} stroke={stroke} stroke-opacity={opacity} stroke-width="1.5" />
+      </svg>
+    ))}
+  </div>
+  <div
+    aria-hidden="true"
+    data-hero-ring
+    class="pointer-events-none absolute top-0 left-0 -m-7 size-14 rounded-full border-[1.5px] border-accent-ink opacity-0 transition-[transform,opacity] duration-300 ease-(--ease-out-soft)"
+  ></div>
 
-      <p class="mt-4 font-mono text-sm text-accent-ink sm:text-base">{site.title}</p>
+  <Container class="relative flex flex-col items-start gap-7 pt-16 pb-28 sm:pt-24 sm:pb-36">
+    <p class="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface-raised px-3.5 py-2 font-mono text-xs text-text-muted">
+      <span aria-hidden="true" class="size-[7px] rounded-full bg-accent"></span>
+      {statusLine}
+    </p>
 
-      <p class="mt-6 max-w-xl text-lg text-text-muted sm:text-xl">{site.tagline}</p>
+    <h1
+      id="hero-title"
+      class="text-[clamp(2.25rem,6.4vw,5.5rem)] leading-[1.02] font-semibold text-text"
+    >
+      {site.name}
+    </h1>
 
-      <div class="mt-9 flex flex-wrap gap-3">
-        <Button href={withBase('/projects/')} size="lg">
-          View Projects <ArrowRight size={18} data-nudge />
+    <p class="text-[clamp(1.5rem,3.6vw,3rem)] leading-[1.15] font-semibold">
+      <span class="sr-only">{sentence}</span>
+      <span aria-hidden="true">
+        Software that's{' '}
+        <span class="fx-words text-accent-ink">
+          <span>
+            {words.map((word) => (
+              <span>{word}.</span>
+            ))}
+          </span>
+        </span>
+      </span>
+    </p>
+
+    <p class="font-mono text-sm text-accent-ink sm:text-base">{site.title}</p>
+    <p class="max-w-xl text-lg leading-relaxed text-text-muted sm:text-xl">{site.tagline}</p>
+
+    <div class="flex flex-wrap gap-3">
+      <Button href={withBase('/projects/')} size="lg">
+        View Projects <ArrowRight size={18} data-nudge />
+      </Button>
+      {hasResume ? (
+        <Button href={withBase(site.links.resumePdf)} variant="secondary" size="lg" download>
+          <Download size={18} /> Download Résumé
         </Button>
-        {hasResume ? (
-          <Button href={withBase(site.links.resumePdf)} variant="secondary" size="lg" download>
-            <Download size={18} /> Download Résumé
-          </Button>
-        ) : (
-          <Button variant="secondary" size="lg" disabled title="Résumé PDF coming soon">
-            <Download size={18} /> Résumé (soon)
-          </Button>
-        )}
-        {hasContact && (
-          <Button href={withBase('/#contact')} variant="ghost" size="lg">
-            <Mail size={18} /> Contact
-          </Button>
-        )}
-      </div>
-
-      <SocialLinks class="mt-8" flush />
+      ) : (
+        <Button variant="secondary" size="lg" disabled title="Résumé PDF coming soon">
+          <Download size={18} /> Résumé (soon)
+        </Button>
+      )}
+      {hasContact && (
+        <Button href={withBase('/#contact')} variant="ghost" size="lg">
+          <Mail size={18} /> Contact
+        </Button>
+      )}
     </div>
 
-    <Reveal delay={0.15} class="min-w-0">
-      <CodeCard />
-    </Reveal>
+    <SocialLinks flush />
   </Container>
 </section>
+
+<script>
+  // The ring follows the mouse inside the hero. Real mice only (touch has no hover), and not
+  // when motion is paused or reduced.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const ring = document.querySelector<HTMLElement>('[data-hero-ring]');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const root = document.documentElement;
+
+  if (hero && ring) {
+    hero.addEventListener(
+      'pointermove',
+      (event) => {
+        if (!fine.matches || !root.hasAttribute('data-motion')) return;
+        const rect = hero.getBoundingClientRect();
+        ring.style.transform = `translate(${Math.round(event.clientX - rect.left)}px, ${Math.round(event.clientY - rect.top)}px)`;
+        ring.style.opacity = '0.9';
+      },
+      { passive: true },
+    );
+    hero.addEventListener('pointerleave', () => {
+      ring.style.opacity = '0';
+    });
+  }
+</script>

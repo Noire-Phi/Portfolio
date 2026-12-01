@@ -1,35 +1,42 @@
 ---
 /**
- * Runs in <head> BEFORE the page paints, so a dark-mode visitor never sees a white flash.
- * It must be inline (is:inline) because a bundled script would load too late.
+ * Runs in <head> BEFORE the page paints, so a visitor never sees a flash of the wrong theme,
+ * accent or motion setting. It must be inline (is:inline) because a bundled script loads too late.
  *
- * Rule: a saved choice ("light"/"dark" in localStorage) wins; otherwise follow the OS.
+ * Three saved choices (localStorage), each applied as an attribute on <html>:
+ *   theme  "light" | "dark"        → data-theme  (otherwise follow the OS)
+ *   accent "lime" | "cyan" | "orange" → data-accent (Flux palette only; default lime)
+ *   fx     "off"                   → data-fx-off  (the "Pause motion" switch)
  */
 ---
 
 <script is:inline>
   (() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
 
-    const saved = () => {
+    const read = (key) => {
       try {
-        return localStorage.getItem('theme');
+        return localStorage.getItem(key);
       } catch {
         return null; // storage can be blocked in private windows
       }
     };
 
     const apply = () => {
-      const choice = saved();
-      const theme =
+      const choice = read('theme');
+      root.dataset.theme =
         choice === 'light' || choice === 'dark' ? choice : media.matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = theme;
     };
 
     apply();
     // If the visitor never picked a theme, keep following the OS when it changes.
     media.addEventListener('change', () => {
-      if (!saved()) apply();
+      if (!read('theme')) apply();
     });
+
+    const accent = read('accent');
+    if (accent === 'lime' || accent === 'cyan' || accent === 'orange') root.dataset.accent = accent;
+    if (read('fx') === 'off') root.setAttribute('data-fx-off', '');
   })();
 </script>

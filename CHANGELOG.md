@@ -5,6 +5,27 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.1.0] - 2026-12-01
+
+### Changed: the Flux design
+
+The site now uses the "Flux" design template (near-black, electric accent, fluid motion).
+
+- **New palette and fonts:** Flux colors with a switchable lime, cyan or orange accent (each with a
+  light variant that keeps WCAG AA contrast), and Unbounded + Inter + JetBrains Mono. The old
+  Ink & Cobalt and Slate & Emerald palettes are still available in `src/data/site.ts`.
+- **Floating pill navbar** with a Pause-motion switch, the accent picker, the theme toggle and a
+  Résumé button. On narrower screens the controls move into the menu.
+- **Hero:** drifting wave lines, a ring that follows the cursor, and a rotating-word line
+  (`heroWords` in `site.ts`). The page's `<h1>` is still the name.
+- **New sections:** a skills marquee under the hero, a "Lab" section (one idea in Java and
+  Python with Copy and Run), and a master-detail "Work" list with a live preview panel.
+- **Restyled:** Skills (honest three-step meters, not percentage bars), Achievements rows, Contact
+  card with a "Copy my email" button, About with a round portrait and spinning ring.
+- **Accessibility:** all decorative motion stops for reduced-motion visitors and with the new
+  Pause motion switch (WCAG 2.2.2); the choice, theme and accent are remembered.
+- Removed the hero code card; the Lab section replaces it.
+
 ## [1.0.1] - 2026-12-01
 
 ### Changed

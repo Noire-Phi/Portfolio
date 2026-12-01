@@ -33,21 +33,25 @@ const Heading = `h${level}` as 'h1' | 'h2' | 'h3';
 
 <div
   class:list={[
-    'flex max-w-2xl flex-col gap-3',
+    'flex max-w-3xl flex-col gap-3.5',
     align === 'center' && 'mx-auto items-center text-center',
     className,
   ]}
 >
   {eyebrow && (
-    <p class="font-mono text-xs font-medium tracking-[0.18em] text-accent-ink uppercase">
+    <p class="font-mono text-xs font-medium tracking-[0.14em] text-accent-ink uppercase">
       {eyebrow}
     </p>
   )}
   <Heading
     id={id}
     class:list={[
-      'font-bold text-text',
-      level === 1 ? 'text-4xl sm:text-5xl' : level === 2 ? 'text-3xl sm:text-4xl' : 'text-2xl',
+      'font-semibold text-text',
+      level === 1
+        ? 'text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05]'
+        : level === 2
+          ? 'text-[clamp(1.875rem,4.4vw,3.75rem)] leading-[1.08]'
+          : 'text-2xl',
     ]}
   >
     {title}

@@ -1,7 +1,7 @@
 ---
 /**
- * Homepage. Each section is its own component in src/components/sections/, so this file
- * reads like a table of contents.
+ * Homepage, in the Flux template's order. Each section is its own component in
+ * src/components/sections/, so this file reads like a table of contents.
  */
 import About from '../components/sections/About.astro';
 import Achievements from '../components/sections/Achievements.astro';
@@ -9,16 +9,20 @@ import Contact from '../components/sections/Contact.astro';
 import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
 import GitHubActivity from '../components/sections/GitHubActivity.astro';
 import Hero from '../components/sections/Hero.astro';
+import Lab from '../components/sections/Lab.astro';
 import Skills from '../components/sections/Skills.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
+import Ticker from '../components/sections/Ticker.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
   <Hero />
-  <FeaturedProjects />
+  <Ticker />
   <About />
+  <FeaturedProjects />
   <Skills />
+  <Lab />
   <GitHubActivity />
   <Achievements />
   <Testimonials />

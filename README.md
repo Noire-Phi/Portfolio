@@ -35,6 +35,16 @@ The site is served from that sub-path locally too, so it behaves exactly like th
 | `npm run lhci`    | Lighthouse CI on `dist/` (run `npm run build` first; needs Chrome) |
 | `npm run brand`   | Regenerate the favicon, touch icon and link-preview image          |
 
+## Design: Flux
+
+The site uses the Flux design: a near-black look with one switchable accent (lime, cyan or orange)
+and decorative motion. Visitors can **pause all motion** and **pick the accent** from the navbar
+(or the menu on small screens); both choices, and the theme, are remembered. All decorative
+animation also stops automatically for visitors whose system asks for reduced motion.
+
+The palette and fonts are tokens in `src/styles/global.css`; to go back to the earlier look, set
+`design.palette` and `design.fonts` in `src/data/site.ts` to `'cobalt'` / `'grotesk'`.
+
 ## Where things are
 
 | To change…                           | Edit…                                                                 |
@@ -42,6 +52,7 @@ The site is served from that sub-path locally too, so it behaves exactly like th
 | Name, bio, links, skills, learning   | `src/data/site.ts`                                                    |
 | The About story                      | `src/data/about.md`                                                   |
 | Colors, fonts, spacing               | `src/styles/global.css`; pick a palette and fonts in `site.ts`        |
+| Hero rotating words                  | `heroWords` in `src/data/site.ts` (keep exactly four)                 |
 | Profile photo                        | add `src/assets/profile.jpg` (also `.png` or `.webp`)                 |
 | Résumé PDF (enables the hero button) | save it as `public/resume.pdf`                                        |
 | Contact form                         | set `formspreeId` in `site.ts` ([formspree.io](https://formspree.io)) |

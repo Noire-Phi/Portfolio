@@ -61,6 +61,22 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
+      name: 'Unbounded',
+      cssVariable: '--font-unbounded',
+      weights: ['500 700'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      weights: ['400 600'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
       name: 'IBM Plex Sans',
       cssVariable: '--font-ibm-plex-sans',
       weights: ['400 700'],

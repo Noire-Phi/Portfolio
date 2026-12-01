@@ -43,6 +43,7 @@ const personJsonLd = {
 const isHome = Astro.url.pathname === withBase('/');
 
 // Only the chosen pairing is loaded, so visitors don't download fonts the page never uses.
+const loadFlux = allFonts || design.fonts === 'flux';
 const loadGrotesk = allFonts || design.fonts === 'grotesk';
 const loadPlex = allFonts || design.fonts === 'plex';
 ---
@@ -52,6 +53,7 @@ const loadPlex = allFonts || design.fonts === 'plex';
   lang={site.locale}
   data-palette={design.palette === 'cobalt' ? undefined : design.palette}
   data-fonts={design.fonts === 'grotesk' ? undefined : design.fonts}
+  data-accent="lime"
 >
   <head>
     <meta charset="utf-8" />
@@ -79,6 +81,10 @@ const loadPlex = allFonts || design.fonts === 'plex';
     <meta name="color-scheme" content="light dark" />
 
     <!-- Preload only the body font: it's what's visible first. Others load as needed. -->
+    {loadFlux && (
+      <Font cssVariable="--font-inter" preload={allFonts ? false : [{ style: 'normal' }]} />
+    )}
+    {loadFlux && <Font cssVariable="--font-unbounded" />}
     {loadGrotesk && <Font cssVariable="--font-dm-sans" preload={[{ style: 'normal' }]} />}
     {loadGrotesk && <Font cssVariable="--font-space-grotesk" />}
     {loadPlex && (
@@ -93,7 +99,10 @@ const loadPlex = allFonts || design.fonts === 'plex';
       // (no "visible → hidden → animate in" flicker).
       // Safety net: if the motion script hasn't loaded after 3s (slow network, blocked JS),
       // switch animations off so nothing stays hidden.
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      if (
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        !document.documentElement.hasAttribute('data-fx-off')
+      ) {
         const root = document.documentElement;
         root.setAttribute('data-motion', '');
         setTimeout(() => {

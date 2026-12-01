@@ -1,0 +1,100 @@
+---
+/**
+ * The Flux "display settings": a Pause-motion switch and an accent-color picker.
+ *
+ * Why they exist: motion that keeps playing and can't be stopped fails WCAG 2.2.2 (Pause, Stop,
+ * Hide), and the wave lines, ticker and rotating words never stop on their own. The switch
+ * stops ALL decorative animation and remembers the choice. Visitors who already ask their OS
+ * for reduced motion get it paused automatically. The accent picker is the template's three
+ * inks (lime, cyan, orange).
+ *
+ * `compact` shows the same controls stacked for the mobile menu. The script wires up every
+ * instance on the page, so both copies stay in sync.
+ */
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const inks = [
+  { id: 'lime', label: 'Lime accent', color: '#c6ff3d' },
+  { id: 'cyan', label: 'Cyan accent', color: '#5ef1ff' },
+  { id: 'orange', label: 'Orange accent', color: '#ff8a3d' },
+] as const;
+---
+
+<div class:list={['flex items-center gap-1.5', compact && 'flex-wrap']} data-site-controls>
+  <button
+    type="button"
+    data-fx-toggle
+    aria-pressed="false"
+    title="Stop all moving background and text animation"
+    class="min-h-11 rounded-full border border-border-strong px-4 font-mono text-xs text-text transition-colors hover:border-text aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-contrast"
+  >
+    <span data-fx-label>Pause motion</span>
+  </button>
+
+  <div role="group" aria-label="Accent color" class="flex">
+    {inks.map((ink) => (
+      <button
+        type="button"
+        data-accent-pick={ink.id}
+        aria-label={ink.label}
+        aria-pressed="false"
+        class="group inline-flex size-11 items-center justify-center rounded-full"
+      >
+        <span
+          class="block size-4 rounded-full transition-shadow group-aria-pressed:shadow-[0_0_0_2px_var(--c-bg),0_0_0_4px_var(--ink)]"
+          style={`background:${ink.color};--ink:${ink.color}`}
+        />
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const save = (key: string, value: string | null) => {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {
+      // Storage blocked: the choice still applies to this page view.
+    }
+  };
+
+  const syncUi = () => {
+    const off = root.hasAttribute('data-fx-off');
+    document.querySelectorAll<HTMLElement>('[data-fx-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(off));
+      const label = btn.querySelector('[data-fx-label]');
+      if (label) label.textContent = off ? 'Play motion' : 'Pause motion';
+    });
+    document.querySelectorAll<HTMLElement>('[data-accent-pick]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.accentPick === root.dataset.accent));
+    });
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+    if (target?.closest('[data-fx-toggle]')) {
+      const off = !root.hasAttribute('data-fx-off');
+      root.toggleAttribute('data-fx-off', off);
+      // Content waiting to animate in must not stay hidden once motion is paused.
+      if (off) root.removeAttribute('data-motion');
+      else if (!reduced.matches) root.setAttribute('data-motion', '');
+      save('fx', off ? 'off' : null);
+      syncUi();
+    }
+    const pick = target?.closest<HTMLElement>('[data-accent-pick]');
+    if (pick?.dataset.accentPick) {
+      root.dataset.accent = pick.dataset.accentPick;
+      save('accent', pick.dataset.accentPick);
+      syncUi();
+    }
+  });
+
+  syncUi();
+</script>

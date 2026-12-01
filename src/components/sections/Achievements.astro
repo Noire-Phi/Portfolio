@@ -76,78 +76,67 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10);
       <Reveal>
         <SectionHeading
           id="achievements-title"
-          eyebrow="04 / Achievements"
+          eyebrow="05 — Credentials"
           title="Achievements & credentials"
           description="Recognition, competitions, certifications and leadership, newest first."
         />
       </Reveal>
 
       {timeline.length > 0 ? (
-        <Reveal
-          stagger
-          as="ol"
-          class="relative flex flex-col gap-8 border-l border-border pl-8 sm:ml-28"
-        >
+        <Reveal as="ol" class="flex flex-col border-t border-border">
           {timeline.map((item) => {
             const { label, icon: Icon } = kinds[item.kind];
             return (
-              <li class="relative">
-                {/* Dot on the line; the date sits to its left on wider screens. */}
-                <span
-                  aria-hidden="true"
-                  class="absolute -top-0.5 -left-[calc(2rem+0.6875rem)] sm:top-6 grid size-[1.375rem] place-items-center rounded-full border border-border bg-bg text-accent-ink"
-                >
-                  <Icon size={12} />
-                </span>
+              <li class="flex flex-wrap items-start gap-x-8 gap-y-3 border-b border-border py-6">
                 <time
                   datetime={isoDay(item.date)}
-                  class="mb-2 block font-mono text-xs text-text-muted sm:absolute sm:top-6 sm:-left-36 sm:mb-0 sm:w-24 sm:text-right"
+                  class="min-w-[90px] font-display text-xl font-semibold text-accent-ink"
                 >
-                  {monthYear(item.date)}
+                  {item.date.getUTCFullYear()}
                 </time>
-
-                <Card as="article" class="gap-3 sm:flex-row sm:items-start sm:gap-5">
-                  {item.image && (
-                    <Image
-                      src={item.image}
-                      alt={item.imageAlt ?? ''}
-                      widths={[160, 320]}
-                      sizes="10rem"
-                      class="w-full shrink-0 rounded-lg border border-border object-cover sm:w-40"
-                    />
+                {item.image && (
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt ?? ''}
+                    widths={[160, 320]}
+                    sizes="10rem"
+                    class="w-full shrink-0 rounded-lg border border-border object-cover sm:w-40"
+                  />
+                )}
+                <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-1.5">
+                  <h3 class="text-lg font-medium">{item.title}</h3>
+                  <p class="text-sm text-text-muted">
+                    {item.issuer} · {monthYear(item.date)}
+                  </p>
+                  {item.description && <p class="mt-1 text-sm">{item.description}</p>}
+                  {item.skills && item.skills.length > 0 && (
+                    <ul class="mt-1 flex flex-wrap gap-2" aria-label="Skills covered">
+                      {item.skills.map((skill) => (
+                        <li>
+                          <Badge>{skill}</Badge>
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                  <div class="flex min-w-0 flex-col gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <Badge variant="accent">{label}</Badge>
-                    </div>
-                    <h3 class="text-lg font-bold">{item.title}</h3>
-                    <p class="text-sm font-medium text-text-muted">{item.issuer}</p>
-                    {item.description && <p class="text-sm">{item.description}</p>}
-                    {item.skills && item.skills.length > 0 && (
-                      <ul class="flex flex-wrap gap-2" aria-label="Skills covered">
-                        {item.skills.map((skill) => (
-                          <li>
-                            <Badge>{skill}</Badge>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {item.credentialId && (
-                      <p class="font-mono text-xs text-text-muted">ID: {item.credentialId}</p>
-                    )}
-                    {item.credentialUrl && (
-                      <a
-                        href={item.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-accent-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-                      >
-                        <ExternalLink size={14} /> View credential
-                        <span class="sr-only">for {item.title} (opens in a new tab)</span>
-                      </a>
-                    )}
-                  </div>
-                </Card>
+                  {item.credentialId && (
+                    <p class="font-mono text-xs text-text-muted">ID: {item.credentialId}</p>
+                  )}
+                  {item.credentialUrl && (
+                    <a
+                      href={item.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-accent-ink underline decoration-accent-ink/40 underline-offset-4 hover:decoration-accent-ink"
+                    >
+                      <ExternalLink size={14} /> View credential
+                      <span class="sr-only">for {item.title} (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-3 py-1.5 font-mono text-xs text-text-muted">
+                  <Icon size={12} aria-hidden="true" />
+                  {label}
+                </span>
               </li>
             );
           })}

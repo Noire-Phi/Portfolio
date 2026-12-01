@@ -17,7 +17,7 @@ const nav = await getVisibleNav(allNav);
 <footer class="mt-section print:hidden border-t border-border bg-surface">
   <Container class="grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_auto]">
     <div class="flex max-w-sm flex-col gap-3">
-      <p class="font-display text-lg font-bold">{site.name}</p>
+      <p class="font-display text-lg font-semibold">{site.name}</p>
       <p class="text-sm text-text-muted">{site.title}</p>
       <SocialLinks class="mt-2" flush />
     </div>
@@ -48,7 +48,7 @@ const nav = await getVisibleNav(allNav);
     </div>
   </Container>
 
-  <Container class="flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:justify-between">
+  <Container class="flex flex-col gap-2 border-t border-border py-6 font-mono text-xs text-text-muted sm:flex-row sm:justify-between">
     <p>
       © {year} {site.name}. All rights reserved.
     </p>

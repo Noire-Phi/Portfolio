@@ -92,6 +92,47 @@
   --c-focus: #34d399;
 }
 
+/* --- Palette C: "Flux". Near-black with one electric accent you can switch (lime, cyan or orange).
+   --ax is the accent as a FILL (buttons, dots, rings) and --ax-ink is a darker version of it for
+   accent-colored TEXT on the light theme, where bright lime on white would fail contrast.
+   On the dark theme the bright accent is readable as text, so ink = the accent itself. --- */
+:root[data-palette='flux'] {
+  --ax: #c6ff3d;
+  --ax-ink: #3f6212; /* 7.4:1 on white */
+  --c-bg: #f5f6f8;
+  --c-surface: #eceef2;
+  --c-surface-raised: #ffffff;
+  --c-border: #dde1e8;
+  --c-border-strong: #6b7384; /* 4.4:1: outlines of buttons and inputs */
+  --c-text: #07080a;
+  --c-text-muted: #4b5463; /* 7:1 */
+  --c-accent: var(--ax);
+  --c-accent-hover: color-mix(in oklab, var(--ax) 82%, #000);
+  --c-accent-contrast: #07080a; /* dark text on the bright accent: 15:1 for lime */
+  --c-accent-ink: var(--ax-ink);
+  --c-focus: var(--ax-ink);
+}
+:root[data-palette='flux'][data-accent='cyan'] {
+  --ax: #5ef1ff;
+  --ax-ink: #0e7490;
+}
+:root[data-palette='flux'][data-accent='orange'] {
+  --ax: #ff8a3d;
+  --ax-ink: #9a3412; /* orange-800: 6.3:1 on the grey panels */
+}
+:root[data-palette='flux'][data-theme='dark'] {
+  --c-bg: #07080a;
+  --c-surface: #0a0b0e;
+  --c-surface-raised: #0e1014;
+  --c-border: #1c2028;
+  --c-border-strong: #5a6272; /* 3.3:1 on the page background */
+  --c-text: #f2f4f7; /* 18:1 */
+  --c-text-muted: #9aa3b2; /* 8:1 */
+  --c-accent-hover: color-mix(in oklab, var(--ax) 85%, #fff);
+  --c-accent-ink: var(--ax);
+  --c-focus: var(--ax);
+}
+
 /* ==========================================================================
    2. FONT PAIRINGS
    The --font-space-grotesk etc. variables come from Astro's Fonts API
@@ -103,6 +144,14 @@
   --f-heading: var(--font-space-grotesk);
   --f-body: var(--font-dm-sans);
   --f-mono: var(--font-jetbrains-mono);
+}
+
+/* Pairing 3 ("flux"): Unbounded headings (wide, geometric) + Inter body. Tighter heading
+   tracking because Unbounded is a wide face. */
+:root[data-fonts='flux'] {
+  --f-heading: var(--font-unbounded);
+  --f-body: var(--font-inter);
+  --heading-tracking: -0.035em;
 }
 
 /* Pairing 2: JetBrains Mono headings + IBM Plex Sans body. */
@@ -142,15 +191,15 @@
 @theme {
   /* Spacing: Tailwind's 4px scale (p-4 = 16px) stays as is. These add named layout values. */
   --spacing-gutter: 1rem; /* page side padding on phones (16px) */
-  --spacing-section: 6rem; /* vertical space between homepage sections */
+  --spacing-section: 7.5rem; /* vertical space between homepage sections */
   --spacing-nav: 4rem; /* navbar height, reused for scroll offsets */
-  --container-content: 72rem; /* max page width: `max-w-content` */
+  --container-content: 77.5rem; /* max page width: `max-w-content` */
   --container-prose: 68ch; /* comfortable line length for reading */
 
   /* Breakpoint for very small phones, since the site must work from 360px up. */
   --breakpoint-xs: 22.5rem;
 
-  --radius-card: 1rem;
+  --radius-card: 1.25rem;
 
   /* Motion: one easing curve and two speeds keep every interaction feeling related. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -180,7 +229,8 @@
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight text-balance;
+    @apply font-display text-balance;
+    letter-spacing: var(--heading-tracking, -0.025em);
   }
 
   p {
@@ -295,6 +345,107 @@ html[data-theme-vt]::view-transition-new(root) {
 }
 html[data-theme-vt] [data-navbar] {
   view-transition-name: none;
+}
+
+/* Flux decorative motion. Each effect is transform-only (GPU, no layout), and all of it stops
+   for prefers-reduced-motion AND when the visitor presses "Pause motion" (data-fx-off). */
+@keyframes fx-drift {
+  to {
+    transform: translateX(-1200px);
+  }
+}
+@keyframes fx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fx-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes fx-words {
+  0%,
+  22% {
+    transform: translateY(0);
+  }
+  27%,
+  47% {
+    transform: translateY(-1.15em);
+  }
+  52%,
+  72% {
+    transform: translateY(-2.3em);
+  }
+  77%,
+  97% {
+    transform: translateY(-3.45em);
+  }
+  100% {
+    transform: translateY(-4.6em);
+  }
+}
+@keyframes fx-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.fx-wave {
+  position: absolute;
+  left: 0;
+  width: 2400px;
+  height: 120px;
+  animation: fx-drift 30s linear infinite;
+}
+.fx-wave path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.fx-spin {
+  animation: fx-spin 24s linear infinite;
+}
+.fx-ticker {
+  display: flex;
+  width: max-content;
+  animation: fx-marquee 38s linear infinite;
+}
+.fx-ticker:hover {
+  animation-play-state: paused;
+}
+.fx-words {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.fx-words > span {
+  display: flex;
+  flex-direction: column;
+  animation: fx-words 11s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.fx-words > span > span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+.fx-pop {
+  animation: fx-pop 0.5s var(--ease-out-soft) both;
+}
+[data-fx-off] *,
+[data-fx-off] *::before,
+[data-fx-off] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+/* With the words animation off, show only the first word instead of a stack of clipped ones. */
+@media (prefers-reduced-motion: reduce) {
+  .fx-words > span > span:not(:first-child) {
+    display: none;
+  }
+}
+[data-fx-off] .fx-words > span > span:not(:first-child) {
+  display: none;
 }
 
 /* Syntax highlighting (Shiki, via <Code themes={{ light, dark }} defaultColor={false}>).
