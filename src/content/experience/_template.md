@@ -10,4 +10,5 @@ start: 2026-08-01
 highlights:
   - What you did, starting with a verb.
 # url: https://...
+# logo: ./images/org-logo.png   # optional, square works best
 ---

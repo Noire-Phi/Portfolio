@@ -56,18 +56,21 @@ const achievements = defineCollection({
 
 const experience = defineCollection({
   loader: entries('experience'),
-  schema: z.object({
-    role: z.string(), // "Front-End Developer Intern", "Org Secretary"…
-    organization: z.string(),
-    kind: z.enum(['work', 'internship', 'organization', 'volunteer', 'freelance']),
-    location: z.string().optional(),
-    // A date (2026-08-01) or just a year (2026) when the month isn't known.
-    start: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]),
-    // Leave out while it's ongoing → shown as "Present".
-    end: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]).optional(),
-    highlights: z.array(z.string()).default([]),
-    url: z.url().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      role: z.string(), // "Front-End Developer Intern", "Org Secretary"…
+      organization: z.string(),
+      kind: z.enum(['work', 'internship', 'organization', 'volunteer', 'freelance']),
+      location: z.string().optional(),
+      // A date (2026-08-01) or just a year (2026) when the month isn't known.
+      start: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]),
+      // Leave out while it's ongoing → shown as "Present".
+      end: z.union([z.number().int().min(1900).max(2100), z.coerce.date()]).optional(),
+      highlights: z.array(z.string()).default([]),
+      url: z.url().optional(),
+      // Organization logo next to the card; decorative, since the name is written beside it.
+      logo: image().optional(),
+    }),
 });
 
 const certifications = defineCollection({

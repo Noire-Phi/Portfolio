@@ -5,6 +5,16 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.8.0] - 2026-12-02
+
+### Added
+
+- Organization logos on the involvement cards (an optional `logo` field), taken from each
+  group's GitHub organization: ASU Dev Guild and Bettergov Aklan.
+- Involvement cards with a link are now fully clickable (ASU Dev Guild → its GitHub organization,
+  Better Aklan → betteraklan.org). On hover or keyboard focus the card lifts with the accent
+  glow and the logo scales and tilts; transform-only, and still under reduced motion.
+
 ## [1.7.0] - 2026-12-02
 
 ### Added

@@ -25,6 +25,7 @@ import { formatWhen, isoWhen } from '../../lib/dates';
 import Reveal from '../motion/Reveal.astro';
 import Badge from '../ui/Badge.astro';
 import Card from '../ui/Card.astro';
+import CardLink from '../ui/CardLink.astro';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
@@ -181,32 +182,48 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10);
           <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2">
             {involvement.map(({ data }) => (
               <li>
-                <Card as="article" class="h-full">
-                  <p class="font-mono text-xs text-text-muted">
-                    <time datetime={isoWhen(data.start)}>{formatWhen(data.start)}</time> –{' '}
-                    {data.end ? (
-                      <time datetime={isoWhen(data.end)}>{formatWhen(data.end)}</time>
-                    ) : (
-                      'Present'
+                {/* With a url the whole card links to the organization: it lifts, glows
+                    and tilts its logo on hover or keyboard focus (transform only, and
+                    motion-safe, so reduced-motion visitors get a still card). */}
+                <Card as="article" interactive={Boolean(data.url)} class="h-full">
+                  <div class="flex items-start gap-4">
+                    {data.logo && (
+                      <Image
+                        src={data.logo}
+                        alt=""
+                        widths={[56, 112]}
+                        sizes="3.5rem"
+                        class="size-14 shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-border transition-transform duration-300 motion-safe:group-focus-within/card:scale-110 motion-safe:group-focus-within/card:-rotate-6 motion-safe:group-hover/card:scale-110 motion-safe:group-hover/card:-rotate-6"
+                      />
                     )}
-                  </p>
-                  <h4 class="mt-2 text-lg font-bold">{data.role}</h4>
-                  <p class="text-sm font-medium text-text-muted">
-                    {data.url ? (
-                      <a
-                        href={data.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="underline decoration-border-strong underline-offset-4 hover:text-text"
-                      >
-                        {data.organization}
-                        <span class="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      data.organization
-                    )}
-                    {data.location && ` · ${data.location}`}
-                  </p>
+                    <div class="min-w-0">
+                      <p class="font-mono text-xs text-text-muted">
+                        <time datetime={isoWhen(data.start)}>{formatWhen(data.start)}</time> –{' '}
+                        {data.end ? (
+                          <time datetime={isoWhen(data.end)}>{formatWhen(data.end)}</time>
+                        ) : (
+                          'Present'
+                        )}
+                      </p>
+                      <h4 class="mt-2 text-lg font-bold">{data.role}</h4>
+                      <p class="text-sm font-medium text-text-muted">
+                        {data.url ? (
+                          <CardLink
+                            href={data.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="underline decoration-border-strong underline-offset-4 group-hover/card:text-text"
+                          >
+                            {data.organization}
+                            <span class="sr-only"> (opens in a new tab)</span>
+                          </CardLink>
+                        ) : (
+                          data.organization
+                        )}
+                        {data.location && ` · ${data.location}`}
+                      </p>
+                    </div>
+                  </div>
                   {data.highlights.length > 0 && (
                     <ul class="mt-4 flex list-disc flex-col gap-1.5 pl-5 text-sm marker:text-accent-ink">
                       {data.highlights.map((h) => (
