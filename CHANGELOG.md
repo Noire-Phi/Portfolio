@@ -5,6 +5,12 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.6.1] - 2026-12-02
+
+### Changed
+
+- Competitions and awards share one group, "Competitions & awards", next to Certificates.
+
 ## [1.6.0] - 2026-12-02
 
 ### Changed

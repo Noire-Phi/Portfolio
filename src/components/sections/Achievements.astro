@@ -1,7 +1,7 @@
 ---
 /**
- * Credentials grouped by kind (Certificates, Competitions, Awards, then Academic and Leadership
- * if any) + "Organizations & Involvement".
+ * Credentials in groups (Certificates, Competitions & awards, then Academic and Leadership if
+ * any) + "Organizations & Involvement".
  *
  * Where the data comes from (one Markdown file per entry, see each folder's _template.md):
  * - src/content/achievements/    `type` picks the group: competition, award, academic, ...
@@ -19,7 +19,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
-import { Award, BadgeCheck, ExternalLink, GraduationCap, Trophy, Users } from 'lucide-react';
+import { BadgeCheck, ExternalLink, GraduationCap, Trophy, Users } from 'lucide-react';
 import { getInvolvement } from '../../lib/achievements';
 import Reveal from '../motion/Reveal.astro';
 import Badge from '../ui/Badge.astro';
@@ -43,14 +43,18 @@ interface Entry {
   imageAlt?: string;
 }
 
-// One group per kind, shown in this order; groups with no entries are left out.
-const kinds: Record<Kind, { label: string; icon: typeof Trophy }> = {
-  certification: { label: 'Certificates', icon: BadgeCheck },
-  competition: { label: 'Competitions', icon: Trophy },
-  award: { label: 'Awards', icon: Award },
-  academic: { label: 'Academic', icon: GraduationCap },
-  leadership: { label: 'Leadership', icon: Users },
-};
+// Groups in display order; a group with no entries is left out.
+const groupDefs: { id: string; label: string; icon: typeof Trophy; kinds: Kind[] }[] = [
+  { id: 'certificates', label: 'Certificates', icon: BadgeCheck, kinds: ['certification'] },
+  {
+    id: 'competitions',
+    label: 'Competitions & awards',
+    icon: Trophy,
+    kinds: ['competition', 'award'],
+  },
+  { id: 'academic', label: 'Academic', icon: GraduationCap, kinds: ['academic'] },
+  { id: 'leadership', label: 'Leadership', icon: Users, kinds: ['leadership'] },
+];
 
 const achievements = await getCollection('achievements');
 const certifications = await getCollection('certifications');
@@ -65,8 +69,8 @@ const timeline: Entry[] = [
   })),
 ].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 
-const groups = (Object.keys(kinds) as Kind[])
-  .map((kind) => ({ kind, ...kinds[kind], items: timeline.filter((e) => e.kind === kind) }))
+const groups = groupDefs
+  .map((g) => ({ ...g, items: timeline.filter((e) => g.kinds.includes(e.kind)) }))
   .filter((g) => g.items.length > 0);
 
 const isDev = import.meta.env.DEV;
@@ -90,10 +94,10 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10);
       </Reveal>
 
       {groups.length > 0 ? (
-        groups.map(({ kind, label, icon: Icon, items }) => (
+        groups.map(({ id, label, icon: Icon, items }) => (
           <div class="flex flex-col gap-4">
             <h3
-              id={`credentials-${kind}`}
+              id={`credentials-${id}`}
               class="flex items-center gap-3 font-display text-2xl font-bold"
             >
               <Icon size={22} aria-hidden="true" className="text-accent-ink" />
@@ -105,7 +109,7 @@ const isoDay = (d: Date) => d.toISOString().slice(0, 10);
             </h3>
             <Reveal
               as="ol"
-              aria-labelledby={`credentials-${kind}`}
+              aria-labelledby={`credentials-${id}`}
               class="flex flex-col border-t border-border"
             >
               {items.map((item) => (
