@@ -83,10 +83,11 @@ export const site = {
   title: 'Aspiring Software Engineer | BSIT-SE @ Aklan State University',
   /**
    * The four words that rotate in the hero ("Software that's clean. / readable. / ...").
-   * DRAFT taken from the Flux template; TODO: change them to what YOU want to be known for.
+   * Chosen to match the strengths this portfolio shows: OOP structure, accessible front-end,
+   * testing, and code that stays easy to change.
    * Keep exactly four (the animation is timed for four).
    */
-  heroWords: ['clean', 'readable', 'accessible', 'useful'] as const,
+  heroWords: ['well-structured', 'accessible', 'tested', 'maintainable'] as const,
   // Hero value statement. DRAFT built from the strengths you listed; TODO: rewrite it in your
   // own voice. A good formula: what you build + how you build it + what you care about.
   tagline:
