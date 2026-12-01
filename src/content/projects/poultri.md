@@ -1,6 +1,6 @@
 ---
 title: Poultri
-summary: 'Award-winning team startup: an on-site monitoring and environmental-control system for poultry farms, with ESP32 sensors and a mobile app.'
+summary: 'Three-time award-winning team startup: an on-site monitoring and environmental-control system for poultry farms, with ESP32 sensors and a mobile app.'
 date: 2026-10-02 # the day the team placed 2nd at the 2026 RSTW startup competition (DOST Western Visayas)
 categories: [mobile]
 tech: [React Native, Expo, TypeScript, ESP32, Arduino, Node.js, Wokwi]
@@ -17,10 +17,19 @@ official ASU-Kalibo announcement.
 Sections marked TODO need your own words.
 -->
 
-**2nd Place, Paindis-Indis IT Inobasyon: Student Startup Competition**, organized by DOST Western
-Visayas on 2 October 2026 as part of the 2026 Regional Science, Technology and Innovation Week (RSTW)
-in Western Visayas, held at the ABL Sports Complex, Capitol Site, Kalibo, Aklan. We competed as
-Team AgriTech from ASU Kalibo Campus.
+Poultri won three awards in October 2026:
+
+- **Best Pitcher** (me) and **Best Pitch Deck** (Team AgriTech) at Western Visayas TechTalk 2026,
+  "TechPoint: From What If to What's Next?", on 23 October 2026 at SM Iloilo Terminal Market,
+  Iloilo City. Ten agri-aqua technologies were pitched to stakeholders. It was part of the 2026
+  Western Visayas Innovative Startup Fest, organized by Capiz State University (Regional Lead of the
+  RAISE Program in Western Visayas) with UP Visayas' Technology Transfer and Business Development
+  Office. I was the team's pitcher.
+- **2nd Place, Paindis-Indis IT Inobasyon: Student Startup Competition**, organized by DOST Western
+  Visayas on 2 October 2026 as part of the 2026 Regional Science, Technology and Innovation Week
+  (RSTW) in Western Visayas, held at the ABL Sports Complex, Capitol Site, Kalibo, Aklan.
+
+We competed as Team AgriTech from Aklan State University–Kalibo.
 
 ## Problem
 
@@ -33,14 +42,16 @@ TODO: add what you learned about the problem while researching it as the team's 
 
 ## My Role
 
-I was the team's **Product Analyst** on a team of four:
+I was the team's **Product Analyst** and its **pitcher**, on a team of four:
 
 - **Aldrin Kyle Delfin**, Team Lead & System Architect
 - **Nadah Isidro**, UI/UX Design
 - **Lance Kyle Ebue**, Product Analyst
 - **Ralph Xavier Macabante**, Software Developer
 
-After the competition I also redesigned the mobile app's interface: new History, Buddy and
+I presented Poultri at Western Visayas TechTalk 2026, where I won **Best Pitcher**.
+
+After the competitions I also redesigned the mobile app's interface: new History, Buddy and
 Settings screens, an SVG temperature chart, accessible color palettes, and a copy pass.
 
 TODO: describe your product-analyst work for the competition (requirements, market, pitch,
@@ -80,6 +91,11 @@ worked through them.
 
 - **2nd Place** in the DOST Western Visayas student startup competition at the 2026 RSTW
   (2 October 2026), with a PHP 20,000 prize.
+- **Best Pitcher** (individual) and **Best Pitch Deck** (team) at Western Visayas TechTalk 2026
+  (23 October 2026).
+
+![TechTalk 2026 event graphic for Poultri in the Technology category, naming Lance Kyle F. Ebue of Aklan State University as the pitcher](./images/poultri-techtalk-pitcher.jpg)
+
 - A working prototype: physical sensor readings on a phone, with a real fan relay.
 
 TODO: what did you learn? For example about analysing a real industry problem, pitching, or

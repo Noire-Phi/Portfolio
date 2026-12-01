@@ -5,6 +5,17 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.3.0] - 2026-12-02
+
+### Added
+
+- Achievements: **Best Pitcher** (individual) and **Best Pitch Deck** (Team AgriTech) at Western
+  Visayas TechTalk 2026, "TechPoint: From What If to What's Next?", on 23 October 2026 at SM Iloilo
+  Terminal Market, Iloilo City, organized by Capiz State University (RAISE Program, Western Visayas)
+  with UP Visayas TTBDO. With the on-stage photo and the award plaques.
+- Poultri case study: all three awards, Lance's role as the team's pitcher, and the TechTalk event
+  graphic.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added
