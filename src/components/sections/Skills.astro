@@ -26,9 +26,9 @@ const groups: readonly SkillGroup[] = site.skills.filter(
 );
 
 const levels = [
-  { level: 'learning', meaning: 'Studying it now; I can build small exercises with a guide.' },
-  { level: 'comfortable', meaning: "I've built projects with it and can work on my own." },
-  { level: 'proficient', meaning: 'I use it often and can explain it to others.' },
+  { level: 'learning', meaning: 'studying it now' },
+  { level: 'comfortable', meaning: 'finished real training or project work' },
+  { level: 'shipped', meaning: 'used in a project you can open' },
 ] as const;
 ---
 
@@ -39,13 +39,13 @@ const levels = [
         id="skills-title"
         eyebrow="03 — Skills"
         title="What I work with"
-        description="Fundamentals first. Levels are honest descriptions, not made-up percentages."
+        description="Fundamentals first. Every level above Learning names the project or certificate behind it."
       />
-      <!-- Legend: what each level means. -->
-      <dl class="grid shrink-0 gap-2 text-sm lg:max-w-sm">
+      <!-- Legend: one line saying what each level means. -->
+      <dl class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm lg:max-w-md">
         {levels.map(({ level, meaning }) => (
-          <div class="flex items-start gap-3">
-            <dt class="w-32 shrink-0">
+          <div class="flex items-center gap-2">
+            <dt>
               <Badge level={level} />
             </dt>
             <dd class="text-text-muted">{meaning}</dd>
@@ -75,7 +75,7 @@ const levels = [
               {group.skills.length > 0 ? (
                 <ul class="mt-6 flex flex-col gap-4">
                   {group.skills.map((skill) => {
-                    const steps = { learning: 1, comfortable: 2, proficient: 3 }[skill.level];
+                    const steps = { learning: 1, comfortable: 2, shipped: 3 }[skill.level];
                     return (
                       <li class="flex flex-col gap-2">
                         <span class="flex items-center justify-between gap-3 text-sm">
@@ -85,10 +85,22 @@ const levels = [
                             {/* Read as "Java: Learning" instead of "Java Learning". */}
                             <span class="sr-only">:</span>
                           </span>
-                          <span class="font-mono text-xs text-text-muted uppercase">
-                            {skill.level}
+                          <span class="shrink-0 font-mono text-xs text-text-muted uppercase">
+                            {
+                              {
+                                learning: 'Learning',
+                                comfortable: 'Comfortable',
+                                shipped: 'Shipped with',
+                              }[skill.level]
+                            }
                           </span>
                         </span>
+                        {skill.evidence && (
+                          <span class="text-xs text-text-muted">
+                            <span class="sr-only">Evidence: </span>
+                            {skill.evidence}
+                          </span>
+                        )}
                         <span aria-hidden="true" class="flex gap-1">
                           {[1, 2, 3].map((n) => (
                             <span

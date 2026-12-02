@@ -5,6 +5,28 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.11.0] - 2026-12-02
+
+### Added
+
+- Skill levels now say what backs them up. The levels are Learning, Comfortable and Shipped with
+  (it replaces Proficient), with a one-line legend. Python is Comfortable (DICT Python Programming
+  Essentials, 40h). HTML, CSS, JavaScript, React and Git & GitHub are Shipped with (Focus Guardian,
+  AetherForge, this site). React Native is new, at Comfortable (the Poultri app redesign). Java and
+  every other skill stay at Learning until a project shows them.
+- Contact form without a backend: when no Formspree id is set, the form opens the visitor's email
+  app with the message filled in. It keeps the inline error messages. There are new `availability`
+  and `preferredRoles` lines, hidden while empty.
+- Poultri case study: new sections for who it's for, the architecture (an inline SVG diagram of
+  the parts the prototype really has), awards, results, demo, what I learned and what I'd change.
+- Paragraphs starting with "[CONFIRM]" are drafts waiting for a check. Like "TODO:" paragraphs,
+  they never appear on the site.
+
+### Changed
+
+- The About photo slot also accepts `src/assets/portrait.jpg` (or .webp/.png), and the "LE"
+  monogram still shows until a photo is added.
+
 ## [1.10.0] - 2026-12-02
 
 ### Added

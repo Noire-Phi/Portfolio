@@ -4,7 +4,8 @@
  *
  * - removes HTML comments (<!-- ... -->), which would otherwise still be readable in the
  *   page source,
- * - removes any paragraph that starts with "TODO:",
+ * - removes any paragraph that starts with "TODO:" or "[CONFIRM]" (a drafted sentence the
+ *   author hasn't checked yet: delete the marker once it's true and it goes live),
  * - removes an h2/h3 left with nothing under it (e.g. "## My Role" whose only content was a TODO),
  *   so a case study never shows an empty section.
  *
@@ -22,8 +23,10 @@ const isComment = (node) =>
 const textOf = (node) =>
   node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join('');
 
+const NOTE = /^(TODO:|\[CONFIRM\])/;
+
 const isTodoParagraph = (node) =>
-  node.type === 'element' && node.tagName === 'p' && textOf(node).trim().startsWith('TODO:');
+  node.type === 'element' && node.tagName === 'p' && NOTE.test(textOf(node).trim());
 
 /** True when a node will be gone from the page (or never showed anything). */
 const vanishes = (node) => isWhitespace(node) || isComment(node) || isTodoParagraph(node);
@@ -43,7 +46,7 @@ export const hideTodos = {
     {
       filter: ['p'],
       visit(node, ctx) {
-        if (ctx.textContent(node).trim().startsWith('TODO:')) ctx.removeNode(node);
+        if (NOTE.test(ctx.textContent(node).trim())) ctx.removeNode(node);
       },
     },
     {

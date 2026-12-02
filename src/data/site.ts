@@ -7,11 +7,13 @@
  */
 
 /** Honest proficiency levels instead of fake percentage bars. */
-export type SkillLevel = 'learning' | 'comfortable' | 'proficient';
+export type SkillLevel = 'learning' | 'comfortable' | 'shipped';
 
 export interface Skill {
   name: string;
   level: SkillLevel;
+  /** What on this site backs the level up (a project, certificate or contribution). */
+  evidence?: string;
   /** Optional simple-icons slug for the logo, e.g. "java", "python", "react". */
   icon?: string;
 }
@@ -143,8 +145,16 @@ export const site = {
     resumePdf: '/resume.pdf', // TODO: drop your PDF in public/resume.pdf (Phase 7)
   },
 
-  // Formspree form ID from https://formspree.io (Phase 7). Safe to commit: it's public.
-  formspreeId: '', // TODO
+  // TODO: one line on when you can start, e.g. "Open to internships from June 2027".
+  // Left empty = hidden.
+  availability: '',
+  // TODO: the roles you want, e.g. ['Front-end developer intern', 'Software engineering intern'].
+  // Left empty = hidden.
+  preferredRoles: [] as string[],
+
+  // Formspree form ID from https://formspree.io. Safe to commit: it's public. While it's empty,
+  // the contact form opens the visitor's email app with the message filled in (mailto).
+  formspreeId: '', // TODO (optional)
 
   /**
    * Optional quotes, only REAL ones you have permission to publish. Empty = section hidden.
@@ -158,11 +168,11 @@ export const site = {
   ] as string[],
 
   /**
-   * Skill groups for the Skills section. Every level starts at 'learning': TODO set each one
-   * honestly. The definitions shown on the site:
-   *   learning    = studying it now; I can build small exercises with a guide
-   *   comfortable = I've built projects with it and can work on my own using the docs
-   *   proficient  = I use it often and can explain it to others
+   * Skill groups for the Skills section. A level above 'learning' needs `evidence`: a project,
+   * certificate or contribution that is already on this site. The definitions shown on the site:
+   *   learning    = studying it now
+   *   comfortable = finished real training or project work with it
+   *   shipped     = used it in a project people can open or download
    * An empty group (like Databases until you fill it) is hidden on the live site.
    */
   skills: [
@@ -171,8 +181,13 @@ export const site = {
       icon: 'Boxes',
       description: 'Designing programs as classes and objects that are easy to extend.',
       skills: [
-        { name: 'Java', level: 'learning', icon: 'openjdk' },
-        { name: 'Python', level: 'learning', icon: 'python' },
+        { name: 'Java', level: 'learning', icon: 'openjdk' }, // no Java project on the site yet
+        {
+          name: 'Python',
+          level: 'comfortable',
+          icon: 'python',
+          evidence: 'DICT Python Programming Essentials, 40h',
+        },
         { name: 'OOP principles', level: 'learning' },
         { name: 'Design patterns', level: 'learning' },
         { name: 'UML class diagrams', level: 'learning' },
@@ -183,11 +198,37 @@ export const site = {
       icon: 'PanelsTopLeft',
       description: 'Responsive, accessible interfaces.',
       skills: [
-        { name: 'HTML5', level: 'learning', icon: 'html5' },
-        { name: 'CSS3', level: 'learning', icon: 'css' },
-        { name: 'JavaScript', level: 'learning', icon: 'javascript' },
+        {
+          name: 'HTML5',
+          level: 'shipped',
+          icon: 'html5',
+          evidence: 'Focus Guardian, AetherForge demo, this site',
+        },
+        {
+          name: 'CSS3',
+          level: 'shipped',
+          icon: 'css',
+          evidence: 'Focus Guardian, AetherForge demo, this site',
+        },
+        {
+          name: 'JavaScript',
+          level: 'shipped',
+          icon: 'javascript',
+          evidence: 'Focus Guardian, AetherForge demo',
+        },
         { name: 'TypeScript', level: 'learning', icon: 'typescript' },
-        { name: 'React', level: 'learning', icon: 'react' },
+        {
+          name: 'React',
+          level: 'shipped',
+          icon: 'react',
+          evidence: 'Focus Guardian, AetherForge',
+        },
+        {
+          name: 'React Native',
+          level: 'comfortable',
+          icon: 'react',
+          evidence: 'Poultri app redesign (team prototype)',
+        },
         { name: 'Tailwind CSS', level: 'learning', icon: 'tailwindcss' },
         { name: 'Figma', level: 'learning', icon: 'figma' },
         { name: 'Responsive design', level: 'learning' },
@@ -214,7 +255,12 @@ export const site = {
       icon: 'Wrench',
       description: 'What I use day to day.',
       skills: [
-        { name: 'Git & GitHub', level: 'learning', icon: 'github' },
+        {
+          name: 'Git & GitHub',
+          level: 'shipped',
+          icon: 'github',
+          evidence: 'Focus Guardian repo with GitHub Actions; Poultri team repo',
+        },
         { name: 'VS Code', level: 'learning' },
         { name: 'IntelliJ IDEA / PyCharm', level: 'learning', icon: 'intellijidea' },
         { name: 'npm', level: 'learning', icon: 'npm' },

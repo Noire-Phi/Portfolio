@@ -5,7 +5,8 @@
  *
  * Where to edit:
  * - The story:     src/data/about.md (plain Markdown, no code)
- * - The photo:     drop a file named profile.jpg (or .png/.webp) into src/assets/
+ * - The photo:     drop portrait.jpg (or .webp/.png; profile.* also works) into src/assets/.
+ *                  Square, at least 800 × 800 px. Until then the "LE" monogram shows.
  * - Everything else: src/data/site.ts
  *
  * Decisions:
@@ -35,9 +36,9 @@ import Card from '../ui/Card.astro';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-// Finds src/assets/profile.* if it exists. No import error when it doesn't.
+// Finds src/assets/portrait.* (or profile.*) if it exists. No import error when it doesn't.
 const photos = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/profile.{jpg,jpeg,png,webp,avif}',
+  '../../assets/{portrait,profile}.{jpg,jpeg,png,webp,avif}',
   { eager: true },
 );
 const photo = Object.values(photos)[0]?.default;
@@ -85,6 +86,7 @@ const initials = `${names[0]?.[0] ?? ''}${names.at(-1)?.[0] ?? ''}`;
             <Image
               src={photo}
               alt={`Portrait of ${site.name}`}
+              loading="lazy"
               widths={[288, 432, 576]}
               sizes="18rem"
               class="absolute inset-[18px] size-[calc(100%-36px)] rounded-full border border-border object-cover"
@@ -103,7 +105,7 @@ const initials = `${names[0]?.[0] ?? ''}${names.at(-1)?.[0] ?? ''}`;
                 </span>
                 {isDev && (
                   <p class="font-mono text-xs text-text-muted">
-                    Dev hint: add <code>src/assets/profile.jpg</code> (a square photo works best).
+                    Dev hint: add <code>src/assets/portrait.jpg</code>, square, 800 px or more.
                   </p>
                 )}
               </div>

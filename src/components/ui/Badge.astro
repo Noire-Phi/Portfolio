@@ -26,7 +26,7 @@ const { variant = 'neutral', icon, level, class: className } = Astro.props;
 const levels: Record<SkillLevel, { dots: number; label: string }> = {
   learning: { dots: 1, label: 'Learning' },
   comfortable: { dots: 2, label: 'Comfortable' },
-  proficient: { dots: 3, label: 'Proficient' },
+  shipped: { dots: 3, label: 'Shipped with' },
 };
 const lvl = level ? levels[level] : undefined;
 ---

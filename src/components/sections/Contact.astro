@@ -1,11 +1,13 @@
 ---
 /**
- * Contact section: a Formspree form (no backend of your own) plus your email as a fallback.
+ * Contact section: email (copy button), social links and a short form.
  *
- * Set it up: create a free form at https://formspree.io, copy the id from its endpoint
- * (https://formspree.io/f/<id>) into `formspreeId` in site.ts. Formspree emails you each
- * message. Until you do, the form isn't shown and the section falls back to your email
- * address, or is hidden entirely when neither is set.
+ * The form: with `formspreeId` set in site.ts it posts to Formspree (https://formspree.io), which
+ * emails you each message. Without it, sending opens the visitor's own email app with a message
+ * to `links.email` already filled in (a mailto link), so the form works with no backend at all.
+ * The section is hidden only when neither an email nor a Formspree id is set.
+ *
+ * `availability` and `preferredRoles` in site.ts add a line each under the heading; empty = hidden.
  *
  * Spam: a hidden "honeypot" field (_gotcha). People never see it; simple bots fill it in and
  * Formspree discards those messages. Real captchas hurt accessibility, so there isn't one.
@@ -27,6 +29,7 @@ const field =
   'mt-2 min-h-11 w-full rounded-[14px] border border-border-strong bg-bg px-4 py-2.5 text-base text-text placeholder:text-text-muted/70 aria-[invalid=true]:border-red-600 dark:aria-[invalid=true]:border-red-400';
 const error = 'mt-1.5 text-sm text-red-700 dark:text-red-300';
 const isDev = import.meta.env.DEV;
+const showForm = Boolean(endpoint || site.links.email);
 ---
 
 {(hasContact || isDev) && (
@@ -40,6 +43,31 @@ const isDev = import.meta.env.DEV;
             title="Let's build something."
             description="I'm open to internships, collaborations and questions about my projects. Send a message and I'll reply as soon as I can."
           />
+          {(site.availability || site.preferredRoles.length > 0) && (
+            <dl class="flex flex-col gap-2 text-sm">
+              {site.availability && (
+                <div>
+                  <dt class="sr-only">Availability</dt>
+                  <dd class="font-medium">{site.availability}</dd>
+                </div>
+              )}
+              {site.preferredRoles.length > 0 && (
+                <div class="flex flex-wrap gap-x-2">
+                  <dt class="text-text-muted">Looking for:</dt>
+                  <dd>{site.preferredRoles.join(' · ')}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+          {isDev &&
+            (!site.availability || site.preferredRoles.length === 0 || !site.links.linkedin) && (
+              <p class="rounded-lg border border-dashed border-border-strong p-3 text-xs text-text-muted">
+                Dev hint: fill in <code class="font-mono">availability</code>,{' '}
+                <code class="font-mono">preferredRoles</code> and{' '}
+                <code class="font-mono">links.linkedin</code> in site.ts. Each stays hidden on the
+                live site while it's empty.
+              </p>
+            )}
           {site.links.email && (
             <div class="flex flex-wrap gap-3">
               <Button data-copy-email={site.links.email} size="lg">
@@ -60,11 +88,12 @@ const isDev = import.meta.env.DEV;
           )}
         </Reveal>
 
-        {endpoint && (
+        {showForm && (
           <Reveal delay={0.1}>
             <form
               data-contact-form
-              action={endpoint}
+              data-mailto={endpoint ? undefined : site.links.email}
+              action={endpoint || `mailto:${site.links.email}`}
               method="POST"
               novalidate
               class="flex flex-col gap-5"
@@ -119,16 +148,23 @@ const isDev = import.meta.env.DEV;
               </div>
 
               {/* Honeypot: invisible to people and assistive tech; bots fill it in. */}
-              <div class="absolute -left-[9999px]" aria-hidden="true">
-                <label>
-                  Leave this empty
-                  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-                </label>
-              </div>
+              {endpoint && (
+                <div class="absolute -left-[9999px]" aria-hidden="true">
+                  <label>
+                    Leave this empty
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+                  </label>
+                </div>
+              )}
+              {!endpoint && (
+                <p class="text-sm text-text-muted">
+                  Sending opens your email app with this message filled in.
+                </p>
+              )}
 
               <div class="flex flex-wrap items-center gap-4">
                 <Button type="submit" size="lg">
-                  Send message
+                  {endpoint ? 'Send message' : 'Open in my email app'}
                 </Button>
                 <p data-form-status role="status" class="text-sm" />
               </div>
@@ -202,6 +238,21 @@ const isDev = import.meta.env.DEV;
     if (invalid.length > 0) {
       status.textContent = `Please fix ${invalid.length} ${invalid.length === 1 ? 'field' : 'fields'} and try again.`;
       invalid[0].focus();
+      return;
+    }
+
+    // No Formspree: hand the message to the visitor's email app.
+    const to = form.dataset.mailto;
+    if (to) {
+      const data = new FormData(form);
+      const value = (key: string) => String(data.get(key) ?? '').trim();
+      const subject = `Portfolio message from ${value('name')}`;
+      const body = `${value('message')}
+
+${value('name')}
+${value('email')}`;
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Opening your email app. If nothing opens, write to ${to}.`;
       return;
     }
 
