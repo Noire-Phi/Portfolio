@@ -5,6 +5,13 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.12.0] - 2026-12-06
+
+### Added
+
+- Better Aklan: a highlight for my two pull requests merged on 5 December 2026, the tourism
+  Explore map (with a trip planner) and the links from the tourism pages into it.
+
 ## [1.11.0] - 2026-12-02
 
 ### Added
