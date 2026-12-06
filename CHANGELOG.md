@@ -5,6 +5,17 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.14.2] - 2026-12-06
+
+### Changed
+
+- The "Try it" cards now match the project cards: they lift with a soft glow on hover, the
+  thumbnail zooms in slightly, and the case study arrow slides forward.
+
+### Removed
+
+- The scrolling skills band under the hero.
+
 ## [1.14.1] - 2026-12-06
 
 ### Changed

@@ -32,16 +32,18 @@ const demos = (await getProjects()).filter(({ data }) => data.liveUrl);
       <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2">
         {demos.map(({ id, data }) => (
           <li>
-            <Card as="div" class="h-full gap-5 p-[30px]">
+            <Card as="div" interactive class="h-full gap-5 p-[30px]">
               {data.thumbnail && (
-                <Image
-                  src={data.thumbnail}
-                  alt={data.thumbnailAlt ?? ''}
-                  widths={[480, 720, 960]}
-                  sizes="(min-width: 768px) 30rem, 100vw"
-                  loading="lazy"
-                  class="aspect-video w-full rounded-card border border-border object-cover"
-                />
+                <div class="-mx-[30px] -mt-[30px] overflow-hidden rounded-t-card border-b border-border">
+                  <Image
+                    src={data.thumbnail}
+                    alt={data.thumbnailAlt ?? ''}
+                    widths={[480, 720, 960]}
+                    sizes="(min-width: 768px) 30rem, 100vw"
+                    loading="lazy"
+                    class="aspect-video w-full object-cover transition-transform duration-500 ease-(--ease-out-soft) motion-safe:group-hover/card:scale-[1.03]"
+                  />
+                </div>
               )}
               <h3 class="text-[1.375rem] leading-tight font-semibold">{data.title}</h3>
               <p class="text-sm leading-relaxed text-text-muted">{data.summary}</p>
@@ -54,7 +56,7 @@ const demos = (await getProjects()).filter(({ data }) => data.liveUrl);
                   href={withBase(`/projects/${id}/`)}
                   class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-ink underline decoration-accent-ink/40 underline-offset-4 hover:decoration-accent-ink"
                 >
-                  Case study <ArrowRight size={16} />
+                  Case study <ArrowRight size={16} data-nudge />
                   <span class="sr-only">for {data.title}</span>
                 </a>
               </div>

@@ -359,11 +359,6 @@ html[data-theme-vt] [data-navbar] {
     transform: rotate(360deg);
   }
 }
-@keyframes fx-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 @keyframes fx-words {
   0%,
   22% {
@@ -415,14 +410,6 @@ html[data-theme-vt] [data-navbar] {
 }
 .fx-spin {
   animation: fx-spin 24s linear infinite;
-}
-.fx-ticker {
-  display: flex;
-  width: max-content;
-  animation: fx-marquee 38s linear infinite;
-}
-.fx-ticker:hover {
-  animation-play-state: paused;
 }
 .fx-words {
   display: inline-block;
