@@ -73,7 +73,7 @@ export const nav: NavItem[] = [
   { label: 'About', href: '/#about' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Skills', href: '/#skills' },
-  { label: 'Lab', href: '/#lab' },
+  { label: 'Try it', href: '/#demos' },
   { label: 'Achievements', href: '/#achievements' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/#contact' },

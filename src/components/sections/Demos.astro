@@ -1,0 +1,67 @@
+---
+/**
+ * "Try it": the projects that have a live demo, each with its thumbnail and a button to open it.
+ * Driven by the projects collection (any project with a `liveUrl`), so a new demo appears here
+ * by adding that one line to its case study. Only the public demo is linked, never private source.
+ */
+import { Image } from 'astro:assets';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import { getProjects } from '../../lib/projects';
+import { withBase } from '../../lib/url';
+import Reveal from '../motion/Reveal.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const demos = (await getProjects()).filter(({ data }) => data.liveUrl);
+---
+
+{demos.length > 0 && (
+  <section id="demos" aria-labelledby="demos-title" class="py-section">
+    <Container class="flex flex-col gap-10">
+      <Reveal>
+        <SectionHeading
+          id="demos-title"
+          eyebrow="04 — Try it"
+          title="Open it and play"
+          description="Two things I shipped that run in your browser. No install, no sign-up."
+        />
+      </Reveal>
+
+      <Reveal stagger as="ul" class="grid gap-6 md:grid-cols-2">
+        {demos.map(({ id, data }) => (
+          <li>
+            <Card as="div" class="h-full gap-5 p-[30px]">
+              {data.thumbnail && (
+                <Image
+                  src={data.thumbnail}
+                  alt={data.thumbnailAlt ?? ''}
+                  widths={[480, 720, 960]}
+                  sizes="(min-width: 768px) 30rem, 100vw"
+                  loading="lazy"
+                  class="aspect-video w-full rounded-card border border-border object-cover"
+                />
+              )}
+              <h3 class="text-[1.375rem] leading-tight font-semibold">{data.title}</h3>
+              <p class="text-sm leading-relaxed text-text-muted">{data.summary}</p>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Button href={data.liveUrl}>
+                  Try the demo <ExternalLink size={16} />
+                  <span class="sr-only">of {data.title}</span>
+                </Button>
+                <a
+                  href={withBase(`/projects/${id}/`)}
+                  class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-ink underline decoration-accent-ink/40 underline-offset-4 hover:decoration-accent-ink"
+                >
+                  Case study <ArrowRight size={16} />
+                  <span class="sr-only">for {data.title}</span>
+                </a>
+              </div>
+            </Card>
+          </li>
+        ))}
+      </Reveal>
+    </Container>
+  </section>
+)}
