@@ -5,6 +5,13 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.14.1] - 2026-12-06
+
+### Changed
+
+- The first focus area is now "Testing and quality" instead of object-oriented programming, in the
+  About card, the About paragraph and the hero tagline.
+
 ## [1.14.0] - 2026-12-06
 
 ### Changed

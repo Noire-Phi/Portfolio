@@ -16,6 +16,6 @@ TODO: Tell your story in 2–3 short paragraphs, in your own words. Prompts:
 Keep each paragraph to 2–3 sentences. Recruiters skim.
 -->
 
-Right now I'm focused on three things: object-oriented programming in Java and Python,
+Right now I'm focused on three things: testing and code quality,
 front-end UI with HTML, CSS, JavaScript and React, and getting better at breaking problems
 down into clear, testable steps.

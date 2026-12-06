@@ -85,7 +85,7 @@ export const site = {
   title: 'Aspiring Software Engineer | BSIT-SE @ Aklan State University',
   /**
    * The four words that rotate in the hero ("Software that's clean. / readable. / ...").
-   * Chosen to match the strengths this portfolio shows: OOP structure, accessible front-end,
+   * Chosen to match the strengths this portfolio shows: tested code, accessible front-end,
    * testing, and code that stays easy to change.
    * Keep exactly four (the animation is timed for four).
    */
@@ -93,7 +93,7 @@ export const site = {
   // Hero value statement. DRAFT built from the strengths you listed; TODO: rewrite it in your
   // own voice. A good formula: what you build + how you build it + what you care about.
   tagline:
-    'I build well-structured, object-oriented software and clean, accessible interfaces, one carefully broken-down problem at a time.',
+    'I build tested software and clean, accessible interfaces, one carefully broken-down problem at a time.',
   // TODO: 1–2 sentences, used for the meta description and link previews.
   description:
     'Portfolio of Lance Kyle F. Ebue, a BS Information Technology (Software Engineering) student at Aklan State University.',
@@ -119,9 +119,9 @@ export const site = {
    */
   focusAreas: [
     {
-      title: 'Object-oriented programming',
+      title: 'Testing and quality',
       description:
-        'Java and Python: classes, inheritance, polymorphism, encapsulation, interfaces and design patterns, including in game development.',
+        'Writing tests with Vitest and checking every push with ESLint, Prettier and GitHub Actions, so what I ship keeps working.',
       icon: 'Boxes',
     },
     {
