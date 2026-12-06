@@ -5,6 +5,12 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.14.4] - 2026-12-06
+
+### Added
+
+- About: game development as a side hobby, with AetherForge and its free browser demo.
+
 ## [1.14.3] - 2026-12-06
 
 ### Added

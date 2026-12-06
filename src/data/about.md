@@ -19,3 +19,6 @@ Keep each paragraph to 2–3 sentences. Recruiters skim.
 Right now I'm focused on three things: testing and code quality,
 front-end UI with HTML, CSS, JavaScript and React, and getting better at breaking problems
 down into clear, testable steps.
+
+Game development is my side hobby. AetherForge, a dark-fantasy crafting game, is the first one
+I've released, and you can play its free demo in your browser.
