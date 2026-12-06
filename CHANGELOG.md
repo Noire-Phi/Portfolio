@@ -5,6 +5,16 @@ Notable changes to this portfolio. The format follows
 [Semantic Versioning](https://semver.org/): a new section or feature bumps the middle number
 (v1.1.0), a fix bumps the last (v1.0.1).
 
+## [1.13.0] - 2026-12-06
+
+### Changed
+
+- Skills now show only what I have shipped with or feel comfortable with, in one group, each with
+  the project behind it. Learning skills and the Object-Oriented Programming, Problem-Solving,
+  Soft Skills and Databases groups are gone from the list.
+- Added TypeScript, Vite, Vitest, Astro, Tailwind CSS, Chart.js, MediaPipe, Zustand, Tauri, GitHub
+  Actions, ESLint and Prettier (Shipped with), and Node.js and Expo (Comfortable).
+
 ## [1.12.0] - 2026-12-06
 
 ### Added

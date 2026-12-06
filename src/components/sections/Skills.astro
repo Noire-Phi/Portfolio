@@ -26,7 +26,6 @@ const groups: readonly SkillGroup[] = site.skills.filter(
 );
 
 const levels = [
-  { level: 'learning', meaning: 'studying it now' },
   { level: 'comfortable', meaning: 'finished real training or project work' },
   { level: 'shipped', meaning: 'used in a project you can open' },
 ] as const;
@@ -39,9 +38,8 @@ const levels = [
         id="skills-title"
         eyebrow="03 — Skills"
         title="What I work with"
-        description="Fundamentals first. Every level above Learning names the project or certificate behind it."
+        description="Every skill names the project or certificate behind it."
       />
-      <!-- Legend: one line saying what each level means. -->
       <dl class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm lg:max-w-md">
         {levels.map(({ level, meaning }) => (
           <div class="flex items-center gap-2">

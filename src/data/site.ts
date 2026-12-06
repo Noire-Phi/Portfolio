@@ -177,27 +177,35 @@ export const site = {
    */
   skills: [
     {
-      title: 'Object-Oriented Programming',
-      icon: 'Boxes',
-      description: 'Designing programs as classes and objects that are easy to extend.',
+      title: 'Shipped and comfortable',
+      icon: 'Wrench',
+      description:
+        'Shipped means used in a project you can open. Comfortable means finished real training or project work.',
       skills: [
-        { name: 'Java', level: 'learning', icon: 'openjdk' }, // no Java project on the site yet
         {
           name: 'Python',
           level: 'comfortable',
           icon: 'python',
           evidence: 'DICT Python Programming Essentials, 40h',
         },
-        { name: 'OOP principles', level: 'learning' },
-        { name: 'Design patterns', level: 'learning' },
-        { name: 'UML class diagrams', level: 'learning' },
-      ],
-    },
-    {
-      title: 'Front-End & UI Design',
-      icon: 'PanelsTopLeft',
-      description: 'Responsive, accessible interfaces.',
-      skills: [
+        {
+          name: 'React Native',
+          level: 'comfortable',
+          icon: 'react',
+          evidence: 'Poultri app redesign (team prototype)',
+        },
+        {
+          name: 'Node.js',
+          level: 'comfortable',
+          icon: 'nodedotjs',
+          evidence: 'Poultri bridge server (team prototype)',
+        },
+        {
+          name: 'Expo',
+          level: 'comfortable',
+          icon: 'expo',
+          evidence: 'Poultri app redesign (team prototype)',
+        },
         {
           name: 'HTML5',
           level: 'shipped',
@@ -216,73 +224,44 @@ export const site = {
           icon: 'javascript',
           evidence: 'Focus Guardian, AetherForge demo',
         },
-        { name: 'TypeScript', level: 'learning', icon: 'typescript' },
         {
-          name: 'React',
+          name: 'TypeScript',
           level: 'shipped',
-          icon: 'react',
+          icon: 'typescript',
           evidence: 'Focus Guardian, AetherForge',
         },
-        {
-          name: 'React Native',
-          level: 'comfortable',
-          icon: 'react',
-          evidence: 'Poultri app redesign (team prototype)',
-        },
-        { name: 'Tailwind CSS', level: 'learning', icon: 'tailwindcss' },
-        { name: 'Figma', level: 'learning', icon: 'figma' },
-        { name: 'Responsive design', level: 'learning' },
-        { name: 'Accessibility', level: 'learning' },
-      ],
-    },
-    {
-      title: 'Problem-Solving & CS Fundamentals',
-      icon: 'Puzzle',
-      description: 'Breaking problems into steps and debugging methodically.',
-      skills: [
-        { name: 'Data structures', level: 'learning' },
-        { name: 'Algorithms', level: 'learning' },
-        { name: 'Debugging', level: 'learning' },
-      ],
-      // TODO: add your practice profiles (empty list = nothing shown), e.g.
-      // { label: 'LeetCode', href: 'https://leetcode.com/u/your-name/', icon: 'leetcode' },
-      // { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/your-name', icon: 'hackerrank' },
-      // { label: 'Codewars', href: 'https://www.codewars.com/users/your-name', icon: 'codewars' },
-      links: [] as SocialLink[],
-    },
-    {
-      title: 'Tools',
-      icon: 'Wrench',
-      description: 'What I use day to day.',
-      skills: [
+        { name: 'React', level: 'shipped', icon: 'react', evidence: 'Focus Guardian, AetherForge' },
         {
           name: 'Git & GitHub',
           level: 'shipped',
           icon: 'github',
           evidence: 'Focus Guardian repo with GitHub Actions; Poultri team repo',
         },
-        { name: 'VS Code', level: 'learning' },
-        { name: 'IntelliJ IDEA / PyCharm', level: 'learning', icon: 'intellijidea' },
-        { name: 'npm', level: 'learning', icon: 'npm' },
-        { name: 'Vite', level: 'learning', icon: 'vite' },
-      ],
-    },
-    {
-      title: 'Databases',
-      icon: 'Database',
-      description: 'TODO: keep only the ones you have actually used.',
-      skills: [
-        // TODO: e.g. { name: 'MySQL', level: 'learning', icon: 'mysql' },
-      ],
-    },
-    {
-      title: 'Soft Skills',
-      icon: 'Users',
-      description: 'How I work with people.',
-      skills: [
-        { name: 'Teamwork', level: 'learning' },
-        { name: 'Communication', level: 'learning' },
-        { name: 'Time management', level: 'learning' },
+        { name: 'Vite', level: 'shipped', icon: 'vite', evidence: 'Focus Guardian, AetherForge' },
+        {
+          name: 'Vitest',
+          level: 'shipped',
+          icon: 'vitest',
+          evidence: 'Focus Guardian, AetherForge',
+        },
+        { name: 'Astro', level: 'shipped', icon: 'astro', evidence: 'this site' },
+        { name: 'Tailwind CSS', level: 'shipped', icon: 'tailwindcss', evidence: 'this site' },
+        { name: 'Chart.js', level: 'shipped', icon: 'chartdotjs', evidence: 'Focus Guardian' },
+        { name: 'MediaPipe', level: 'shipped', evidence: 'Focus Guardian' },
+        { name: 'Zustand', level: 'shipped', evidence: 'AetherForge' },
+        { name: 'Tauri', level: 'shipped', icon: 'tauri', evidence: 'AetherForge Windows release' },
+        {
+          name: 'GitHub Actions',
+          level: 'shipped',
+          icon: 'githubactions',
+          evidence: 'Focus Guardian, this site',
+        },
+        {
+          name: 'ESLint & Prettier',
+          level: 'shipped',
+          icon: 'eslint',
+          evidence: 'Focus Guardian, AetherForge, this site',
+        },
       ],
     },
   ] satisfies SkillGroup[],
