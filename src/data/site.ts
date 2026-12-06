@@ -163,9 +163,7 @@ export const site = {
   testimonials: [] as Testimonial[],
 
   /** Edit this list as you go; it powers the "Currently learning" strip in Skills (and the code card). */
-  currentlyLearning: [
-    // TODO: what you're studying right now, e.g. 'Spring Boot', 'Data Structures in Java'
-  ] as string[],
+  currentlyLearning: ['AI engineering', 'Building with AI'] as string[],
 
   /**
    * Skill groups for the Skills section. A level above 'learning' needs `evidence`: a project,
